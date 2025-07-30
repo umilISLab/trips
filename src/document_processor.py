@@ -40,6 +40,11 @@ class DocumentProcessor:
             ):
                 df = df[df["seduta_date"] <= sample_config["filter_date_lte"]]
             if (
+                "filter_date_gte" in sample_config
+                and sample_config["filter_date_gte"] is not None
+            ):
+                df = df[df["seduta_date"] >= sample_config["filter_date_gte"]]
+            if (
                 "num_samples" in sample_config
                 and sample_config["num_samples"] is not None
             ):

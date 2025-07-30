@@ -62,5 +62,9 @@ VLM_SAMPLING_PARAMS = {
 SPARQL_ENDPOINT = "https://dati.camera.it/sparql"
 
 # Document Sampling for main pipeline (set to None to process all)
-SAMPLE_DOCS_CONFIG = {"num_samples": 20, "filter_date_lte": 19480131}
+SAMPLE_DOCS_CONFIG = {
+    "num_samples": 20,
+    "filter_date_gte": 19480101,
+    "filter_date_lte": 19480131,
+}
 # SAMPLE_DOCS_CONFIG = None # To process all documents in convocations file
