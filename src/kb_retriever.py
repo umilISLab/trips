@@ -256,6 +256,7 @@ class KnowledgeBaseRetriever:
                 ?membroGoverno dc:date ?dataMembro .
                 ?membroGoverno ocd:rif_persona ?persona .
                 ?persona dc:title ?fullname .
+                ?membroGoverno dc:title ?titoloGoverno .
                 
                 OPTIONAL {{ ?persona dc:title ?fullname }}
                 OPTIONAL {{ ?persona foaf:firstName ?name }}
