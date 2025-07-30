@@ -8,8 +8,12 @@ pypdfium2==4.30.1
 qwen-vl-utils==0.0.10
 requests==2.32.3
 selenium==4.33.0
+SPARQLWrapper==2.0.0
 tesserocr==2.8.0
 thefuzz==0.22.1
+torch==2.6.0
+torchaudio==2.6.0
+torchvision==0.21.0
 tqdm==4.67.1
 transformers==4.52.0.dev0
 vllm==0.8.4
