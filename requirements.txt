@@ -1,0 +1,17 @@
+beautifulsoup4==4.13.4
+flash-attn==2.7.4.post1
+lxml==6.0.0
+jiwer==3.1.0
+numpy==2.2.4
+pandas==2.2.3
+pypdfium2==4.30.1
+qwen-vl-utils==0.0.10
+requests==2.32.3
+selenium==4.33.0
+tesserocr==2.8.0
+thefuzz==0.22.1
+tqdm==4.67.1
+transformers==4.52.0.dev0
+vllm==0.8.4
+webdriver-manager==4.0.2
+weighted-levenshtein==0.2.2

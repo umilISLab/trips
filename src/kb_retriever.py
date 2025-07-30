@@ -1,0 +1,401 @@
+import json
+from collections import defaultdict
+from dataclasses import dataclass
+from typing import List, Dict, Any
+import re
+from SPARQLWrapper import SPARQLWrapper, JSON
+
+from config import SPARQL_ENDPOINT
+
+DEPUTATI_FILE = "./data/legislature_deputati.json"
+MAP_FILE = "./data/legislature_map.json"
+
+
+class KnowledgeBaseRetriever:
+    def __init__(self):
+        self.sparql = SPARQLWrapper(SPARQL_ENDPOINT)
+        self.sparql.setReturnFormat(JSON)
+        self.sparql.setMethod("POST")
+
+        # Load data from JSON files
+        with open(DEPUTATI_FILE, "r", encoding="utf-8") as f:
+            self.legislature_deputati = json.load(f)
+        with open(MAP_FILE, "r", encoding="utf-8") as f:
+            self.legislature_map = json.load(f)
+
+    def _parse_sparql_results(self, results: Dict[str, Any]) -> List[Dict[str, Any]]:
+        parsed_results = []
+        for result in results["results"]["bindings"]:
+            parsed_result = {}
+            for key, value in result.items():
+                if isinstance(value, dict) and "value" in value:
+                    parsed_result[key] = value["value"].strip()
+                else:
+                    parsed_result[key] = value.strip()
+            parsed_results.append(parsed_result)
+        return parsed_results
+
+    def _check_person(self, person: Dict[str, Any]):
+        """
+        Checks if the person dictionary has the required fields.
+        If not, it raises a ValueError.
+        """
+        # If fullname, name, and surname are all present, return as is
+        if ("fullname" in person) and ("name" in person) and ("surname" in person):
+            return person
+
+        # If everything is missing, return None
+        if not any(key in person for key in ["fullname", "name", "surname"]):
+            return None
+
+        # Concatenate name and surname if fullname is missing
+        if ("fullname" not in person) and ("name" in person) and ("surname" in person):
+            person["fullname"] = person["name"] + " " + person["surname"]
+            return person
+
+        # If fullname is present but name and surname are missing, split fullname
+        if (
+            ("fullname" in person)
+            and ("name" not in person)
+            and ("surname" not in person)
+        ):
+            name_parts = person["fullname"].split()
+            if len(name_parts) >= 2:
+                person["name"] = name_parts[0]
+                person["surname"] = " ".join(name_parts[1:])
+            else:
+                person["surname"] = person["fullname"]
+                person["name"] = ""
+            return person
+
+        # If fullname and name are present, infer surname
+        if ("fullname" in person) and ("name" in person) and ("surname" not in person):
+            person["surname"] = person["fullname"].replace(person["name"], "").strip()
+            return person
+
+        # If fullname and surname are present, infer name
+        if ("fullname" in person) and ("surname" in person) and ("name" not in person):
+            person["name"] = person["fullname"].replace(person["surname"], "").strip()
+            return person
+
+        if (
+            ("fullname" not in person)
+            and ("name" not in person)
+            and ("surname" in person)
+        ):
+            # If only surname is present, we cannot infer name or fullname
+            person["fullname"] = person["surname"]
+            person["name"] = ""
+            return person
+
+        if (
+            ("fullname" not in person)
+            and ("name" in person)
+            and ("surname" not in person)
+        ):
+            # If only name is present, we cannot infer surname or fullname
+            person["fullname"] = person["name"]
+            person["surname"] = ""
+            return person
+
+    def get_people_in_session(self, session_uri: str):
+        """
+        Retrieves and merges information about people active in a given parliamentary session.
+        Returns a dictionary where keys are person URIs.
+        """
+        print(f"Querying Knowledge Base for session: {session_uri}")
+
+        q_legislature = f"""
+            SELECT DISTINCT ?leg
+            WHERE {{
+            VALUES ?seduta {{ <{session_uri}> }}
+                    ?seduta ocd:rif_leg ?leg .
+            }}
+        """
+        self.sparql.setQuery(q_legislature)
+        leg_results = self._parse_sparql_results(self.sparql.queryAndConvert())
+
+        json_politicians_uris = set()
+        if leg_results:
+            leg_uri = leg_results[0]["leg"]
+            leg_name = self.legislature_map.get(leg_uri)
+            if leg_name:
+                # Find all politicians who served in that legislature from the JSON file
+                for person_uri, legislatures in self.legislature_deputati.items():
+                    if leg_name in legislatures:
+                        json_politicians_uris.add(person_uri)
+
+        # 1. Deputies
+        q_deputies = f"""
+            SELECT DISTINCT ?persona ?fullname ?name ?surname ?is_deputato
+            WHERE {{
+                VALUES ?seduta {{ <{session_uri}> }}
+                ?seduta ocd:rif_assemblea ?assemblea .
+                ?seduta dc:date ?seduta_date .
+                ?assemblea ocd:siComponeDi ?deputato_instance .
+                ?deputato_instance ocd:rif_mandatoCamera ?mandatoCamera .
+                ?mandatoCamera dc:date ?mandato_date_range .
+                ?persona ocd:rif_mandatoCamera ?mandatoCamera .
+                ?persona a foaf:Person .
+                
+                OPTIONAL {{ ?persona dc:title ?fullname }}
+                OPTIONAL {{ ?persona foaf:firstName ?name }}
+                OPTIONAL {{ ?persona foaf:surname ?surname }}
+                
+                # Extract start and end dates using STRBEFORE and STRAFTER
+                BIND(STRBEFORE(?mandato_date_range, "-") AS ?mandato_start_str)
+                BIND(STRAFTER(?mandato_date_range, "-") AS ?mandato_end_str)
+                
+                # Convert to integers for proper numerical comparison
+                BIND(xsd:integer(?seduta_date) AS ?seduta_date_int)
+                BIND(xsd:integer(?mandato_start_str) AS ?mandato_start_int)
+                BIND(xsd:integer(?mandato_end_str) AS ?mandato_end_int)
+                
+                # Check if session date falls within mandate period
+                FILTER(?seduta_date_int >= ?mandato_start_int && ?seduta_date_int <= ?mandato_end_int)
+                
+                BIND (1 AS ?is_deputato)
+            }}"""
+        self.sparql.setQuery(q_deputies)
+        deputati = self._parse_sparql_results(self.sparql.queryAndConvert())
+
+        # 2. Parliamentary Officers
+        q_officers = f"""
+                SELECT DISTINCT ?persona ?fullname ?name ?surname ?titoloUfficioParlamentare
+                WHERE {{
+                VALUES ?seduta {{ <{session_uri}> }}
+                ?seduta dc:date ?seduta_date .
+                ?seduta ocd:rif_leg ?leg .
+                ?leg ocd:siComponeDi ?organo .
+                ?organo ocd:rif_ufficioParlamentare ?ufficioParlamentare .
+                ?ufficioParlamentare dc:date ?ufficio_date_range .
+                ?ufficioParlamentare ocd:rif_deputato ?deputato_instance .
+                ?ufficioParlamentare dc:title ?titoloUfficioParlamentare .
+                ?deputato_instance ocd:rif_mandatoCamera ?mandatoCamera .
+                ?persona ocd:rif_mandatoCamera ?mandatoCamera .
+                ?persona a foaf:Person .
+                
+                OPTIONAL {{ ?persona dc:title ?fullname }}
+                OPTIONAL {{ ?persona foaf:firstName ?name }}
+                OPTIONAL {{ ?persona foaf:surname ?surname }}
+                
+                # Extract start and end dates using STRBEFORE and STRAFTER
+                BIND(STRBEFORE(?ufficio_date_range, "-") AS ?ufficio_start_str)
+                BIND(STRAFTER(?ufficio_date_range, "-") AS ?ufficio_end_str)
+                
+                # Convert to integers for proper numerical comparison
+                BIND(xsd:integer(?seduta_date) AS ?seduta_date_int)
+                BIND(xsd:integer(?ufficio_start_str) AS ?ufficio_start_int)
+                BIND(xsd:integer(?ufficio_end_str) AS ?ufficio_end_int)
+                
+                # Check if session date falls within ufficio parlamentare period
+                FILTER(?seduta_date_int >= ?ufficio_start_int && ?seduta_date_int <= ?ufficio_end_int)
+            }}"""
+        self.sparql.setQuery(q_officers)
+        ufficiali = self._parse_sparql_results(self.sparql.queryAndConvert())
+
+        # 3. Members of Organs (e.g., committees)
+        q_members_organs = f"""
+            SELECT DISTINCT ?persona ?fullname ?name ?surname ?membroDi
+            WHERE {{
+                VALUES ?seduta {{ <{session_uri}> }}
+                ?seduta ocd:rif_leg ?leg .
+                ?seduta dc:date ?seduta_date .
+                ?leg ocd:siComponeDi ?organo .
+                ?organo ocd:haMembro ?membro .
+                ?organo dc:title ?membroDi .
+                ?membro dc:date ?membro_date_range .
+                ?membro ocd:rif_deputato ?deputato_instance .
+                ?deputato_instance ocd:rif_mandatoCamera ?mandatoCamera .
+                ?persona ocd:rif_mandatoCamera ?mandatoCamera .
+                ?persona a foaf:Person .
+                
+                OPTIONAL {{ ?persona dc:title ?fullname }}
+                OPTIONAL {{ ?persona foaf:firstName ?name }}
+                OPTIONAL {{ ?persona foaf:surname ?surname }}
+                
+                # Extract start and end dates using STRBEFORE and STRAFTER
+                BIND(STRBEFORE(?membro_date_range, "-") AS ?membro_start_str)
+                BIND(STRAFTER(?membro_date_range, "-") AS ?membro_end_str)
+                
+                # Convert to integers for proper numerical comparison
+                BIND(xsd:integer(?seduta_date) AS ?seduta_date_int)
+                BIND(xsd:integer(?membro_start_str) AS ?membro_start_int)
+                BIND(xsd:integer(?membro_end_str) AS ?membro_end_int)
+                
+                # Check if session date falls within membro period
+                FILTER(?seduta_date_int >= ?membro_start_int && ?seduta_date_int <= ?membro_end_int)
+            }}"""
+        self.sparql.setQuery(q_members_organs)
+        membri_organi = self._parse_sparql_results(self.sparql.queryAndConvert())
+
+        # 4. Government Members active during the session
+        q_gov_members = f"""
+            SELECT DISTINCT ?persona ?fullname ?name ?surname ?titoloGoverno
+            WHERE {{
+                VALUES ?seduta {{ <{session_uri}> }}
+                ?seduta dc:date ?dataSeduta .
+                ?seduta ocd:rif_leg ?leg .
+                ?leg ocd:rif_governo ?governo .
+                ?governo dc:date ?dataGoverno .
+                
+                # Extract start and end dates for government period
+                BIND(STRBEFORE(?dataGoverno, "-") AS ?governo_start_str)
+                BIND(STRAFTER(?dataGoverno, "-") AS ?governo_end_str)
+                
+                # Convert to integers for proper numerical comparison
+                BIND(xsd:integer(?dataSeduta) AS ?seduta_date_int)
+                BIND(xsd:integer(?governo_start_str) AS ?governo_start_int)
+                BIND(xsd:integer(?governo_end_str) AS ?governo_end_int)
+                
+                # Check if session date falls within government period
+                FILTER(?seduta_date_int >= ?governo_start_int && ?seduta_date_int <= ?governo_end_int)
+                
+                # Get government members
+                ?governo ocd:rif_membroGoverno ?membroGoverno .
+                ?membroGoverno dc:date ?dataMembro .
+                ?membroGoverno ocd:rif_persona ?persona .
+                ?persona dc:title ?fullname .
+                
+                OPTIONAL {{ ?persona dc:title ?fullname }}
+                OPTIONAL {{ ?persona foaf:firstName ?name }}
+                OPTIONAL {{ ?persona foaf:surname ?surname }}
+                
+                # Extract start and end dates for member period
+                BIND(STRBEFORE(?dataMembro, "-") AS ?membro_start_str)
+                BIND(STRAFTER(?dataMembro, "-") AS ?membro_end_str)
+                
+                # Convert member dates to integers for comparison
+                BIND(xsd:integer(?membro_start_str) AS ?membro_start_int)
+                BIND(xsd:integer(?membro_end_str) AS ?membro_end_int)
+                
+                # Check if session date falls within member period
+                FILTER(?seduta_date_int >= ?membro_start_int && ?seduta_date_int <= ?membro_end_int)
+            }}"""
+        self.sparql.setQuery(q_gov_members)
+        membri_governo = self._parse_sparql_results(self.sparql.queryAndConvert())
+
+        persona_in_seduta = defaultdict(
+            lambda: {
+                "uri": None,
+                "fullname": None,
+                "name": None,
+                "surname": None,
+                "is_deputato": False,
+                "ruoli_ufficio": [],
+                "membro_organo": [],
+                "cariche_governo": [],
+            }
+        )
+
+        for d in deputati:
+            self._check_person(d)
+            p_uri = d["persona"]
+            persona_in_seduta[p_uri]["uri"] = p_uri
+            persona_in_seduta[p_uri]["fullname"] = d["fullname"].upper()
+            persona_in_seduta[p_uri]["name"] = d["name"].upper()
+            persona_in_seduta[p_uri]["surname"] = d["surname"].upper()
+            persona_in_seduta[p_uri]["is_deputato"] = d.get("is_deputato") == "1"
+
+        for u in ufficiali:
+            self._check_person(u)
+            p_uri = u["persona"]
+            persona_in_seduta[p_uri]["uri"] = p_uri
+            persona_in_seduta[p_uri]["fullname"] = (
+                persona_in_seduta[p_uri]["fullname"] or u["fullname"].upper()
+            )
+            persona_in_seduta[p_uri]["name"] = (
+                persona_in_seduta[p_uri]["name"] or u["name"].upper()
+            )
+            persona_in_seduta[p_uri]["surname"] = (
+                persona_in_seduta[p_uri]["surname"] or u["surname"].upper()
+            )
+            persona_in_seduta[p_uri]["ruoli_ufficio"].append(
+                re.split(r", dal [0-9]", u["titoloUfficioParlamentare"])[0]
+            )
+
+        for m in membri_organi:
+            self._check_person(m)
+            p_uri = m["persona"]
+            persona_in_seduta[p_uri]["uri"] = p_uri
+            persona_in_seduta[p_uri]["fullname"] = (
+                persona_in_seduta[p_uri]["fullname"] or m["fullname"].upper()
+            )
+            persona_in_seduta[p_uri]["name"] = (
+                persona_in_seduta[p_uri]["name"] or m["name"].upper()
+            )
+            persona_in_seduta[p_uri]["surname"] = (
+                persona_in_seduta[p_uri]["surname"] or m["surname"].upper()
+            )
+            persona_in_seduta[p_uri]["membro_organo"].append(
+                "MEMBRO DI " + m["membroDi"]
+            )
+
+        for g in membri_governo:
+            self._check_person(g)
+            p_uri = g["persona"]
+            persona_in_seduta[p_uri]["uri"] = p_uri
+            persona_in_seduta[p_uri]["fullname"] = (
+                persona_in_seduta[p_uri]["fullname"] or g["fullname"].upper()
+            )
+            persona_in_seduta[p_uri]["name"] = (
+                persona_in_seduta[p_uri]["name"] or g["name"].upper()
+            )
+            persona_in_seduta[p_uri]["surname"] = (
+                persona_in_seduta[p_uri]["surname"] or g["surname"].upper()
+            )
+            persona_in_seduta[p_uri]["cariche_governo"].append(
+                re.split(r", dal [0-9]", g["titoloGoverno"])[0]
+            )
+
+        existing_uris = set(persona_in_seduta.keys())
+        new_uris_to_fetch = json_politicians_uris - existing_uris
+        if new_uris_to_fetch:
+            values_clause = " ".join([f"<{uri}>" for uri in new_uris_to_fetch])
+            q_new_politicians = f"""
+                SELECT ?persona ?fullname ?name ?surname WHERE {{
+                    VALUES ?persona {{ {values_clause} }}
+                    ?persona a foaf:Person .
+                    OPTIONAL {{ ?persona dc:title ?fullname }}
+                    OPTIONAL {{ ?persona foaf:firstName ?name }}
+                    OPTIONAL {{ ?persona foaf:surname ?surname }}
+                }}
+            """
+            self.sparql.setQuery(q_new_politicians)
+            new_politicians_data = self._parse_sparql_results(
+                self.sparql.queryAndConvert()
+            )
+
+            for p_data in new_politicians_data:
+                checked_p_data = self._check_person(p_data)
+                if checked_p_data:
+                    p_uri = checked_p_data["persona"]
+                    persona_in_seduta[p_uri].update(
+                        {
+                            "uri": p_uri,
+                            "fullname": checked_p_data["fullname"].upper(),
+                            "name": checked_p_data["name"].upper(),
+                            "surname": checked_p_data["surname"].upper(),
+                            "is_deputato": True,
+                        }
+                    )
+
+        return [Person(**p) for p in persona_in_seduta.values()]
+
+
+@dataclass
+class Person:
+    uri: str
+    fullname: str
+    name: str
+    surname: str
+    is_deputato: bool
+    ruoli_ufficio: List[str]
+    membro_organo: List[str]
+    cariche_governo: List[str]
+
+    def __post_init__(self):
+        self.roles = ["DEPUTATO"] if self.is_deputato else []
+        self.roles.extend(self.ruoli_ufficio)
+        self.roles.extend(self.membro_organo)
+        self.roles.extend(self.cariche_governo)

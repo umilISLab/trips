@@ -1,0 +1,116 @@
+import os
+import sys
+import pandas as pd
+
+sys.path.append("./src")
+
+from config import (
+    CONVOCATIONS_FILE,
+    OUTPUT_DIR,
+    SAMPLE_DOCS_CONFIG,
+    VLM_SAMPLING_PARAMS,
+)
+from document_processor import DocumentProcessor
+from vlm_handler import VLMHandler
+from postprocessor import TranscriptionPostprocessor
+from kb_retriever import KnowledgeBaseRetriever
+from utils import save_json
+from speaker_matcher import match_speakers_to_uris
+
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+os.makedirs(os.path.join(OUTPUT_DIR, "processed"), exist_ok=True)
+
+
+def process_single_document(
+    doc_metadata: pd.Series,
+    doc_processor: DocumentProcessor,
+    vlm: VLMHandler,
+    postproc: TranscriptionPostprocessor,
+    kb_retriever: KnowledgeBaseRetriever,
+):
+    """Processes a single document end-to-end."""
+    seduta_uri = doc_metadata["seduta_uri"]
+    seduta_id = seduta_uri.split("/")[-1]
+    date = doc_metadata["seduta_date"]
+    print(f"\n--- Processing Seduta: {seduta_uri} - Date: {date} ---")
+
+    # 1. Retrieve people from Knowledge Base for this session
+    known_people_in_session = kb_retriever.get_people_in_session(seduta_uri)
+
+    # 2. Process each PDF associated with the document
+    pdf_links = doc_metadata["seduta_url"].split("|")
+    for pdf_idx, pdf_url in enumerate(pdf_links):
+        print(f"Processing PDF {pdf_idx + 1}/{len(pdf_links)}: {pdf_url}")
+
+        pdf_content = doc_processor.download_pdf(pdf_url)
+        pdf_output_dir = doc_processor.setup_pdf_output_directory(
+            seduta_id, pdf_idx, date
+        )
+        pages_data_iterator = doc_processor.extract_pages_from_pdf(pdf_content)
+
+        # Transcribe pages for this PDF
+        pdf_transcribed_items = vlm.transcribe_document_pages(
+            pages_data_iterator, VLM_SAMPLING_PARAMS, pdf_output_dir
+        )
+
+        # 3. Post-process transcription for the document
+        print(
+            f"  Post-processing {len(pdf_transcribed_items)} transcribed items for document {seduta_id}..."
+        )
+        postprocessed_data = postproc.process_transcriptions(pdf_transcribed_items)
+
+        # 4. Link speakers to Knowledge Base entities
+        speakers_to_link = set()
+        for item in postprocessed_data:
+            extracted_speaker = item.get("speaker", "none")
+            if extracted_speaker and extracted_speaker.lower() not in [
+                "none",
+                "unknown",
+            ]:
+                speakers_to_link.add(extracted_speaker)
+
+        matched_uris = match_speakers_to_uris(
+            speakers_to_link, known_people_in_session, postprocessed_data
+        )
+
+        for item in postprocessed_data:
+            item["speaker_uri"] = list(
+                matched_uris.get(item.get("speaker", "none"), ["none"])
+            )
+            if not item["speaker_uri"]:
+                item["speaker_uri"] = ["none"]
+
+        # 5. Save final output for the document
+        final_doc_output_path = os.path.join(
+            OUTPUT_DIR, "processed", f"{pdf_output_dir.split('/')[-1]}.json"
+        )
+        save_json(postprocessed_data, final_doc_output_path)
+
+        print(
+            f"Final processed output for document {seduta_id}_{pdf_idx} saved to: {final_doc_output_path}"
+        )
+
+
+def main():
+    # Initialize components
+    doc_processor = DocumentProcessor(CONVOCATIONS_FILE)
+    vlm = VLMHandler()
+    postproc = TranscriptionPostprocessor()
+    kb_retriever = KnowledgeBaseRetriever()
+
+    # Load convocations to process
+    convocations_to_process = doc_processor.load_convocations(
+        sample_config=SAMPLE_DOCS_CONFIG
+    )
+    print(f"\nLoaded {len(convocations_to_process)} documents to process.")
+
+    for _, doc_row in convocations_to_process.iterrows():
+        process_single_document(doc_row, doc_processor, vlm, postproc, kb_retriever)
+
+    print("\n--- OCR Pipeline Finished ---")
+
+
+if __name__ == "__main__":
+    os.environ["VLLM_WORKER_MULTIPROC_METHOD"] = "spawn"
+
+    main()
