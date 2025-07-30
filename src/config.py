@@ -8,6 +8,7 @@ DEVICE = (
     if torch.cuda.is_available()
     else "mps" if torch.backends.mps.is_available() else "cpu"
 )
+TENSOR_PARALLEL_SIZE = 1
 
 # Model Paths
 MODEL_PATH = "RedHatAI/Qwen2.5-VL-72B-Instruct-FP8-Dynamic"
@@ -64,7 +65,7 @@ SPARQL_ENDPOINT = "https://dati.camera.it/sparql"
 # Document Sampling for main pipeline (set to None to process all)
 SAMPLE_DOCS_CONFIG = {
     "num_samples": 20,
-    "filter_date_gte": 19480101,
-    "filter_date_lte": 19480131,
+    "filter_date_gte": 19191201,
+    "filter_date_lte": 19210407,
 }
 # SAMPLE_DOCS_CONFIG = None # To process all documents in convocations file

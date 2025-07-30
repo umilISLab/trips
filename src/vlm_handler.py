@@ -3,7 +3,7 @@ from transformers import AutoProcessor
 from vllm import LLM, SamplingParams
 from qwen_vl_utils import process_vision_info
 
-from config import DEVICE, MODEL_PATH, PROCESSOR_PATH, VLLM_PARAMS
+from config import DEVICE, TENSOR_PARALLEL_SIZE, MODEL_PATH, PROCESSOR_PATH, VLLM_PARAMS
 from utils import parse_vlm_json_output, robust_json_load, save_json
 
 
@@ -113,7 +113,18 @@ class VLMHandler:
     """
 
     def __init__(self):
-        self.model = LLM(model=MODEL_PATH, device=DEVICE, **VLLM_PARAMS)
+        if TENSOR_PARALLEL_SIZE > 1:
+            self.model = LLM(
+                model=MODEL_PATH,
+                tensor_parallel_size=TENSOR_PARALLEL_SIZE,
+                **VLLM_PARAMS,
+            )
+        else:
+            self.model = LLM(
+                model=MODEL_PATH,
+                device=DEVICE,
+                **VLLM_PARAMS,
+            )
         self.processor = AutoProcessor.from_pretrained(
             PROCESSOR_PATH, trust_remote_code=True, use_fast=False
         )
