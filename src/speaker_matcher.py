@@ -18,20 +18,20 @@ def weighted_levenshtein_ratio(s1: str, s2: str) -> float:
     vowels = "AEIOUY"
     consonants = "BCDFGHJKLMNPQRSTVWXZ"
     substitute_costs = np.ones((128, 128), dtype=np.float64)
-    
+
     for i in range(128):
         substitute_costs[i, i] = 0
-    
+
     for v1 in vowels:
         for v2 in vowels:
             if v1 != v2:
-            substitute_costs[ord(v1), ord(v2)] = 0.4
-    
+                substitute_costs[ord(v1), ord(v2)] = 0.4
+
     for c in consonants:
         for v in vowels:
             substitute_costs[ord(c), ord(v)] = 1.5
             substitute_costs[ord(v), ord(c)] = 1.5
-        
+
     dist = lev(s1, s2, substitute_costs=substitute_costs)
     max_len = max(len(s1), len(s2))
     if max_len == 0:
