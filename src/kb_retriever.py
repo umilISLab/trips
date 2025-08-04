@@ -256,6 +256,7 @@ class KnowledgeBaseRetriever:
                 ?membroGoverno dc:date ?dataMembro .
                 ?membroGoverno ocd:rif_persona ?persona .
                 ?persona dc:title ?fullname .
+                ?membroGoverno dc:title ?titoloGoverno .
                 
                 OPTIONAL {{ ?persona dc:title ?fullname }}
                 OPTIONAL {{ ?persona foaf:firstName ?name }}
@@ -289,7 +290,9 @@ class KnowledgeBaseRetriever:
         )
 
         for d in deputati:
-            self._check_person(d)
+            d = self._check_person(d)
+            if d is None:
+                continue
             p_uri = d["persona"]
             persona_in_seduta[p_uri]["uri"] = p_uri
             persona_in_seduta[p_uri]["fullname"] = d["fullname"].upper()
@@ -298,7 +301,9 @@ class KnowledgeBaseRetriever:
             persona_in_seduta[p_uri]["is_deputato"] = d.get("is_deputato") == "1"
 
         for u in ufficiali:
-            self._check_person(u)
+            u = self._check_person(u)
+            if u is None:
+                continue
             p_uri = u["persona"]
             persona_in_seduta[p_uri]["uri"] = p_uri
             persona_in_seduta[p_uri]["fullname"] = (
@@ -315,7 +320,9 @@ class KnowledgeBaseRetriever:
             )
 
         for m in membri_organi:
-            self._check_person(m)
+            m = self._check_person(m)
+            if m is None:
+                continue
             p_uri = m["persona"]
             persona_in_seduta[p_uri]["uri"] = p_uri
             persona_in_seduta[p_uri]["fullname"] = (
@@ -332,7 +339,9 @@ class KnowledgeBaseRetriever:
             )
 
         for g in membri_governo:
-            self._check_person(g)
+            g = self._check_person(g)
+            if g is None:
+                continue
             p_uri = g["persona"]
             persona_in_seduta[p_uri]["uri"] = p_uri
             persona_in_seduta[p_uri]["fullname"] = (
