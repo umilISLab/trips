@@ -9,6 +9,10 @@ class TranscriptionPostprocessor:
     def _fix_hyphenation(self, text: str) -> str:
         """Removes end-of-line hyphenation."""
         return re.sub(r"(?<=[a-z])-\s(?=[a-z])", "", text)
+    
+    def _fix_dots(self, text: str) -> str:
+        """Fixes multiple dots in the text."""
+        return re.sub(r"(?:\.+\s+)+", ". ", text)
 
     def process_transcriptions(
         self, document_items: List[Dict[str, Any]]
@@ -33,6 +37,8 @@ class TranscriptionPostprocessor:
             )
             # Fix hyphenation
             current_item["content"] = self._fix_hyphenation(current_item["content"])
+            # Fix multiple dots
+            current_item["content"] = self._fix_dots(current_item["content"])
             if (
                 current_item["type"] == "main_content"
                 and current_item["speaker"] == "unknown"
