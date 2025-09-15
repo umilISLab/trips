@@ -33,6 +33,7 @@ class DocumentProcessor:
         sample_config = {"num_samples": int, "filter_date_lte": int}
         """
         df = self.convocations_df[self.convocations_df["is_assemblea"] == 1].copy()
+        df = df[df["seduta_url"].notnull()]
         if sample_config:
             if (
                 "filter_date_lte" in sample_config
