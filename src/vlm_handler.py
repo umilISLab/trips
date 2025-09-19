@@ -190,7 +190,7 @@ class VLMHandler:
             output_data = robust_json_load(parsed_json_str)
 
             if output_data is not None and isinstance(output_data, list):
-                save_json(output_data, f"{output_dir}/{page_idx + 1:03d}.json")
+                save_json(output_data, f"{output_dir}/{page_idx + 1:04d}.json")
                 for item in output_data:  # Add page context to each item
                     if isinstance(item, dict):
                         item["page_number_in_pdf"] = page_idx + 1
@@ -200,7 +200,7 @@ class VLMHandler:
                     f"Error decoding JSON or unexpected format for page {page_idx + 1}. Saving raw output."
                 )
                 with open(
-                    f"{output_dir}/{page_idx + 1:03d}_error.txt", "w", encoding="utf-8"
+                    f"{output_dir}/{page_idx + 1:04d}_error.txt", "w", encoding="utf-8"
                 ) as f:
                     f.write(output_text)
 
