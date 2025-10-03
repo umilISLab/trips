@@ -30,7 +30,7 @@ class DocumentProcessor:
     def load_convocations(self, sample_config: Dict = None) -> pd.DataFrame:
         """
         Loads convocations, optionally sampling them.
-        sample_config = {"num_samples": int, "filter_date_lte": int}
+        sample_config = {"num_samples": int, "filter_date_lte": int, "filter_date_gte": int}
         """
         df = self.convocations_df[self.convocations_df["is_assemblea"] == 1].copy()
         df = df[df["seduta_url"].notnull()]
