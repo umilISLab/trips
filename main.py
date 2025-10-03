@@ -1,5 +1,6 @@
 import os
 import sys
+from cv2 import merge
 import pandas as pd
 
 sys.path.append("./src")
@@ -57,7 +58,9 @@ def process_single_document(
         print(
             f"  Post-processing {len(pdf_transcribed_items)} transcribed items for document {seduta_id}..."
         )
-        postprocessed_data = postproc.process_transcriptions(pdf_transcribed_items)
+        postprocessed_data = postproc.process_transcriptions(
+            pdf_transcribed_items, merge_across_pages=True
+        )
 
         # 4. Link speakers to Knowledge Base entities
         speakers_to_link = set()
