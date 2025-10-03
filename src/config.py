@@ -4,7 +4,7 @@ from vllm.sampling_params import GuidedDecodingParams
 
 # Device Configuration
 DEVICE = (
-    "cuda:1"
+    "cuda:0"
     if torch.cuda.is_available()
     else "mps" if torch.backends.mps.is_available() else "cpu"
 )
@@ -63,12 +63,12 @@ VLM_SAMPLING_PARAMS = {
 SPARQL_ENDPOINT = "https://dati.camera.it/sparql"
 
 # Document Sampling for main pipeline (set to None to process all)
-SAMPLE_DOCS_CONFIG = {
-    "num_samples": 20,
-    "filter_date_gte": 19191201,
-    "filter_date_lte": 19210407,
-}
-# SAMPLE_DOCS_CONFIG = None # To process all documents in convocations file
+# SAMPLE_DOCS_CONFIG = {
+#     "num_samples": 20,
+#     "filter_date_gte": 19191201,
+#     "filter_date_lte": 19210407,
+# }
+SAMPLE_DOCS_CONFIG = None  # To process all documents in convocations file
 
 VLM_TRANSCRIPTION_SYSTEM_PROMPT = (
     "You are an expert AI specializing in transcribing historical parliamentary records. "
@@ -80,9 +80,9 @@ VLM_TRANSCRIPTION_SYSTEM_PROMPT = (
 VLM_TRANSCRIPTION_USER_PROMPT_TEMPLATE = """Transcribe accurately the following page taken from a historical Italian Parliamentary document. Use the OCR transcript as guidance for reading order, but mainly rely on the image for the content to transcribe.
 
 Split the sentences and extract:
-    - speaker_name: the name of the speaker (e.g., "PRESIDENTE", "DEPRETIS", "FACTA, MINISTRO DELL'INTERNO", ...). If not present, infer it from previous sentences on the same page. The speaker remains consistent until a new speaker is explicitly mentioned in uppercase or a new section clearly begins. If not applicable (e.g. for headers, titles or notes), use "none"; if it cannot be inferred (e.g. when at the beginning of the page the text continues from the previous page) use "unknown".
-    - sentence_type: the type of the sentence ("header", "title", "main_content", "note", "footnote")
-    - sentence_content: the complete transcription of the sentence
+    - speaker_name: the name of the speaker (e.g., "PRESIDENTE", "DEPRETIS", "FACTA, MINISTRO DELL'INTERNO", ...). If not present, infer it from previous sentences on the same page. The speaker remains consistent until a new speaker is explicitly mentioned in uppercase or a new section clearly begins. If not applicable (e.g. for headers, titles, notes, or footnotes), use "none"; if it cannot be inferred (e.g. when at the beginning of the page the text continues from the previous page) use "unknown".
+    - sentence_type: the type of the sentence: "header", "title", "main_content", "note", "footnote". "note" sentences may appear within the main content and are usually enclosed in parentheses, while "footnote" sentences are typically marked with a number in parentheses at the beginning and appear at the bottom of the page. Be sure to extract them as separate sentences.
+    - sentence_content: the complete transcription of the sentence. Report exatly what is written in the document, including punctuation. If the sentence is broken across lines, reconstruct it as a single sentence. If the sentence is incomplete due to continuation on the next page, transcribe only what is visible on the current page.
 
 Return the result in JSON using the following schema:
 [
@@ -102,11 +102,15 @@ LEGISLATURA XX — 1ª SESSIONE — DISCUSSIONI — TORNATA DEL 28 GENNAIO 1898
 CX.
 TORNATA DI VENERDÌ 28 GENNAIO 1898
 SANTINI . . . . . . . . . . . . . . . . . . . . 3954
+GUGLIELMOTTI . . . . . . . . . . . . . . . . . . . . 3955
+Conversione in legge del Regio decretolegge 6 ottobre 1930, n. 1379 3956
 IL PRESIDENTE mette ai voti tale proposizione.
 (La Camera l'adotta all'unanimità).
 Significa poi che domani si farebbe risultare delle acclamazioni nel processo verbale.
 BROFFERIO, ministro dell'agricoltura. Si pre se nt aro no al la Ca me ra tre pe ti zio ni co i nu me ri 78 12, 78 13 e 78 16 .
+E i paesi bimetallici si equilibrano coi paesi monometallici in oro. (Si ride) E i paesi monometallici d'argento superano i bimetallici d'oro e argento e i monometallici d'oro uniti insieme.
 Voci. Segua! Continui!
+FRASCHINI. Siccome è lecito a ciascun deputato di non accettare la proposta del presidente, io non vedo come sia possibile di non votare al-
 (!) Il verbale tace di questa elezione. - Ci consta però dagli archivi della
 Camera eh' essa fu effettivamente approvata in seduta.
 
@@ -139,6 +143,16 @@ output:
         "content": "SANTINI 3954"
     }},
     {{
+        "speaker": "none",
+        "type": "main_content",
+        "content": "GUGLIELMOTTI 3955"
+    }},
+    {{
+        "speaker": "none",
+        "type": "main_content",
+        "content": "Conversione in legge del Regio decretolegge 6 ottobre 1930, n. 1379 3956"
+    }},
+    {{
         "speaker": "PRESIDENTE",
         "type": "main_content",
         "content": "mette ai voti tale proposizione."
@@ -159,6 +173,26 @@ output:
         "content": "Si presentarono alla Camera tre petizioni coi numeri 7812, 7813 e 7816."
     }},
     {{
+        "speaker": "BROFFERIO, MINISTRO DELL'AGRICOLTURA",
+        "type": "main_content",
+        "content": "E i paesi bimetallici si equilibrano coi paesi monometallici in oro."
+    }},
+    {{
+        "speaker": "none",
+        "type": "note",
+        "content": "(Si ride)"
+    }},
+    {{
+        "speaker": "BROFFERIO, MINISTRO DELL'AGRICOLTURA",
+        "type": "main_content",
+        "content": "E i paesi monometallici d'argento superano i bimetallici d'oro e argento e i monometallici d'oro uniti insieme."
+    }},
+    {{
+        "speaker": "FRASCHINI",
+        "type": "main_content",
+        "content": "Siccome è lecito a ciascun deputato di non accettare la proposta del presidente, io non vedo come sia possibile di non votare al-"
+    }},
+    {{
         "speaker": "VOCI",
         "type": "main_content",
         "content": "Segua! Continui!"
@@ -169,7 +203,10 @@ output:
         "content": "(1) Il verbale tace di questa elezione. - Ci consta però dagli archivi della Camera ch'essa fu effettivamente approvata in seduta."
     }}
 ]
+```
 
-OCR transcript:
+input:
 {ocr_text}
+
+output:
 """
