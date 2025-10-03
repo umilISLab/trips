@@ -1,6 +1,5 @@
 import os
 import sys
-from cv2 import merge
 import pandas as pd
 
 sys.path.append("./src")
