@@ -316,7 +316,7 @@ class KnowledgeBaseRetriever:
                 persona_in_seduta[p_uri]["surname"] or u["surname"].upper()
             )
             persona_in_seduta[p_uri]["ruoli_ufficio"].append(
-                re.split(r", dal [0-9]", u["titoloUfficioParlamentare"])[0]
+                re.split(r", dal [0-9]", u["titoloUfficioParlamentare"])[0].upper()
             )
 
         for m in membri_organi:
@@ -335,7 +335,7 @@ class KnowledgeBaseRetriever:
                 persona_in_seduta[p_uri]["surname"] or m["surname"].upper()
             )
             persona_in_seduta[p_uri]["membro_organo"].append(
-                "MEMBRO DI " + m["membroDi"]
+                "MEMBRO DI " + m["membroDi"].upper()
             )
 
         for g in membri_governo:
@@ -354,7 +354,7 @@ class KnowledgeBaseRetriever:
                 persona_in_seduta[p_uri]["surname"] or g["surname"].upper()
             )
             persona_in_seduta[p_uri]["cariche_governo"].append(
-                re.split(r", dal [0-9]", g["titoloGoverno"])[0]
+                re.split(r", dal [0-9]", g["titoloGoverno"])[0].upper()
             )
 
         existing_uris = set(persona_in_seduta.keys())
@@ -408,3 +408,11 @@ class Person:
         self.roles.extend(self.ruoli_ufficio)
         self.roles.extend(self.membro_organo)
         self.roles.extend(self.cariche_governo)
+
+    def __eq__(self, value: object) -> bool:
+        if not isinstance(value, Person):
+            return False
+        return self.uri == value.uri
+
+    def __hash__(self) -> int:
+        return hash(self.uri)
