@@ -198,7 +198,9 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
             if presidente_text:
                 for p in known_people:
                     # Check if surname is in the text after "PRESIDENZA" and "PRESIDENZA" is in roles
-                    if p.surname in presidente_text:
+                    if p.surname in presidente_text and any(
+                        "UFFICIO DI PRESIDENZA" in r for r in p.roles
+                    ):
                         candidates.append((p, 0))
                 if not candidates:
                     for p in known_people:
