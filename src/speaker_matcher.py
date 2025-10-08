@@ -256,6 +256,6 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
         if fuzz.ratio(s, best_match) >= threshold:
             result[s] = resolved.get(best_match, set())
         else:
-            result[s] = set(sc)
+            result[s] = set([c[0].uri for c in sc])
 
     return result
