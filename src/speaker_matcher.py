@@ -173,7 +173,7 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
     full_text = "\n".join(item.get("content", "") for item in document_data).upper()
     presidente_text = extract_presidente_text(document_data)
 
-    unresolved = []
+    unresolved: Dict[str, Set[str]] = {}
     result: Dict[str, Set[str]] = {}
 
     # first pass: individual matching
@@ -213,8 +213,8 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
         else:
             # surname/fullname pipelines
             pipelines = [
-                (lambda p: p.surname, fuzz.token_set_ratio),
                 (lambda p: p.surname, fuzz.ratio),
+                (lambda p: p.surname, fuzz.token_set_ratio),
                 (lambda p: p.fullname, fuzz.ratio),
                 (lambda p: p.fullname, fuzz.token_set_ratio),
                 (lambda p: p.surname, fuzz.partial_ratio),
@@ -244,16 +244,18 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
         # disambiguate
         result[speaker] = disambiguate(candidates, name, role, full_text, threshold)
         if not result[speaker] or len(result[speaker]) > 1:
-            unresolved.append(speaker)
+            unresolved[speaker] = set(candidates)
 
     # second pass: unresolved -> try matching other resolved speakers
     resolved = {s: uris for s, uris in result.items() if len(uris) == 1}
-    for s in unresolved:
+    for s, sc in unresolved.items():
         best_match = max(
             list(resolved.keys()) + ["VOCI", "DEPUTATO", "VOCE", "DEPUTATI"],
             key=lambda c: fuzz.ratio(s, c),
         )
         if fuzz.ratio(s, best_match) >= threshold:
             result[s] = resolved.get(best_match, set())
+        else:
+            result[s] = set(sc)
 
     return result
