@@ -4,6 +4,7 @@
 
 import re
 from typing import List, Dict, Set, Callable, Tuple
+import string
 import unicodedata
 import numpy as np
 from thefuzz import fuzz
@@ -56,7 +57,9 @@ def weighted_levenshtein_ratio(s1: str, s2: str) -> float:
 
 
 def normalize(text: str) -> str:
-    return (text or "").strip().upper()
+    return re.sub(
+        r"(?<!\b[a-zA-Z])\.|[^\w\s.]", " ", (remove_accents(text) or "").strip().upper()
+    )
 
 
 def extract_presidente_text(document_data: List[Dict]) -> str:
@@ -65,7 +68,13 @@ def extract_presidente_text(document_data: List[Dict]) -> str:
             item.get("page_number_in_pdf") == 1
             and "PRESIDENZA" in item.get("content", "").upper()
         ):
-            return item["content"].upper().split("PRESIDENZA", 1)[1].strip()
+            return (
+                item["content"]
+                .upper()
+                .split("PRESIDENZA", 1)[1]
+                .strip()
+                .translate(str.maketrans("", "", string.punctuation))
+            )
     return ""
 
 
@@ -84,7 +93,7 @@ def fuzzy_candidates(
     results = []
     for p in people:
         key = key_extractor(p) or ""
-        score = scorer(key, target)
+        score = scorer(remove_accents(key), target)
         if score >= threshold:
             results.append((p, score))
     return results
@@ -124,7 +133,8 @@ def disambiguate(
 
     # 3) tie-break by fullname similarity
     fn_scores = [
-        (p, fuzz.partial_token_sort_ratio(p.fullname, speaker_name)) for p, _ in top
+        (p, fuzz.partial_token_sort_ratio(remove_accents(p.fullname), speaker_name))
+        for p, _ in top
     ]
     best_score = max(s[1] for s in fn_scores)
     best = [s for s in fn_scores if s[1] == best_score]
@@ -138,7 +148,9 @@ def disambiguate(
         abbr_scores = [
             (
                 p,
-                fuzz.token_set_ratio(p.surname + " " + p.name[0] + ".", speaker_name),
+                fuzz.token_set_ratio(
+                    remove_accents(p.surname) + " " + p.name[0] + ".", speaker_name
+                ),
             )
             for p, _ in best
         ]
@@ -148,7 +160,7 @@ def disambiguate(
             return {best[0][0].uri}
 
     # 5) mention in full text
-    mentioned = [c for c in best if c[0].fullname in full_text]
+    mentioned = [c for c in best if remove_accents(c[0].fullname) in full_text]
     if mentioned:
         return {c[0].uri for c in mentioned}
 
@@ -178,13 +190,14 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
 
     # first pass: individual matching
     for raw in speakers:
-        speaker = normalize(raw)
-        parts = [p.strip() for p in speaker.split(",", 1)]
-        name, role = parts[0], parts[1] if len(parts) > 1 else ""
+        parts = [p.strip() for p in raw.split(",", 1)]
+        name, role = normalize(parts[0]), normalize(parts[1]) if len(parts) > 1 else ""
 
         # skip generic
-        if re.search(r"(?<![a-zA-Z])(VOCI|DEPUTATO|VOCE|DEPUTATI)(?![a-zA-Z])", name):
-            result[speaker] = set()
+        if re.search(
+            r"(?<![a-zA-Z])(VOCI|DEPUTATO|VOCE|DEPUTATI|MAESTÀ)(?![a-zA-Z])", name
+        ):
+            result[raw] = set()
             continue
 
         if any(r in name for r in ["PRESIDENTE", "MINISTRO"]):
@@ -198,18 +211,19 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
             if presidente_text:
                 for p in known_people:
                     # Check if surname is in the text after "PRESIDENZA" and "PRESIDENZA" is in roles
-                    if p.surname in presidente_text and any(
+                    if remove_accents(p.surname) in presidente_text and any(
                         "UFFICIO DI PRESIDENZA" in r for r in p.roles
                     ):
                         candidates.append((p, 0))
-                if not candidates:
-                    for p in known_people:
-                        if any("UFFICIO DI PRESIDENZA" in r for r in p.roles):
-                            candidates.append((p, 0))
-            else:
+            if not candidates:
                 for p in known_people:
-                    if "PRESIDENTE: UFFICIO DI PRESIDENZA" in p.roles:
+                    if any("UFFICIO DI PRESIDENZA" in r for r in p.roles):
                         candidates.append((p, 0))
+
+            if "VICE" in presidente_text:
+                role = "VICEPRESIDENTE: UFFICIO DI PRESIDENZA"
+            else:
+                role = "PRESIDENTE: UFFICIO DI PRESIDENZA"
         else:
             # surname/fullname pipelines
             pipelines = [
@@ -218,14 +232,15 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
                 (lambda p: p.fullname, fuzz.ratio),
                 (lambda p: p.fullname, fuzz.token_set_ratio),
                 (lambda p: p.surname, fuzz.partial_ratio),
+                (lambda p: p.surname, fuzz.partial_token_set_ratio),
                 (lambda p: p.fullname, fuzz.partial_ratio),
                 (lambda p: p.fullname, fuzz.partial_token_set_ratio),
             ]
-            for extractor, scorer in pipelines:
+            for idx, (extractor, scorer) in enumerate(pipelines):
                 candidates = fuzzy_candidates(
                     extractor, name, known_people, threshold, scorer
                 )
-                if candidates:
+                if candidates and idx % 2 == 1:
                     break
             # role match
             if not candidates and role:
@@ -242,20 +257,26 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
                             candidates.append((p, score))
 
         # disambiguate
-        result[speaker] = disambiguate(candidates, name, role, full_text, threshold)
-        if not result[speaker] or len(result[speaker]) > 1:
-            unresolved[speaker] = set(candidates)
+        result[raw] = disambiguate(candidates, name, role, full_text, threshold)
+        if not result[raw] or len(result[raw]) > 1:
+            unresolved[raw] = set(candidates)
 
     # second pass: unresolved -> try matching other resolved speakers
     resolved = {s: uris for s, uris in result.items() if len(uris) == 1}
     for s, sc in unresolved.items():
+        max_score = max(c[1] for c in sc) if sc else 0
+        best_candidates = [c for c in sc if c[1] == max_score]
+
         best_match = max(
-            list(resolved.keys()) + ["VOCI", "DEPUTATO", "VOCE", "DEPUTATI"],
+            list(resolved.keys()) + ["VOCI", "DEPUTATO", "VOCE", "DEPUTATI", "MAESTÀ"],
             key=lambda c: fuzz.ratio(s, c),
         )
-        if fuzz.ratio(s, best_match) >= threshold:
+        match_score = fuzz.ratio(s, best_match)
+        if match_score >= threshold and match_score >= max_score:
             result[s] = resolved.get(best_match, set())
+        elif max_score >= threshold:
+            result[s] = {c[0].uri for c in best_candidates}
         else:
-            result[s] = set([c[0].uri for c in sc])
+            result[s] = {c[0].uri for c in sc}
 
     return result
