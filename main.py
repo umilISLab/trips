@@ -9,6 +9,7 @@ from config import (
     OUTPUT_DIR,
     SAMPLE_DOCS_CONFIG,
     VLM_SAMPLING_PARAMS,
+    EARLY_OCR_DIR,
 )
 from document_processor import DocumentProcessor
 from vlm_handler import VLMHandler
@@ -46,7 +47,12 @@ def process_single_document(
         pdf_output_dir = doc_processor.setup_pdf_output_directory(
             seduta_id, pdf_idx, date
         )
-        pages_data_iterator = doc_processor.extract_pages_from_pdf(pdf_content)
+
+        pdf_dir_name = f"{seduta_id}_{pdf_idx:02d}-{str(date)}"
+        ocr_input_dir = os.path.join(EARLY_OCR_DIR, pdf_dir_name)
+        pages_data_iterator = doc_processor.extract_pages_from_pdf(
+            pdf_content, ocr_input_dir
+        )
 
         # Transcribe pages for this PDF
         pdf_transcribed_items = vlm.transcribe_document_pages(
@@ -58,7 +64,7 @@ def process_single_document(
             f"  Post-processing {len(pdf_transcribed_items)} transcribed items for document {seduta_id}..."
         )
         postprocessed_data = postproc.process_transcriptions(
-            pdf_transcribed_items, merge_across_pages=True
+            pdf_transcribed_items, merge_across_pages=False
         )
 
         # 4. Link speakers to Knowledge Base entities
@@ -94,17 +100,18 @@ def process_single_document(
 
 
 def main():
-    # Initialize components
-    doc_processor = DocumentProcessor(CONVOCATIONS_FILE)
-    vlm = VLMHandler()
-    postproc = TranscriptionPostprocessor()
-    kb_retriever = KnowledgeBaseRetriever()
-
     # Load convocations to process
+    doc_processor = DocumentProcessor(CONVOCATIONS_FILE)
     convocations_to_process = doc_processor.load_convocations(
         sample_config=SAMPLE_DOCS_CONFIG
     )
+
     print(f"\nLoaded {len(convocations_to_process)} documents to process.")
+
+    # Initialize components
+    vlm = VLMHandler()
+    postproc = TranscriptionPostprocessor()
+    kb_retriever = KnowledgeBaseRetriever()
 
     for _, doc_row in convocations_to_process.iterrows():
         process_single_document(doc_row, doc_processor, vlm, postproc, kb_retriever)

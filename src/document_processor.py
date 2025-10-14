@@ -6,25 +6,18 @@ from typing import Iterator, Tuple, Any, Dict
 import requests
 import pandas as pd
 import pypdfium2 as pdfium
-import tesserocr
 from tqdm.auto import tqdm
 
 from config import (
     PDF_DOWNLOAD_TIMEOUT,
     PDF_RENDER_SCALE,
     OUTPUT_DIR,
-    TESSERACT_LANG,
-    TESSERACT_PSM,
-    TESSERACT_PATH,
 )
 
 
 class DocumentProcessor:
     def __init__(self, convocations_file: str):
         self.convocations_df = pd.read_csv(convocations_file, sep=";")
-        # self.ocr_engine = tesserocr.PyTessBaseAPI(
-        #     path=TESSERACT_PATH, lang=TESSERACT_LANG, psm=TESSERACT_PSM
-        # )
         os.makedirs(OUTPUT_DIR, exist_ok=True)
 
     def load_convocations(self, sample_config: Dict = None) -> pd.DataFrame:
@@ -70,49 +63,27 @@ class DocumentProcessor:
             print(f"Error downloading {url}: {e}")
             return io.BytesIO()
 
-    def _process_page(self, page_data: Tuple[int, Any]) -> Tuple[Any, str, int]:
-        page_index, page = page_data
-        extracted_text = tesserocr.image_to_text(
-            page, lang=TESSERACT_LANG, psm=TESSERACT_PSM, path=TESSERACT_PATH
-        )
-        return page, extracted_text, page_index
-
     def extract_pages_from_pdf(
         self,
         pdf_content: io.BytesIO,
+        ocr_files_dir: str,
         scale: int = PDF_RENDER_SCALE,
-        max_workers: int = None,
     ) -> Iterator[Tuple[Any, str, int]]:
         """
-        Converts PDF pages to images and extracts bounded text.
+        Converts PDF pages to images and loads pre-computed OCR text from files..
         Yields (PIL_Image, ocr_text_all, page_index).
         """
-        if max_workers is None:
-            max_workers = os.cpu_count() or 1
-
         pdf = pdfium.PdfDocument(pdf_content)
-        page_images = []
+
         for i, page in enumerate(pdf):
             image = page.render(scale=scale).to_pil()
-            page_images.append((i, image))
+            page_index = i
+            ocr_file_path = os.path.join(ocr_files_dir, f"{page_index+1:04d}.txt")
 
-        results = {}
-        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
-            future_to_page = {
-                executor.submit(self._process_page, page_data): page_data[0]
-                for page_data in page_images
-            }
-            with tqdm(
-                total=len(page_images), desc="Extracting text from PDF pages"
-            ) as pbar:
-                for future in concurrent.futures.as_completed(future_to_page):
-                    page_index = future_to_page[future]
-                    result = future.result()
-                    results[page_index] = result
-                    pbar.update(1)
+            with open(ocr_file_path, "r", encoding="utf-8") as f:
+                ocr_text = f.read()
 
-        for i in range(len(page_images)):
-            yield results[i]
+            yield image, ocr_text, page_index
 
     def setup_pdf_output_directory(
         self, doc_id: str, pdf_index: int, doc_date: int

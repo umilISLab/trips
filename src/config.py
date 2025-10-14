@@ -1,5 +1,4 @@
 import torch
-from tesserocr import PSM
 from vllm.sampling_params import GuidedDecodingParams
 
 # Device Configuration
@@ -16,14 +15,12 @@ PROCESSOR_PATH = "Qwen/Qwen2.5-VL-72B-Instruct"
 
 # File Paths
 CONVOCATIONS_FILE = "./data/convocations.csv"
+EARLY_OCR_DIR = "./data/ocr"
 OUTPUT_DIR = "./output"
 
 # PDF Processing
 PDF_RENDER_SCALE = 4
 PDF_DOWNLOAD_TIMEOUT = 120
-TESSERACT_LANG = "ita"
-TESSERACT_PSM = PSM.AUTO_OSD
-TESSERACT_PATH = "/usr/share/tesseract-ocr/5/tessdata/"
 
 # VLLM Configuration
 VLLM_PARAMS = {
