@@ -1,12 +1,10 @@
 import io
 import os
-import concurrent.futures
 from typing import Iterator, Tuple, Any, Dict
 
 import requests
 import pandas as pd
 import pypdfium2 as pdfium
-from tqdm.auto import tqdm
 
 from config import (
     PDF_DOWNLOAD_TIMEOUT,
