@@ -26,7 +26,6 @@ class VLMHandler:
         else:
             self.model = LLM(
                 model=MODEL_PATH,
-                device=DEVICE,
                 **VLLM_PARAMS,
             )
         self.processor = AutoProcessor.from_pretrained(
