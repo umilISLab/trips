@@ -1,21 +1,24 @@
+import os
 import torch
 from vllm.sampling_params import GuidedDecodingParams
 
 # Device Configuration
 DEVICE = (
-    "cuda:0"
+    "cuda"
     if torch.cuda.is_available()
     else "mps" if torch.backends.mps.is_available() else "cpu"
 )
+os.environ["CUDA_VISIBLE_DEVICES"] = "1"
 TENSOR_PARALLEL_SIZE = 1
 
 # Model Paths
 MODEL_PATH = "RedHatAI/Qwen2.5-VL-72B-Instruct-FP8-Dynamic"
 PROCESSOR_PATH = "Qwen/Qwen2.5-VL-72B-Instruct"
+# MODEL_PATH = PROCESSOR_PATH = "Qwen/Qwen3-VL-30B-A3B-Instruct-FP8"
 
 # File Paths
 CONVOCATIONS_FILE = "./data/convocations.csv"
-EARLY_OCR_DIR = "./data/ocr"
+EARLY_OCR_DIR = "./output/ocr"
 OUTPUT_DIR = "./output"
 
 # PDF Processing
@@ -26,7 +29,7 @@ PDF_DOWNLOAD_TIMEOUT = 120
 VLLM_PARAMS = {
     "enforce_eager": False,
     "max_model_len": 16384,
-    "gpu_memory_utilization": 0.95,
+    "gpu_memory_utilization": 0.90,
     "limit_mm_per_prompt": {"video": 0, "image": 1},
     "max_num_batched_tokens": 2048,
     "max_num_seqs": 64,
@@ -46,7 +49,14 @@ VLM_SAMPLING_PARAMS = {
                     "speaker": {"type": "string"},
                     "type": {
                         "type": "string",
-                        "enum": ["header", "title", "main_content", "note", "footnote"],
+                        "enum": [
+                            "header",
+                            "title",
+                            "main_content",
+                            "note",
+                            "footnote",
+                            "table",
+                        ],
                     },
                     "content": {"type": "string"},
                 },
@@ -78,8 +88,8 @@ VLM_TRANSCRIPTION_USER_PROMPT_TEMPLATE = """Transcribe accurately the following 
 
 Split the sentences and extract:
     - speaker_name: the name of the speaker (e.g., "PRESIDENTE", "DEPRETIS", "FACTA, MINISTRO DELL'INTERNO", ...). If not present, infer it from previous sentences on the same page. The speaker remains consistent until a new speaker is explicitly mentioned in uppercase or a new section clearly begins. If not applicable (e.g. for headers, titles, notes, or footnotes), use "none"; if it cannot be inferred (e.g. when at the beginning of the page the text continues from the previous page) use "unknown".
-    - sentence_type: the type of the sentence: "header", "title", "main_content", "note", "footnote". "note" sentences may appear within the main content and are usually enclosed in parentheses, while "footnote" sentences are typically marked with a number in parentheses at the beginning and appear at the bottom of the page. Be sure to extract them as separate sentences.
-    - sentence_content: the complete transcription of the sentence. Report exatly what is written in the document, including punctuation. If the sentence is broken across lines, reconstruct it as a single sentence. If the sentence is incomplete due to continuation on the next page, transcribe only what is visible on the current page.
+    - sentence_type: the type of the sentence: `header`, `title`, `main_content`, `note`, `footnote`, `table`. `note` sentences may appear within the main content and are usually enclosed in parentheses, while `footnote` sentences are typically marked with a number in parentheses at the beginning and appear at the bottom of the page. Be sure to extract them as separate sentences, interrupting `main_content` objects.
+    - sentence_content: the complete transcription of the sentence. Report exactly what is written in the document, including punctuation. If the sentence is broken across lines, reconstruct it as a single sentence. If the sentence is incomplete due to continuation on the next page, transcribe only what is visible on the current page.
 
 Return the result in JSON using the following schema:
 [
@@ -93,19 +103,17 @@ Return the result in JSON using the following schema:
 For example:
 
 input:
-della guerra per l'esercizio finanziario 1900-1901. 
 Atti Parlamentari — 3945 - Camera dei Deputati
 LEGISLATURA XX — 1ª SESSIONE — DISCUSSIONI — TORNATA DEL 28 GENNAIO 1898
-CX.
-TORNATA DI VENERDÌ 28 GENNAIO 1898
+della guerra per l'esercizio finanziario 1900-1901.
 SANTINI . . . . . . . . . . . . . . . . . . . . 3954
 GUGLIELMOTTI . . . . . . . . . . . . . . . . . . . . 3955
-Conversione in legge del Regio decretolegge 6 ottobre 1930, n. 1379 3956
+## Conversione in legge del Regio decretolegge 6 ottobre 1930, n. 1379 3956
 IL PRESIDENTE mette ai voti tale proposizione.
 (La Camera l'adotta all'unanimità).
 Significa poi che domani si farebbe risultare delle acclamazioni nel processo verbale.
 BROFFERIO, ministro dell'agricoltura. Si pre se nt aro no al la Ca me ra tre pe ti zio ni co i nu me ri 78 12, 78 13 e 78 16 .
-E i paesi bimetallici si equilibrano coi paesi monometallici in oro. (Si ride) E i paesi monometallici d'argento superano i bimetallici d'oro e argento e i monometallici d'oro uniti insieme.
+E i paesi bimetallici si equilibrano coi paesi monometallici in oro. (*Si ride*) E i paesi monometallici d'argento superano i bimetallici d'oro e argento e i monometallici d'oro uniti insieme.
 Voci. Segua! Continui!
 FRASCHINI. Siccome è lecito a ciascun deputato di non accettare la proposta del presidente, io non vedo come sia possibile di non votare al-
 (!) Il verbale tace di questa elezione. - Ci consta però dagli archivi della
@@ -114,11 +122,6 @@ Camera eh' essa fu effettivamente approvata in seduta.
 output:
 ```json
 [
-    {{
-        "speaker": "unknown",
-        "type": "main_content",
-        "content": "della guerra per l'esercizio finanziario 1900-1901."
-    }},
     {{
         "speaker": "none",
         "type": "header",
@@ -129,10 +132,10 @@ output:
         "type": "header",
         "content": "LEGISLATURA XX — 1ª SESSIONE — DISCUSSIONI — TORNATA DEL 28 GENNAIO 1898"
     }},
-    {{
-        "speaker": "none",
-        "type": "title",
-        "content": "CX. TORNATA DI VENERDÌ 28 GENNAIO 1898"
+        {{
+        "speaker": "unknown",
+        "type": "main_content",
+        "content": "della guerra per l'esercizio finanziario 1900-1901."
     }},
     {{
         "speaker": "none",
@@ -146,7 +149,7 @@ output:
     }},
     {{
         "speaker": "none",
-        "type": "main_content",
+        "type": "title",
         "content": "Conversione in legge del Regio decretolegge 6 ottobre 1930, n. 1379 3956"
     }},
     {{
@@ -157,7 +160,7 @@ output:
     {{
         "speaker": "none",
         "type": "note",
-        "content": "(La Camera l'adotta all'unanimità)."
+        "content": "(*La Camera l'adotta all'unanimità*)."
     }},
     {{
         "speaker": "PRESIDENTE",
@@ -177,22 +180,22 @@ output:
     {{
         "speaker": "none",
         "type": "note",
-        "content": "(Si ride)"
+        "content": "(*Si ride*)."
     }},
     {{
         "speaker": "BROFFERIO, MINISTRO DELL'AGRICOLTURA",
         "type": "main_content",
         "content": "E i paesi monometallici d'argento superano i bimetallici d'oro e argento e i monometallici d'oro uniti insieme."
     }},
+        {{
+        "speaker": "VOCI",
+        "type": "main_content",
+        "content": "Segua! Continui!"
+    }},
     {{
         "speaker": "FRASCHINI",
         "type": "main_content",
         "content": "Siccome è lecito a ciascun deputato di non accettare la proposta del presidente, io non vedo come sia possibile di non votare al-"
-    }},
-    {{
-        "speaker": "VOCI",
-        "type": "main_content",
-        "content": "Segua! Continui!"
     }},
     {{
         "speaker": "none",
