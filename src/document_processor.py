@@ -87,7 +87,7 @@ class DocumentProcessor:
         self, doc_id: str, pdf_index: int, doc_date: int
     ) -> str:
         """Creates and returns the output directory for a specific PDF."""
-        pdf_dir_name = f"{doc_id}-{pdf_index:02d}-{str(doc_date)}"
+        pdf_dir_name = f"{doc_id}_{pdf_index:02d}-{str(doc_date)}"
         full_pdf_dir = os.path.join(OUTPUT_DIR, pdf_dir_name)
         os.makedirs(full_pdf_dir, exist_ok=True)
         return full_pdf_dir
