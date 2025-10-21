@@ -98,7 +98,7 @@ class KnowledgeBaseRetriever:
             person["surname"] = ""
             return person
 
-    def get_people_in_session(self, session_uri: str):
+    def get_people_in_session(self, session_uri: str, session_date: str):
         """
         Retrieves and merges information about people active in a given parliamentary session.
         Returns a dictionary where keys are person URIs.
@@ -130,8 +130,8 @@ class KnowledgeBaseRetriever:
             SELECT DISTINCT ?persona ?fullname ?name ?surname ?is_deputato
             WHERE {{
                 VALUES ?seduta {{ <{session_uri}> }}
+                VALUES ?seduta_date {{ <{str(session_date)}> }}
                 ?seduta ocd:rif_assemblea ?assemblea .
-                ?seduta dc:date ?seduta_date .
                 ?assemblea ocd:siComponeDi ?deputato_instance .
                 ?deputato_instance ocd:rif_mandatoCamera ?mandatoCamera .
                 ?mandatoCamera dc:date ?mandato_date_range .
@@ -164,7 +164,7 @@ class KnowledgeBaseRetriever:
                 SELECT DISTINCT ?persona ?fullname ?name ?surname ?titoloUfficioParlamentare
                 WHERE {{
                 VALUES ?seduta {{ <{session_uri}> }}
-                ?seduta dc:date ?seduta_date .
+                VALUES ?seduta_date {{ <{str(session_date)}> }}
                 ?seduta ocd:rif_leg ?leg .
                 ?leg (ocd:siComponeDi | ^ocd:rif_leg) ?organo .
                 ?organo ocd:rif_ufficioParlamentare ?ufficioParlamentare .
@@ -199,8 +199,8 @@ class KnowledgeBaseRetriever:
             SELECT DISTINCT ?persona ?fullname ?name ?surname ?membroDi
             WHERE {{
                 VALUES ?seduta {{ <{session_uri}> }}
+                VALUES ?seduta_date {{ <{str(session_date)}> }}
                 ?seduta ocd:rif_leg ?leg .
-                ?seduta dc:date ?seduta_date .
                 ?leg (ocd:siComponeDi | ^ocd:rif_leg) ?organo .
                 ?organo ocd:haMembro ?membro .
                 ?organo dc:title ?membroDi .
@@ -234,7 +234,7 @@ class KnowledgeBaseRetriever:
             SELECT DISTINCT ?persona ?fullname ?name ?surname ?titoloGoverno
             WHERE {{
                 VALUES ?seduta {{ <{session_uri}> }}
-                ?seduta dc:date ?dataSeduta .
+                VALUES ?seduta_date {{ <{str(session_date)}> }}
                 ?seduta ocd:rif_leg ?leg .
                 ?leg ocd:rif_governo ?governo .
                 ?governo dc:date ?dataGoverno .
@@ -244,7 +244,7 @@ class KnowledgeBaseRetriever:
                 BIND(STRAFTER(?dataGoverno, "-") AS ?governo_end_str)
                 
                 # Convert to integers for proper numerical comparison
-                BIND(xsd:integer(?dataSeduta) AS ?seduta_date_int)
+                BIND(xsd:integer(?seduta_date) AS ?seduta_date_int)
                 BIND(xsd:integer(?governo_start_str) AS ?governo_start_int)
                 BIND(xsd:integer(?governo_end_str) AS ?governo_end_int)
                 
