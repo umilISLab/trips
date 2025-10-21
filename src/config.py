@@ -84,7 +84,7 @@ VLM_TRANSCRIPTION_SYSTEM_PROMPT = (
     "Pay close attention to layout cues and OCR text for reading order and content segmentation. "
 )
 
-VLM_TRANSCRIPTION_USER_PROMPT_TEMPLATE = """Transcribe accurately the following page taken from a historical Italian Parliamentary document. Use the OCR transcript as guidance for reading order, but mainly rely on the image for the content to transcribe.
+VLM_TRANSCRIPTION_USER_PROMPT_TEMPLATE = """Transcribe accurately the following page taken from a historical Italian Parliamentary document. Use the OCR transcript as guidance for reading order, but mainly rely on the image for the content to transcribe since the transcription may be incomplete.
 
 Split the sentences and extract:
     - speaker_name: the name of the speaker (e.g., "PRESIDENTE", "DEPRETIS", "FACTA, MINISTRO DELL'INTERNO", ...). If not present, infer it from previous sentences on the same page. The speaker remains consistent until a new speaker is explicitly mentioned in uppercase or a new section clearly begins. If not applicable (e.g. for headers, titles, notes, or footnotes), use "none"; if it cannot be inferred (e.g. when at the beginning of the page the text continues from the previous page) use "unknown".
