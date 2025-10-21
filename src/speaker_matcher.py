@@ -4,11 +4,24 @@
 
 import re
 from typing import List, Dict, Set, Callable, Tuple
+import unicodedata
 import numpy as np
 from thefuzz import fuzz
 from weighted_levenshtein import lev
 from kb_retriever import Person
 
+
+def remove_accents(input_str):
+    """
+    Removes accents from a string by converting it to its closest ASCII representation.
+    """
+    # Normalize the string into 'NFD' form (Normalization Form D)
+    # This separates base characters from their diacritical marks
+    nfkd_form = unicodedata.normalize("NFD", input_str)
+
+    # Encode to ASCII, ignoring non-ASCII characters (the accents)
+    # and then decode back to a string
+    return "".join([c for c in nfkd_form if not unicodedata.combining(c)])
 
 def weighted_levenshtein_ratio(s1: str, s2: str) -> float:
     """
@@ -32,7 +45,7 @@ def weighted_levenshtein_ratio(s1: str, s2: str) -> float:
             substitute_costs[ord(c), ord(v)] = 1.5
             substitute_costs[ord(v), ord(c)] = 1.5
 
-    dist = lev(s1, s2, substitute_costs=substitute_costs)
+    dist = lev(remove_accents(s1), remove_accents(s2), substitute_costs=substitute_costs)
     max_len = max(len(s1), len(s2))
     if max_len == 0:
         return 100
