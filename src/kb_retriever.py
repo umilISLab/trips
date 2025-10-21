@@ -166,7 +166,7 @@ class KnowledgeBaseRetriever:
                 VALUES ?seduta {{ <{session_uri}> }}
                 ?seduta dc:date ?seduta_date .
                 ?seduta ocd:rif_leg ?leg .
-                ?leg ocd:siComponeDi ?organo .
+                ?leg (ocd:siComponeDi | ^ocd:rif_leg) ?organo .
                 ?organo ocd:rif_ufficioParlamentare ?ufficioParlamentare .
                 ?ufficioParlamentare dc:date ?ufficio_date_range .
                 ?ufficioParlamentare ocd:rif_deputato ?deputato_instance .
@@ -201,7 +201,7 @@ class KnowledgeBaseRetriever:
                 VALUES ?seduta {{ <{session_uri}> }}
                 ?seduta ocd:rif_leg ?leg .
                 ?seduta dc:date ?seduta_date .
-                ?leg ocd:siComponeDi ?organo .
+                ?leg (ocd:siComponeDi | ^ocd:rif_leg) ?organo .
                 ?organo ocd:haMembro ?membro .
                 ?organo dc:title ?membroDi .
                 ?membro dc:date ?membro_date_range .
