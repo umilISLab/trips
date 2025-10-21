@@ -98,7 +98,7 @@ class KnowledgeBaseRetriever:
             person["surname"] = ""
             return person
 
-    def get_people_in_session(self, session_uri: str):
+    def get_people_in_session(self, session_uri: str, session_date: str):
         """
         Retrieves and merges information about people active in a given parliamentary session.
         Returns a dictionary where keys are person URIs.
@@ -130,8 +130,8 @@ class KnowledgeBaseRetriever:
             SELECT DISTINCT ?persona ?fullname ?name ?surname ?is_deputato
             WHERE {{
                 VALUES ?seduta {{ <{session_uri}> }}
+                VALUES ?seduta_date {{ <{str(session_date)}> }}
                 ?seduta ocd:rif_assemblea ?assemblea .
-                ?seduta dc:date ?seduta_date .
                 ?assemblea ocd:siComponeDi ?deputato_instance .
                 ?deputato_instance ocd:rif_mandatoCamera ?mandatoCamera .
                 ?mandatoCamera dc:date ?mandato_date_range .
@@ -164,9 +164,9 @@ class KnowledgeBaseRetriever:
                 SELECT DISTINCT ?persona ?fullname ?name ?surname ?titoloUfficioParlamentare
                 WHERE {{
                 VALUES ?seduta {{ <{session_uri}> }}
-                ?seduta dc:date ?seduta_date .
+                VALUES ?seduta_date {{ <{str(session_date)}> }}
                 ?seduta ocd:rif_leg ?leg .
-                ?leg ocd:siComponeDi ?organo .
+                ?leg (ocd:siComponeDi | ^ocd:rif_leg) ?organo .
                 ?organo ocd:rif_ufficioParlamentare ?ufficioParlamentare .
                 ?ufficioParlamentare dc:date ?ufficio_date_range .
                 ?ufficioParlamentare ocd:rif_deputato ?deputato_instance .
@@ -199,9 +199,9 @@ class KnowledgeBaseRetriever:
             SELECT DISTINCT ?persona ?fullname ?name ?surname ?membroDi
             WHERE {{
                 VALUES ?seduta {{ <{session_uri}> }}
+                VALUES ?seduta_date {{ <{str(session_date)}> }}
                 ?seduta ocd:rif_leg ?leg .
-                ?seduta dc:date ?seduta_date .
-                ?leg ocd:siComponeDi ?organo .
+                ?leg (ocd:siComponeDi | ^ocd:rif_leg) ?organo .
                 ?organo ocd:haMembro ?membro .
                 ?organo dc:title ?membroDi .
                 ?membro dc:date ?membro_date_range .
@@ -234,7 +234,7 @@ class KnowledgeBaseRetriever:
             SELECT DISTINCT ?persona ?fullname ?name ?surname ?titoloGoverno
             WHERE {{
                 VALUES ?seduta {{ <{session_uri}> }}
-                ?seduta dc:date ?dataSeduta .
+                VALUES ?seduta_date {{ <{str(session_date)}> }}
                 ?seduta ocd:rif_leg ?leg .
                 ?leg ocd:rif_governo ?governo .
                 ?governo dc:date ?dataGoverno .
@@ -244,7 +244,7 @@ class KnowledgeBaseRetriever:
                 BIND(STRAFTER(?dataGoverno, "-") AS ?governo_end_str)
                 
                 # Convert to integers for proper numerical comparison
-                BIND(xsd:integer(?dataSeduta) AS ?seduta_date_int)
+                BIND(xsd:integer(?seduta_date) AS ?seduta_date_int)
                 BIND(xsd:integer(?governo_start_str) AS ?governo_start_int)
                 BIND(xsd:integer(?governo_end_str) AS ?governo_end_int)
                 
@@ -316,7 +316,7 @@ class KnowledgeBaseRetriever:
                 persona_in_seduta[p_uri]["surname"] or u["surname"].upper()
             )
             persona_in_seduta[p_uri]["ruoli_ufficio"].append(
-                re.split(r", dal [0-9]", u["titoloUfficioParlamentare"])[0]
+                re.split(r", dal [0-9]", u["titoloUfficioParlamentare"])[0].upper()
             )
 
         for m in membri_organi:
@@ -335,7 +335,7 @@ class KnowledgeBaseRetriever:
                 persona_in_seduta[p_uri]["surname"] or m["surname"].upper()
             )
             persona_in_seduta[p_uri]["membro_organo"].append(
-                "MEMBRO DI " + m["membroDi"]
+                "MEMBRO DI " + m["membroDi"].upper()
             )
 
         for g in membri_governo:
@@ -354,7 +354,7 @@ class KnowledgeBaseRetriever:
                 persona_in_seduta[p_uri]["surname"] or g["surname"].upper()
             )
             persona_in_seduta[p_uri]["cariche_governo"].append(
-                re.split(r", dal [0-9]", g["titoloGoverno"])[0]
+                re.split(r", dal [0-9]", g["titoloGoverno"])[0].upper()
             )
 
         existing_uris = set(persona_in_seduta.keys())
@@ -408,3 +408,11 @@ class Person:
         self.roles.extend(self.ruoli_ufficio)
         self.roles.extend(self.membro_organo)
         self.roles.extend(self.cariche_governo)
+
+    def __eq__(self, value: object) -> bool:
+        if not isinstance(value, Person):
+            return False
+        return self.uri == value.uri
+
+    def __hash__(self) -> int:
+        return hash(self.uri)
