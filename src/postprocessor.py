@@ -5,6 +5,13 @@ from typing import List, Dict, Any
 class TranscriptionPostprocessor:
     def __init__(self):
         self.SENTENCE_TERMINATORS = (".", "?", "!")
+        self.ROLE_KEYWORDS = (
+            "presidente",
+            "ministro",
+            "sottosegretario",
+            "relatore",
+            "commissario",
+        )
 
     def _fix_hyphenation(self, text: str) -> str:
         """Removes end-of-line hyphenation."""
@@ -13,6 +20,32 @@ class TranscriptionPostprocessor:
     def _fix_dots(self, text: str) -> str:
         """Fixes multiple dots in the text."""
         return re.sub(r"\s*(\.\s*){2,}", ". ", text)
+
+    def _extract_speaker_role(self, item: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Extracts a speaker's role from the beginning of the content if it matches
+        a specific pattern (e.g., starts lowercase, contains a role keyword, ends with a period).
+        """
+        speaker = item.get("speaker", "none")
+        content = item.get("content", "").strip()
+
+        # Condition 1: Speaker is known.
+        # Condition 2: Content is not empty and starts with a lowercase letter.
+        if speaker not in ["none", "unknown"] and content and content[0].islower():
+            # Split content at the first period.
+            parts = content.split(".", 1)
+            if len(parts) > 1:
+                potential_role = parts[0]
+                remaining_content = parts[1].strip()
+
+                # Condition 3: The part before the period contains a role keyword.
+                if any(
+                    keyword in potential_role.lower() for keyword in self.ROLE_KEYWORDS
+                ):
+                    # It's a match! Update the speaker and content.
+                    item["speaker"] = f"{speaker}, {potential_role.upper()}"
+                    item["content"] = remaining_content
+        return item
 
     def _merge_consecutive_items(
         self, items: List[Dict[str, Any]], merge_across_pages: bool
@@ -80,6 +113,9 @@ class TranscriptionPostprocessor:
                 if current_item.get("speaker", "none") not in ["none", "unknown"]
                 else current_item.get("speaker", "none")
             )
+
+            # Extract speaker role if applicable
+            current_item = self._extract_speaker_role(current_item)
 
             # Fix dots
             current_item["content"] = self._fix_dots(current_item["content"])

@@ -1,10 +1,10 @@
 # TODO speaker molteplici, "Pantano, Di Sant'Onofrio, Modica, Di Lorenzo, Pipitene"
-# TODO check if speaker role is in the content, e.g. "speaker": "CAVOUR", "content": "presidente del Consiglio"
 # TODO check change in PRESIDENTE during the session (sr26002)
 
 import re
 from typing import List, Dict, Set, Callable, Tuple
 import unicodedata
+import string
 import numpy as np
 from thefuzz import fuzz
 from weighted_levenshtein import lev
@@ -87,7 +87,6 @@ def fuzzy_candidates(
     """
     Returns list of (uri, fullname, score, roles) for all p in people
     where scorer(key_extractor(p), target) >= threshold.
-    Roles are retained for later disambiguation.
     """
     results = []
     for p in people:
