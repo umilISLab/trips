@@ -89,7 +89,7 @@ VLM_TRANSCRIPTION_USER_PROMPT_TEMPLATE = """Transcribe accurately the following 
 Split the sentences and extract:
     - speaker_name: the name of the speaker (e.g., "PRESIDENTE", "DEPRETIS", "FACTA, MINISTRO DELL'INTERNO", ...). If not present, infer it from previous sentences on the same page. The speaker remains consistent until a new speaker is explicitly mentioned in uppercase or a new section clearly begins. If not applicable (e.g. for headers, titles, notes, or footnotes), use "none"; if it cannot be inferred (e.g. when at the beginning of the page the text continues from the previous page) use "unknown".
     - sentence_type: the type of the sentence: `header`, `title`, `main_content`, `note`, `footnote`, `table`. `note` sentences may appear within the main content and are usually enclosed in parentheses, while `footnote` sentences are typically marked with a number in parentheses at the beginning and appear at the bottom of the page. Be sure to extract them as separate sentences, interrupting `main_content` objects.
-    - sentence_content: the complete transcription of the sentence. Report exactly what is written in the document, including punctuation. If the sentence is broken across lines, reconstruct it as a single sentence. If the sentence is incomplete due to continuation on the next page, transcribe only what is visible on the current page.
+    - sentence_content: the complete transcription of the sentence. Report exactly what is written in the document, including punctuation. If the sentence is broken across lines, reconstruct it as a single sentence. If the sentence is incomplete due to continuation on the next page, transcribe only what is visible on the current page. If the sentence includes special annotations (e.g., "*Si ride*"), include them in the transcription as a separate note. Always report text emphatization with italics.
 
 Return the result in JSON using the following schema:
 [
@@ -111,7 +111,7 @@ GUGLIELMOTTI . . . . . . . . . . . . . . . . . . . . 3955
 ## Conversione in legge del Regio decretolegge 6 ottobre 1930, n. 1379 3956
 IL PRESIDENTE mette ai voti tale proposizione.
 (La Camera l'adotta all'unanimità).
-Significa poi che domani si farebbe risultare delle acclamazioni nel processo verbale.
+Significa poi che domani *si farebbe risultare* delle acclamazioni nel processo verbale.
 BROFFERIO, ministro dell'agricoltura. Si pre se nt aro no al la Ca me ra tre pe ti zio ni co i nu me ri 78 12, 78 13 e 78 16 .
 E i paesi bimetallici si equilibrano coi paesi monometallici in oro. (*Si ride*) E i paesi monometallici d'argento superano i bimetallici d'oro e argento e i monometallici d'oro uniti insieme.
 Voci. Segua! Continui!
@@ -165,7 +165,7 @@ output:
     {{
         "speaker": "PRESIDENTE",
         "type": "main_content",
-        "content": "Significa poi che domani si farebbe risultare delle acclamazioni nel processo verbale."
+        "content": "Significa poi che domani *si farebbe risultare* delle acclamazioni nel processo verbale."
     }},
     {{
         "speaker": "BROFFERIO, MINISTRO DELL'AGRICOLTURA",
