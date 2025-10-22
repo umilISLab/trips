@@ -224,6 +224,7 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
                 role = "VICEPRESIDENTE: UFFICIO DI PRESIDENZA"
             else:
                 role = "PRESIDENTE: UFFICIO DI PRESIDENZA"
+            name = presidente_text
         else:
             # surname/fullname pipelines
             pipelines = [
