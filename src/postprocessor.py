@@ -18,8 +18,23 @@ class TranscriptionPostprocessor:
         return re.sub(r"(?<=[a-z])-\s(?=[a-z])", "", text)
 
     def _fix_dots(self, text: str) -> str:
-        """Fixes multiple dots in the text."""
-        return re.sub(r"\s*(\.\s*){2,}", ". ", text)
+        """
+        Fixes multiple dots in the text, preserving ellipses (...).
+        """
+
+        def replacer(match: re.Match) -> str:
+            # Count the number of dots in the matched sequence.
+            dot_count = match.group(0).count(".")
+            # If there are exactly three dots, it's an ellipsis.
+            if dot_count == 3:
+                return "... "
+            # Otherwise, it's a sentence terminator that needs to be fixed.
+            else:
+                return ". "
+
+        # This regex finds any sequence of 2 or more dots, with or without spaces,
+        # and passes the match to our replacer function.
+        return re.sub(r"(\s*\.\s*){2,}", replacer, text)
 
     def _extract_speaker_role(self, item: Dict[str, Any]) -> Dict[str, Any]:
         """
