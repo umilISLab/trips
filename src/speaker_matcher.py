@@ -71,8 +71,10 @@ def extract_presidente_text(document_data: List[Dict]) -> str:
                 item["content"]
                 .upper()
                 .split("PRESIDENZA", 1)[1]
+                .translate(
+                    str.maketrans(string.punctuation, " " * len(string.punctuation))
+                )
                 .strip()
-                .translate(str.maketrans("", "", string.punctuation))
             )
     return ""
 
