@@ -79,7 +79,7 @@ def format_transcription_entry(entry):
     """Formats a single transcription entry into markdown."""
     content = entry.get("content", "")
     speaker = entry.get("speaker", "none")
-    text_type = entry.get("type", "main_content")
+    text_type = entry.get("type", "text")
     speaker_uri = entry.get("speaker_uri", "none")
 
     prefix = ""
@@ -95,9 +95,9 @@ def format_transcription_entry(entry):
 
     if text_type in ["note", "footnote"]:
         return f"{prefix} _{content}_"
-    if text_type in ["header", "title"]:
+    if text_type in ["page-header", "section-header"]:
         return f"#### {prefix}{content}"
-    # 'main_content' and any other type
+    # 'text' and any other type
     return f"{prefix} {content}"
 
 

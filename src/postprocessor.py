@@ -18,8 +18,23 @@ class TranscriptionPostprocessor:
         return re.sub(r"(?<=[a-z])-\s(?=[a-z])", "", text)
 
     def _fix_dots(self, text: str) -> str:
-        """Fixes multiple dots in the text."""
-        return re.sub(r"\s*(\.\s*){2,}", ". ", text)
+        """
+        Fixes multiple dots in the text, preserving ellipses (...).
+        """
+
+        def replacer(match: re.Match) -> str:
+            # Count the number of dots in the matched sequence.
+            dot_count = match.group(0).count(".")
+            # If there are exactly three dots, it's an ellipsis.
+            if dot_count == 3:
+                return "... "
+            # Otherwise, it's a sentence terminator that needs to be fixed.
+            else:
+                return ". "
+
+        # This regex finds any sequence of 2 or more dots, with or without spaces,
+        # and passes the match to our replacer function.
+        return re.sub(r"(\s*\.\s*){2,}", replacer, text)
 
     def _extract_speaker_role(self, item: Dict[str, Any]) -> Dict[str, Any]:
         """
@@ -99,11 +114,11 @@ class TranscriptionPostprocessor:
         # Pre-process items to prepare them for merging
         pre_processed_items = []
         current_page_idx = -1
-        first_main_content_block = True
+        first_text_block = True
         for item_dict in document_items:
             if item_dict["page_number_in_pdf"] != current_page_idx:
                 current_page_idx = item_dict["page_number_in_pdf"]
-                first_main_content_block = True
+                first_text_block = True
 
             current_item = item_dict.copy()
 
@@ -121,21 +136,15 @@ class TranscriptionPostprocessor:
             current_item["content"] = self._fix_dots(current_item["content"])
 
             # Infer speaker for 'unknown' main content
-            if (
-                current_item["type"] == "main_content"
-                and current_item["speaker"] == "unknown"
-            ):
+            if current_item["type"] == "text" and current_item["speaker"] == "unknown":
                 inferred_speaker = "unknown"
                 for prev_item in reversed(pre_processed_items):
                     if (
-                        prev_item["type"] in ["title", "header"]
-                        and not first_main_content_block
+                        prev_item["type"] in ["page-header", "section-header"]
+                        and not first_text_block
                     ):
                         break
-                    if (
-                        prev_item["type"] == "main_content"
-                        and prev_item["speaker"] != "none"
-                    ):
+                    if prev_item["type"] == "text" and prev_item["speaker"] != "none":
                         inferred_speaker = prev_item["speaker"]
                         break
                 current_item["speaker"] = inferred_speaker
@@ -143,10 +152,10 @@ class TranscriptionPostprocessor:
             pre_processed_items.append(current_item)
 
             if (
-                current_item.get("type") == "main_content"
+                current_item.get("type") == "text"
                 and current_item.get("speaker") != "none"
             ):
-                first_main_content_block = False
+                first_text_block = False
 
         # Merge consecutive items based on the pre-processed data
         merged_items = self._merge_consecutive_items(
