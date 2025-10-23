@@ -101,7 +101,7 @@ def main():
         output_parts = []
         last_speaker = None
         for item in document:
-            if item["type"] == "header":
+            if item["type"] == "page-header":
                 continue
             current_speaker = item["speaker"]
             content = item["content"]
