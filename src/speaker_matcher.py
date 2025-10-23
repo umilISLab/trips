@@ -193,7 +193,8 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
 
         # skip generic
         if re.search(
-            r"(?<![a-zA-Z])(VOCI|DEPUTATO|VOCE|DEPUTATI|MAESTÀ)(?![a-zA-Z])", name
+            r"(?<![a-zA-Z])(VOCI|DEPUTATO|VOCE|DEPUTATI|MAESTA|SUAMAESTAILRE)(?![a-zA-Z])",
+            name,
         ):
             result[raw] = set()
             continue
