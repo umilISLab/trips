@@ -36,7 +36,7 @@ def process_single_document(
     print(f"\n--- Processing Seduta: {seduta_uri} - Date: {date} ---")
 
     # 1. Retrieve people from Knowledge Base for this session
-    known_people_in_session = kb_retriever.get_people_in_session(seduta_uri)
+    known_people_in_session = kb_retriever.get_people_in_session(seduta_uri, date)
 
     # 2. Process each PDF associated with the document
     pdf_links = doc_metadata["seduta_url"].split("|")
