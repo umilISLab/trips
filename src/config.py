@@ -1,4 +1,3 @@
-import os
 import torch
 from vllm.sampling_params import GuidedDecodingParams
 
@@ -8,8 +7,8 @@ DEVICE = (
     if torch.cuda.is_available()
     else "mps" if torch.backends.mps.is_available() else "cpu"
 )
-os.environ["CUDA_VISIBLE_DEVICES"] = "1"
-TENSOR_PARALLEL_SIZE = 1
+# os.environ["CUDA_VISIBLE_DEVICES"] = "1"
+TENSOR_PARALLEL_SIZE = 2
 
 # Model Paths
 MODEL_PATH = "RedHatAI/Qwen2.5-VL-72B-Instruct-FP8-Dynamic"
@@ -18,7 +17,7 @@ PROCESSOR_PATH = "Qwen/Qwen2.5-VL-72B-Instruct"
 
 # File Paths
 CONVOCATIONS_FILE = "./data/convocations.csv"
-EARLY_OCR_DIR = "./output/ocr"
+EARLY_OCR_DIR = "./output/ocr-val"
 OUTPUT_DIR = "./output"
 
 # PDF Processing
@@ -29,12 +28,13 @@ PDF_DOWNLOAD_TIMEOUT = 120
 VLLM_PARAMS = {
     "enforce_eager": False,
     "max_model_len": 16384,
-    "gpu_memory_utilization": 0.90,
+    "gpu_memory_utilization": 0.95,
     "limit_mm_per_prompt": {"video": 0, "image": 1},
-    "max_num_batched_tokens": 2048,
+    "max_num_batched_tokens": 32768,
     "max_num_seqs": 64,
     "enable_prefix_caching": True,
     "enable_chunked_prefill": True,
+    "guided_decoding_backend": "xgrammar",
 }
 VLM_SAMPLING_PARAMS = {
     "temperature": 0.0,
@@ -50,9 +50,9 @@ VLM_SAMPLING_PARAMS = {
                     "type": {
                         "type": "string",
                         "enum": [
-                            "header",
-                            "title",
-                            "main_content",
+                            "page-header",
+                            "section-header",
+                            "text",
                             "note",
                             "footnote",
                             "table",
@@ -87,9 +87,9 @@ VLM_TRANSCRIPTION_SYSTEM_PROMPT = (
 VLM_TRANSCRIPTION_USER_PROMPT_TEMPLATE = """Transcribe accurately the following page taken from a historical Italian Parliamentary document. Use the OCR transcript as guidance for reading order, but mainly rely on the image for the content to transcribe since the transcription may be incomplete.
 
 Split the sentences and extract:
-    - speaker_name: the name of the speaker (e.g., "PRESIDENTE", "DEPRETIS", "FACTA, MINISTRO DELL'INTERNO", ...). If not present, infer it from previous sentences on the same page. The speaker remains consistent until a new speaker is explicitly mentioned in uppercase or a new section clearly begins. If not applicable (e.g. for headers, titles, notes, or footnotes), use "none"; if it cannot be inferred (e.g. when at the beginning of the page the text continues from the previous page) use "unknown".
-    - sentence_type: the type of the sentence: `header`, `title`, `main_content`, `note`, `footnote`, `table`. `note` sentences may appear within the main content and are usually enclosed in parentheses, while `footnote` sentences are typically marked with a number in parentheses at the beginning and appear at the bottom of the page. Be sure to extract them as separate sentences, interrupting `main_content` objects.
-    - sentence_content: the complete transcription of the sentence. Report exactly what is written in the document, including punctuation. If the sentence is broken across lines, reconstruct it as a single sentence. If the sentence is incomplete due to continuation on the next page, transcribe only what is visible on the current page. If the sentence includes special annotations (e.g., "*Si ride*"), include them in the transcription as a separate note. Always report text emphatization with italics.
+    - speaker_name: the name of the speaker (e.g., "PRESIDENTE", "DEPRETIS", "FACTA, MINISTRO DELL'INTERNO", ...). If not present, infer it from previous sentences on the same page. The speaker remains consistent until a new speaker is explicitly mentioned in uppercase or a new section clearly begins. If not applicable (e.g. for page-headers, section-headers, notes, or footnotes), use "none"; if it cannot be inferred (e.g. when at the beginning of the page the text continues from the previous page) use "unknown".
+    - sentence_type: the type of the sentence: `page-header`, `section-header`, `text`, `note`, `footnote`, `table`. `note` sentences may appear within the main text and are usually enclosed in parentheses, while `footnote` sentences are typically marked with a number in parentheses at the beginning and appear at the bottom of the page. Be sure to extract them as separate sentences, interrupting `text` objects.
+    - sentence_content: the complete transcription of the sentence. Report exactly what is written in the document, including punctuation. If the sentence is broken across lines, reconstruct it as a single sentence. If the sentence is incomplete due to continuation on the next page, transcribe only what is visible on the current page. If the sentence includes special annotations (e.g., "*Si ride*"), include them as a separate object of type `note`. Always report text emphatization with italics.
 
 Return the result in JSON using the following schema:
 [
@@ -124,37 +124,37 @@ output:
 [
     {{
         "speaker": "none",
-        "type": "header",
+        "type": "page-header",
         "content": "Atti Parlamentari — 3945 - Camera dei Deputati"
     }},
     {{
         "speaker": "none",
-        "type": "header",
+        "type": "page-header",
         "content": "LEGISLATURA XX — 1ª SESSIONE — DISCUSSIONI — TORNATA DEL 28 GENNAIO 1898"
     }},
         {{
         "speaker": "unknown",
-        "type": "main_content",
+        "type": "text",
         "content": "della guerra per l'esercizio finanziario 1900-1901."
     }},
     {{
         "speaker": "none",
-        "type": "main_content",
+        "type": "text",
         "content": "SANTINI 3954"
     }},
     {{
         "speaker": "none",
-        "type": "main_content",
+        "type": "text",
         "content": "GUGLIELMOTTI 3955"
     }},
     {{
         "speaker": "none",
-        "type": "title",
+        "type": "section-header",
         "content": "Conversione in legge del Regio decretolegge 6 ottobre 1930, n. 1379 3956"
     }},
     {{
         "speaker": "PRESIDENTE",
-        "type": "main_content",
+        "type": "text",
         "content": "mette ai voti tale proposizione."
     }},
     {{
@@ -164,17 +164,17 @@ output:
     }},
     {{
         "speaker": "PRESIDENTE",
-        "type": "main_content",
+        "type": "text",
         "content": "Significa poi che domani *si farebbe risultare* delle acclamazioni nel processo verbale."
     }},
     {{
         "speaker": "BROFFERIO, MINISTRO DELL'AGRICOLTURA",
-        "type": "main_content",
+        "type": "text",
         "content": "Si presentarono alla Camera tre petizioni coi numeri 7812, 7813 e 7816."
     }},
     {{
         "speaker": "BROFFERIO, MINISTRO DELL'AGRICOLTURA",
-        "type": "main_content",
+        "type": "text",
         "content": "E i paesi bimetallici si equilibrano coi paesi monometallici in oro."
     }},
     {{
@@ -184,17 +184,17 @@ output:
     }},
     {{
         "speaker": "BROFFERIO, MINISTRO DELL'AGRICOLTURA",
-        "type": "main_content",
+        "type": "text",
         "content": "E i paesi monometallici d'argento superano i bimetallici d'oro e argento e i monometallici d'oro uniti insieme."
     }},
         {{
         "speaker": "VOCI",
-        "type": "main_content",
+        "type": "text",
         "content": "Segua! Continui!"
     }},
     {{
         "speaker": "FRASCHINI",
-        "type": "main_content",
+        "type": "text",
         "content": "Siccome è lecito a ciascun deputato di non accettare la proposta del presidente, io non vedo come sia possibile di non votare al-"
     }},
     {{
