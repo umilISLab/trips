@@ -2,7 +2,7 @@
 # TODO check change in PRESIDENTE during the session (sr26002)
 
 import re
-from typing import List, Dict, Set, Callable, Tuple
+from typing import List, Dict, Set, Callable, Tuple, Union
 import unicodedata
 import string
 import numpy as np
@@ -99,8 +99,57 @@ def fuzzy_candidates(
     return results
 
 
+def get_iterative_averaged_candidates(
+    target: str,
+    people: List[Person],
+    pipelines: List[Tuple[Callable, Callable]],
+    threshold: int,
+) -> List[Tuple[Person, float]]:
+    """
+    Finds candidates by iteratively applying pairs of scoring functions.s.
+
+    Args:
+        target: The normalized speaker name to match against.
+        people: A list of Person objects to check.
+        pipelines: A list of (key_extractor, scorer) tuples.
+        threshold: The minimum score on at least one scorer to be considered.
+
+    Returns:
+        A list of (Person, average_score) tuples for the first set of candidates found.
+    """
+    # Dictionary to store the list of scores for each person
+    all_scores = {p: [] for p in people}
+
+    # Loop through the pipelines in chunks of 2
+    for i in range(0, len(pipelines), 2):
+        chunk = pipelines[i : i + 2]
+
+        # Run the current chunk of pipelines for every person and accumulate scores
+        for p in people:
+            for extractor, scorer in chunk:
+                key = remove_accents(extractor(p) or "")
+                score = scorer(key, target)
+                all_scores[p].append(score)
+
+        # After this chunk, check if we have any candidates
+        current_candidates = []
+        for p in people:
+            # A person is a candidate if ANY of their accumulated scores are above the threshold
+            if any(s >= threshold for s in all_scores[p]):
+                # If they are a candidate, calculate their average score using ALL scores so far
+                average_score = sum(all_scores[p]) / len(all_scores[p])
+                current_candidates.append((p, average_score))
+
+        # If we found any candidates in this pass, we are done.
+        if current_candidates:
+            return current_candidates
+
+    # If the loop completes and no candidates were ever found, return an empty list
+    return []
+
+
 def disambiguate(
-    candidates: List[Tuple[Person, int]],
+    candidates: List[Tuple[Person, Union[int, float]]],
     speaker_name: str,
     speaker_role: str,
     full_text: str,
@@ -132,10 +181,16 @@ def disambiguate(
             top = role_matched
 
     # 3) tie-break by fullname similarity
-    fn_scores = [
-        (p, fuzz.partial_token_sort_ratio(remove_accents(p.fullname), speaker_name))
-        for p, _ in top
-    ]
+    if "PRESIDENTE" in speaker_role:
+        fn_scores = [
+            (p, fuzz.partial_token_set_ratio(remove_accents(p.fullname), speaker_name))
+            for p, _ in top
+        ]
+    else:
+        fn_scores = [
+            (p, fuzz.partial_token_sort_ratio(remove_accents(p.fullname), speaker_name))
+            for p, _ in top
+        ]
     best_score = max(s[1] for s in fn_scores)
     best = [s for s in fn_scores if s[1] == best_score]
     if len(best) == 1 and best[0][1] >= threshold:
@@ -166,7 +221,7 @@ def disambiguate(
 
     # 6) weighted distance
     weighted_scores = [
-        (c[0], weighted_levenshtein_ratio(c[0].fullname, speaker_name)) for c in best
+        (c[0], weighted_levenshtein_ratio(c[0].surname, speaker_name)) for c in best
     ]
     best_weighted = max(s[1] for s in weighted_scores)
     best = [s for s in weighted_scores if s[1] == best_weighted]
@@ -185,7 +240,7 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
     full_text = "\n".join(item.get("content", "") for item in document_data).upper()
     presidente_text = extract_presidente_text(document_data)
 
-    unresolved: Dict[str, Set[str]] = {}
+    unresolved: Dict[str, Set[Tuple[Person, float]]] = {}
     result: Dict[str, Set[str]] = {}
 
     # first pass: individual matching
@@ -238,12 +293,9 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
                 (lambda p: p.fullname, fuzz.partial_ratio),
                 (lambda p: p.fullname, fuzz.partial_token_set_ratio),
             ]
-            for idx, (extractor, scorer) in enumerate(pipelines):
-                candidates = fuzzy_candidates(
-                    extractor, name, known_people, threshold, scorer
-                )
-                if candidates and idx % 2 == 1:
-                    break
+            candidates = get_iterative_averaged_candidates(
+                name, known_people, pipelines, threshold
+            )
             # role match
             if not candidates and role:
                 for p in known_people:
@@ -267,18 +319,28 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
     resolved = {s: uris for s, uris in result.items() if len(uris) == 1}
     for s, sc in unresolved.items():
         max_score = max(c[1] for c in sc) if sc else 0
-        best_candidates = [c for c in sc if c[1] == max_score]
 
-        best_match = max(
-            list(resolved.keys()) + ["VOCI", "DEPUTATO", "VOCE", "DEPUTATI", "MAESTÀ"],
-            key=lambda c: fuzz.ratio(s, c),
-        )
-        match_score = fuzz.ratio(s, best_match)
-        if match_score >= threshold and match_score >= max_score:
-            result[s] = resolved.get(best_match, set())
-        elif max_score >= threshold:
-            result[s] = {c[0].uri for c in best_candidates}
+        if max_score == 0 and "PRESIDENTE" in s:
+            fuzzy_candidates(
+                lambda p: p.surname,
+                presidente_text,
+                known_people,
+                threshold,
+                fuzz.token_set_ratio,
+            )
         else:
-            result[s] = {c[0].uri for c in sc}
+            best_candidates = [c for c in sc if c[1] == max_score]
+            best_match = max(
+                list(resolved.keys())
+                + ["VOCI", "DEPUTATO", "VOCE", "DEPUTATI", "MAESTÀ"],
+                key=lambda c: fuzz.ratio(s, c),
+            )
+            match_score = fuzz.ratio(s, best_match)
+            if match_score >= threshold and match_score >= max_score:
+                result[s] = resolved.get(best_match, set())
+            elif max_score >= threshold:
+                result[s] = {c[0].uri for c in best_candidates}
+            else:
+                result[s] = {c[0].uri for c in sc}
 
     return result
