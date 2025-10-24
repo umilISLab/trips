@@ -321,13 +321,16 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
         max_score = max(c[1] for c in sc) if sc else 0
 
         if max_score == 0 and "PRESIDENTE" in s:
-            fuzzy_candidates(
-                lambda p: p.surname,
-                presidente_text,
-                known_people,
-                threshold,
-                fuzz.token_set_ratio,
-            )
+            results[s] = [
+                c[0].uri
+                for c in fuzzy_candidates(
+                    lambda p: p.surname,
+                    presidente_text,
+                    known_people,
+                    threshold,
+                    fuzz.token_set_ratio,
+                )
+            ]
         else:
             best_candidates = [c for c in sc if c[1] == max_score]
             best_match = max(
