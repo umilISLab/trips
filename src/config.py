@@ -1,3 +1,4 @@
+import os
 import torch
 from vllm.sampling_params import GuidedDecodingParams
 
@@ -7,8 +8,8 @@ DEVICE = (
     if torch.cuda.is_available()
     else "mps" if torch.backends.mps.is_available() else "cpu"
 )
-# os.environ["CUDA_VISIBLE_DEVICES"] = "1"
-TENSOR_PARALLEL_SIZE = 2
+os.environ["CUDA_VISIBLE_DEVICES"] = "1"
+TENSOR_PARALLEL_SIZE = 1
 
 # Model Paths
 MODEL_PATH = "RedHatAI/Qwen2.5-VL-72B-Instruct-FP8-Dynamic"
@@ -36,6 +37,7 @@ VLLM_PARAMS = {
     "enable_chunked_prefill": True,
     "guided_decoding_backend": "xgrammar",
 }
+
 VLM_SAMPLING_PARAMS = {
     "temperature": 0.0,
     "frequency_penalty": 0.01,
@@ -87,9 +89,9 @@ VLM_TRANSCRIPTION_SYSTEM_PROMPT = (
 VLM_TRANSCRIPTION_USER_PROMPT_TEMPLATE = """Transcribe accurately the following page taken from a historical Italian Parliamentary document. Use the OCR transcript as guidance for reading order, but mainly rely on the image for the content to transcribe since the transcription may be incomplete.
 
 Split the sentences and extract:
-    - speaker_name: the name of the speaker (e.g., "PRESIDENTE", "DEPRETIS", "FACTA, MINISTRO DELL'INTERNO", ...). If not present, infer it from previous sentences on the same page. The speaker remains consistent until a new speaker is explicitly mentioned in uppercase or a new section clearly begins. If not applicable (e.g. for page-headers, section-headers, notes, or footnotes), use "none"; if it cannot be inferred (e.g. when at the beginning of the page the text continues from the previous page) use "unknown".
-    - sentence_type: the type of the sentence: `page-header`, `section-header`, `text`, `note`, `footnote`, `table`. `note` sentences may appear within the main text and are usually enclosed in parentheses, while `footnote` sentences are typically marked with a number in parentheses at the beginning and appear at the bottom of the page. Be sure to extract them as separate sentences, interrupting `text` objects.
-    - sentence_content: the complete transcription of the sentence. Report exactly what is written in the document, including punctuation. If the sentence is broken across lines, reconstruct it as a single sentence. If the sentence is incomplete due to continuation on the next page, transcribe only what is visible on the current page. If the sentence includes special annotations (e.g., "*Si ride*"), include them as a separate object of type `note`. Always report text emphatization with italics.
+    - speaker_name: the name of the speaker (e.g., "PRESIDENTE", "DEPRETIS"). Report also the role if present, e.g. "FACTA, MINISTRO DELL'INTERNO". If the speaker name is not present, infer it from previous sentences on the same page. The speaker remains consistent until a new speaker is explicitly mentioned in uppercase. The speaker name is "none" for sentence types other than text, or when the speaker reports neutral text, such as the content of an article. The speaker is "unknown" if the speaker cannot be inferred, e.g. when the text continues from the previous page or an unknown speaker starts to talk after neutral text.
+    - sentence_type: the type of the sentence: `page-header`, `section-header`, `text`, `note`, `footnote`, `table`. `note` sentences appear within the main text and are enclosed in parentheses; they report comments or other events happening during the sesison. Be sure to extract them as separate sentences, interrupting `text` objects. `footnote` sentences are typically marked with a number in parentheses and appear at the bottom of the page.
+    - sentence_content: the complete transcription of the sentence. Report exactly what is written in the document, including punctuation. Reconstruct sentences broken across lines as a single sentence. If the sentence is incomplete due to continuation on the next page, transcribe only what is visible on the current page. If the sentence includes a comment (e.g., "*Si ride*"), interrupt the current sentence and report the comment as a separate object of type `note`.
 
 Return the result in JSON using the following schema:
 [
@@ -112,8 +114,8 @@ GUGLIELMOTTI . . . . . . . . . . . . . . . . . . . . 3955
 IL PRESIDENTE mette ai voti tale proposizione.
 (La Camera l'adotta all'unanimità).
 Significa poi che domani *si farebbe risultare* delle acclamazioni nel processo verbale.
-BROFFERIO, ministro dell'agricoltura. Si pre se nt aro no al la Ca me ra tre pe ti zio ni co i nu me ri 78 12, 78 13 e 78 16 .
-E i paesi bimetallici si equilibrano coi paesi monometallici in oro. (*Si ride*) E i paesi monometallici d'argento superano i bimetallici d'oro e argento e i monometallici d'oro uniti insieme.
+BROFFERIO, *ministro dell'agricoltura*. Si pre se nt aro no al la Ca me ra tre pe ti zio ni co i nu me ri 78 12, 78 13 e 78 16 .
+E i paesi bimetallici si equilibrano coi paesi monometallici in oro. (*Ilaria*) E i paesi monometallici d'argento superano i bimetallici d'oro e argento e i monometallici d'oro uniti insieme.
 Voci. Segua! Continui!
 FRASCHINI. Siccome è lecito a ciascun deputato di non accettare la proposta del presidente, io non vedo come sia possibile di non votare al-
 (!) Il verbale tace di questa elezione. - Ci consta però dagli archivi della
@@ -160,12 +162,12 @@ output:
     {{
         "speaker": "none",
         "type": "note",
-        "content": "(*La Camera l'adotta all'unanimità*)."
+        "content": "(La Camera l'adotta all'unanimità)."
     }},
     {{
         "speaker": "PRESIDENTE",
         "type": "text",
-        "content": "Significa poi che domani *si farebbe risultare* delle acclamazioni nel processo verbale."
+        "content": "Significa poi che domani si farebbe risultare delle acclamazioni nel processo verbale."
     }},
     {{
         "speaker": "BROFFERIO, MINISTRO DELL'AGRICOLTURA",
@@ -180,7 +182,7 @@ output:
     {{
         "speaker": "none",
         "type": "note",
-        "content": "(*Si ride*)."
+        "content": "(Ilarità)."
     }},
     {{
         "speaker": "BROFFERIO, MINISTRO DELL'AGRICOLTURA",
