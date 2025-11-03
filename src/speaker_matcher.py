@@ -256,6 +256,10 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
             result[raw] = set()
             continue
 
+        if re.search(r"(?<![a-zA-Z])(DUCE|IL DUCE)(?![a-zA-Z])", name):
+            result[raw] = {"http://dati.camera.it/ocd/persona.rdf/pr4690"}
+            continue
+
         if any(r in name for r in ["PRESIDENTE", "MINISTRO"]):
             role = name
             name = ""
