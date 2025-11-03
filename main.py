@@ -44,6 +44,10 @@ def process_single_document(
         print(f"Processing PDF {pdf_idx + 1}/{len(pdf_links)}: {pdf_url}")
 
         pdf_content = doc_processor.download_pdf(pdf_url)
+        if len(pdf_content.getbuffer()) == 0:
+            print(f"  Skipping PDF {pdf_url} due to download error.")
+            continue
+
         pdf_output_dir = doc_processor.setup_pdf_output_directory(
             seduta_id, pdf_idx, date
         )
