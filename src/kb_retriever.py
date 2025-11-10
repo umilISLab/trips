@@ -115,7 +115,7 @@ class KnowledgeBaseRetriever:
         """
         self.sparql.setQuery(q_legislature)
         leg_results = self._parse_sparql_results(self.sparql.queryAndConvert())
-        time.sleep(0.5)
+        time.sleep(1)
 
         json_politicians_uris = set()
         if leg_results:
@@ -160,7 +160,7 @@ class KnowledgeBaseRetriever:
             }}"""
         self.sparql.setQuery(q_deputies)
         deputati = self._parse_sparql_results(self.sparql.queryAndConvert())
-        time.sleep(0.5)
+        time.sleep(1)
 
         # 2. Parliamentary Officers
         q_officers = f"""
@@ -196,7 +196,7 @@ class KnowledgeBaseRetriever:
             }}"""
         self.sparql.setQuery(q_officers)
         ufficiali = self._parse_sparql_results(self.sparql.queryAndConvert())
-        time.sleep(0.5)
+        time.sleep(1)
 
         # 3. Members of Organs (e.g., committees)
         q_members_organs = f"""
@@ -232,7 +232,7 @@ class KnowledgeBaseRetriever:
             }}"""
         self.sparql.setQuery(q_members_organs)
         membri_organi = self._parse_sparql_results(self.sparql.queryAndConvert())
-        time.sleep(0.5)
+        time.sleep(1)
 
         # 4. Government Members active during the session
         q_gov_members = f"""
@@ -280,7 +280,7 @@ class KnowledgeBaseRetriever:
             }}"""
         self.sparql.setQuery(q_gov_members)
         membri_governo = self._parse_sparql_results(self.sparql.queryAndConvert())
-        time.sleep(0.5)
+        time.sleep(1)
 
         persona_in_seduta = defaultdict(
             lambda: {
@@ -380,7 +380,7 @@ class KnowledgeBaseRetriever:
             new_politicians_data = self._parse_sparql_results(
                 self.sparql.queryAndConvert()
             )
-            time.sleep(0.5)
+            time.sleep(1)
 
             for p_data in new_politicians_data:
                 checked_p_data = self._check_person(p_data)
