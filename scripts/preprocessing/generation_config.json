@@ -1,0 +1,6 @@
+{
+    "temperature": 0.1, 
+    "top_p": 1.0, 
+    "repetition_penalty": 1.2, 
+    "max_tokens": 16384
+}

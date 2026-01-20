@@ -1,5 +1,3 @@
-# TODO got 28 from regno_30 (assemblea) while total is 566
-
 from tqdm.auto import tqdm
 import pandas as pd
 from SPARQLWrapper import SPARQLWrapper, JSON
