@@ -4,6 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import List, Dict, Any
 import re
+from urllib.error import HTTPError
 from SPARQLWrapper import SPARQLWrapper, JSON
 
 from config import SPARQL_ENDPOINT
@@ -23,6 +24,34 @@ class KnowledgeBaseRetriever:
             self.legislature_deputati = json.load(f)
         with open(MAP_FILE, "r", encoding="utf-8") as f:
             self.legislature_map = json.load(f)
+
+    def _execute_query_with_retry(self, max_retries=5, initial_wait=2):
+        """
+        Executes the SPARQL query with automatic retries on HTTP 503 errors.
+        Implements exponential backoff strategy.
+        """
+        wait_time = initial_wait
+        for attempt in range(max_retries):
+            try:
+                return self.sparql.queryAndConvert()
+            except Exception as e:
+                # Check if it is an HTTP error
+                is_retryable = False
+                if isinstance(e, HTTPError) and e.code in [500, 502, 503, 504]:
+                    is_retryable = True
+
+                # If it's the last attempt or not a retryable error, raise it
+                if attempt == max_retries - 1 or not is_retryable:
+                    print(
+                        f"SPARQL Query failed after {attempt + 1} attempts. Error: {e}"
+                    )
+                    raise e
+
+                print(
+                    f"SPARQL request failed with {e}. Retrying in {wait_time} seconds... (Attempt {attempt + 1}/{max_retries})"
+                )
+                time.sleep(wait_time)
+                wait_time *= 2  # Exponential backoff
 
     def _parse_sparql_results(self, results: Dict[str, Any]) -> List[Dict[str, Any]]:
         parsed_results = []
@@ -114,8 +143,8 @@ class KnowledgeBaseRetriever:
             }}
         """
         self.sparql.setQuery(q_legislature)
-        leg_results = self._parse_sparql_results(self.sparql.queryAndConvert())
-        time.sleep(0.5)
+        leg_results = self._parse_sparql_results(self._execute_query_with_retry())
+        time.sleep(1)
 
         json_politicians_uris = set()
         if leg_results:
@@ -159,8 +188,8 @@ class KnowledgeBaseRetriever:
                 BIND (1 AS ?is_deputato)
             }}"""
         self.sparql.setQuery(q_deputies)
-        deputati = self._parse_sparql_results(self.sparql.queryAndConvert())
-        time.sleep(0.5)
+        deputati = self._parse_sparql_results(self._execute_query_with_retry())
+        time.sleep(1)
 
         # 2. Parliamentary Officers
         q_officers = f"""
@@ -195,8 +224,8 @@ class KnowledgeBaseRetriever:
                 FILTER(?seduta_date_int >= ?ufficio_start_int && ?seduta_date_int <= ?ufficio_end_int)
             }}"""
         self.sparql.setQuery(q_officers)
-        ufficiali = self._parse_sparql_results(self.sparql.queryAndConvert())
-        time.sleep(0.5)
+        ufficiali = self._parse_sparql_results(self._execute_query_with_retry())
+        time.sleep(1)
 
         # 3. Members of Organs (e.g., committees)
         q_members_organs = f"""
@@ -231,8 +260,8 @@ class KnowledgeBaseRetriever:
                 FILTER(?seduta_date_int >= ?membro_start_int && ?seduta_date_int <= ?membro_end_int)
             }}"""
         self.sparql.setQuery(q_members_organs)
-        membri_organi = self._parse_sparql_results(self.sparql.queryAndConvert())
-        time.sleep(0.5)
+        membri_organi = self._parse_sparql_results(self._execute_query_with_retry())
+        time.sleep(1)
 
         # 4. Government Members active during the session
         q_gov_members = f"""
@@ -279,8 +308,8 @@ class KnowledgeBaseRetriever:
                 FILTER(?seduta_date_int >= ?membro_start_int && ?seduta_date_int <= ?membro_end_int)
             }}"""
         self.sparql.setQuery(q_gov_members)
-        membri_governo = self._parse_sparql_results(self.sparql.queryAndConvert())
-        time.sleep(0.5)
+        membri_governo = self._parse_sparql_results(self._execute_query_with_retry())
+        time.sleep(1)
 
         persona_in_seduta = defaultdict(
             lambda: {
@@ -378,9 +407,9 @@ class KnowledgeBaseRetriever:
             """
             self.sparql.setQuery(q_new_politicians)
             new_politicians_data = self._parse_sparql_results(
-                self.sparql.queryAndConvert()
+                self._execute_query_with_retry()
             )
-            time.sleep(0.5)
+            time.sleep(1)
 
             for p_data in new_politicians_data:
                 checked_p_data = self._check_person(p_data)
