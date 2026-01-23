@@ -1,5 +1,4 @@
 beautifulsoup4==4.13.4
-flash-attn==2.7.4.post1
 lxml==6.0.0
 jiwer==3.1.0
 numpy==2.2.4
