@@ -1,22 +1,19 @@
 import os
-import sys
 import pandas as pd
 
-sys.path.append("./src")
-
-from config import (
+from chamberact.config import (
     CONVOCATIONS_FILE,
     OUTPUT_DIR,
     SAMPLE_DOCS_CONFIG,
     VLM_SAMPLING_PARAMS,
     EARLY_OCR_DIR,
 )
-from document_processor import DocumentProcessor
-from vlm_handler import VLMHandler
-from postprocessor import TranscriptionPostprocessor
-from kb_retriever import KnowledgeBaseRetriever
-from utils import save_json
-from speaker_matcher import match_speakers_to_uris
+from chamberact.document_processor import DocumentProcessor
+from chamberact.vlm_handler import VLMHandler
+from chamberact.postprocessor import TranscriptionPostprocessor
+from chamberact.kb_retriever import KnowledgeBaseRetriever
+from chamberact.utils import save_json
+from chamberact.speaker_matcher import match_speakers_to_uris
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 os.makedirs(os.path.join(OUTPUT_DIR, "processed"), exist_ok=True)

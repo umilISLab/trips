@@ -6,7 +6,7 @@ import requests
 import pandas as pd
 import pypdfium2 as pdfium
 
-from config import (
+from .config import (
     PDF_DOWNLOAD_TIMEOUT,
     PDF_RENDER_SCALE,
     OUTPUT_DIR,

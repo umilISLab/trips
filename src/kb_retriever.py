@@ -7,7 +7,7 @@ import re
 from urllib.error import HTTPError
 from SPARQLWrapper import SPARQLWrapper, JSON
 
-from config import SPARQL_ENDPOINT
+from .config import SPARQL_ENDPOINT
 
 DEPUTATI_FILE = "./data/legislature_deputati.json"
 MAP_FILE = "./data/legislature_map.json"

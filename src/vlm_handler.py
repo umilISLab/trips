@@ -3,7 +3,7 @@ from transformers import AutoProcessor
 from vllm import LLM, SamplingParams
 from qwen_vl_utils import process_vision_info
 
-from config import (
+from .config import (
     DEVICE,
     TENSOR_PARALLEL_SIZE,
     MODEL_PATH,
@@ -12,7 +12,7 @@ from config import (
     VLM_TRANSCRIPTION_USER_PROMPT_TEMPLATE,
     VLM_TRANSCRIPTION_SYSTEM_PROMPT,
 )
-from utils import parse_vlm_json_output, robust_json_load, save_json
+from .utils import parse_vlm_json_output, robust_json_load, save_json
 
 
 class VLMHandler:

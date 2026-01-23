@@ -8,7 +8,7 @@ import string
 import numpy as np
 from thefuzz import fuzz
 from weighted_levenshtein import lev
-from kb_retriever import Person
+from .kb_retriever import Person
 
 
 def remove_accents(input_str):
