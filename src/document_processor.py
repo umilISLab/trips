@@ -14,8 +14,8 @@ from .config import (
 
 
 class DocumentProcessor:
-    def __init__(self, convocations_file: str):
-        self.convocations_df = pd.read_csv(convocations_file, sep=";")
+    def __init__(self, convocations_file: str, sep: str = ";"):
+        self.convocations_df = pd.read_csv(convocations_file, sep=sep)
         os.makedirs(OUTPUT_DIR, exist_ok=True)
 
     def load_convocations(self, sample_config: Dict = None) -> pd.DataFrame:
