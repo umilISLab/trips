@@ -1,0 +1,364 @@
+{
+  "regno_01": {
+    "start_date": "1848-05-08",
+    "end_date": "1848-12-30",
+    "presidenti": [
+      "Gaspare Coller"
+    ]
+  },
+  "regno_02": {
+    "start_date": "1849-02-01",
+    "end_date": "1849-03-30",
+    "presidenti": [
+      "Giuseppe Manno"
+    ]
+  },
+  "regno_03": {
+    "start_date": "1849-07-30",
+    "end_date": "1849-11-20",
+    "presidenti": [
+      "Giuseppe Manno"
+    ]
+  },
+  "regno_04": {
+    "start_date": "1849-12-20",
+    "end_date": "1853-11-21",
+    "presidenti": [
+      "Giuseppe Manno"
+    ]
+  },
+  "regno_05": {
+    "start_date": "1853-12-19",
+    "end_date": "1857-07-16",
+    "presidenti": [
+      "Giuseppe Manno",
+      "Cesare Alfieri di Sostegno"
+    ]
+  },
+  "regno_06": {
+    "start_date": "1857-12-14",
+    "end_date": "1860-01-21",
+    "presidenti": [
+      "Cesare Alfieri di Sostegno"
+    ]
+  },
+  "regno_07": {
+    "start_date": "1860-04-02",
+    "end_date": "1860-12-28",
+    "presidenti": [
+      "Cesare Alfieri di Sostegno"
+    ]
+  },
+  "regno_08": {
+    "start_date": "1861-02-18",
+    "end_date": "1865-09-07",
+    "presidenti": [
+      "Settimo Ruggero",
+      "Federico Sclopis di Salerano",
+      "Giuseppe Manno"
+    ]
+  },
+  "regno_09": {
+    "start_date": "1865-11-18",
+    "end_date": "1867-02-13",
+    "presidenti": [
+      "Gabrio Casati"
+    ]
+  },
+  "regno_10": {
+    "start_date": "1867-03-22",
+    "end_date": "1870-11-02",
+    "presidenti": [
+      "Gabrio Casati"
+    ]
+  },
+  "regno_11": {
+    "start_date": "1870-12-05",
+    "end_date": "1874-09-20",
+    "presidenti": [
+      "Vincenzo Torrearsa (Fardella di)"
+    ]
+  },
+  "regno_12": {
+    "start_date": "1874-11-23",
+    "end_date": "1876-10-03",
+    "presidenti": [
+      "Luigi Des Ambrois de Nevache",
+      "Giuseppe Pasolini"
+    ]
+  },
+  "regno_13": {
+    "start_date": "1876-11-20",
+    "end_date": "1880-05-02",
+    "presidenti": [
+      "Sebastiano Tecchio"
+    ]
+  },
+  "regno_14": {
+    "start_date": "1880-05-26",
+    "end_date": "1882-09-25",
+    "presidenti": [
+      "Sebastiano Tecchio"
+    ]
+  },
+  "regno_15": {
+    "start_date": "1882-11-22",
+    "end_date": "1886-04-27",
+    "presidenti": [
+      "Sebastiano Tecchio",
+      "Giacomo Durando"
+    ]
+  },
+  "regno_16": {
+    "start_date": "1886-06-10",
+    "end_date": "1890-08-03",
+    "presidenti": [
+      "Giacomo Durando",
+      "Domenico Farini"
+    ]
+  },
+  "regno_17": {
+    "start_date": "1890-12-10",
+    "end_date": "1892-09-27",
+    "presidenti": [
+      "Domenico Farini"
+    ]
+  },
+  "regno_18": {
+    "start_date": "1892-11-23",
+    "end_date": "1895-01-13",
+    "presidenti": [
+      "Domenico Farini"
+    ]
+  },
+  "regno_19": {
+    "start_date": "1895-06-10",
+    "end_date": "1897-03-02",
+    "presidenti": [
+      "Domenico Farini"
+    ]
+  },
+  "regno_20": {
+    "start_date": "1897-04-05",
+    "end_date": "1900-05-17",
+    "presidenti": [
+      "Domenico Farini",
+      "Giuseppe Saracco"
+    ]
+  },
+  "regno_21": {
+    "start_date": "1900-06-16",
+    "end_date": "1904-10-18",
+    "presidenti": [
+      "Giuseppe Saracco"
+    ]
+  },
+  "regno_22": {
+    "start_date": "1904-11-30",
+    "end_date": "1909-02-08",
+    "presidenti": [
+      "Tancredi Canonico",
+      "Giuseppe Manfredi"
+    ]
+  },
+  "regno_23": {
+    "start_date": "1909-03-24",
+    "end_date": "1913-09-29",
+    "presidenti": [
+      "Giuseppe Manfredi"
+    ]
+  },
+  "regno_24": {
+    "start_date": "1913-11-27",
+    "end_date": "1919-09-29",
+    "presidenti": [
+      "Giuseppe Manfredi",
+      "Adeodato Bonasi"
+    ]
+  },
+  "regno_25": {
+    "start_date": "1919-12-01",
+    "end_date": "1921-04-07",
+    "presidenti": [
+      "Tommaso Tittoni"
+    ]
+  },
+  "regno_26": {
+    "start_date": "1921-06-11",
+    "end_date": "1923-12-10",
+    "presidenti": [
+      "Tommaso Tittoni"
+    ]
+  },
+  "regno_27": {
+    "start_date": "1924-05-24",
+    "end_date": "1929-01-21",
+    "presidenti": [
+      "Tommaso Tittoni"
+    ]
+  },
+  "regno_28": {
+    "start_date": "1929-04-20",
+    "end_date": "1934-01-19",
+    "presidenti": [
+      "Luigi Federzoni"
+    ]
+  },
+  "regno_29": {
+    "start_date": "1934-04-28",
+    "end_date": "1939-03-02",
+    "presidenti": [
+      "Luigi Federzoni"
+    ]
+  },
+  "regno_30": {
+    "start_date": "1939-03-23",
+    "end_date": "1943-08-05",
+    "presidenti": [
+      "Giacomo Suardo",
+      "Paolo Thaon di Revel"
+    ]
+  },
+  "repubblica_01": {
+    "start_date": "1948-05-08",
+    "end_date": "1953-06-24",
+    "presidenti": [
+      "Ivanoe Bonomi",
+      "Enrico De Nicola",
+      "Giuseppe Paratore",
+      "Meuccio Ruini"
+    ]
+  },
+  "repubblica_02": {
+    "start_date": "1953-06-25",
+    "end_date": "1958-06-11",
+    "presidenti": [
+      "Cesare Merzagora"
+    ]
+  },
+  "repubblica_03": {
+    "start_date": "1958-06-12",
+    "end_date": "1963-05-15",
+    "presidenti": [
+      "Cesare Merzagora"
+    ]
+  },
+  "repubblica_04": {
+    "start_date": "1963-05-16",
+    "end_date": "1968-06-04",
+    "presidenti": [
+      "Cesare Merzagora",
+      "Ennio Zelioli Lanzini"
+    ]
+  },
+  "repubblica_05": {
+    "start_date": "1968-06-05",
+    "end_date": "1972-05-24",
+    "presidenti": [
+      "Amintore Fanfani"
+    ]
+  },
+  "repubblica_06": {
+    "start_date": "1972-05-25",
+    "end_date": "1976-07-04",
+    "presidenti": [
+      "Amintore Fanfani",
+      "Giovanni Spagnolli"
+    ]
+  },
+  "repubblica_07": {
+    "start_date": "1976-07-05",
+    "end_date": "1979-06-19",
+    "presidenti": [
+      "Amintore Fanfani"
+    ]
+  },
+  "repubblica_08": {
+    "start_date": "1979-06-20",
+    "end_date": "1983-07-11",
+    "presidenti": [
+      "Amintore Fanfani",
+      "Tommaso Morlino",
+      "Vittorino (l.) Colombo"
+    ]
+  },
+  "repubblica_09": {
+    "start_date": "1983-07-12",
+    "end_date": "1987-07-01",
+    "presidenti": [
+      "Francesco Cossiga",
+      "Amintore Fanfani",
+      "Giovanni Malagodi"
+    ]
+  },
+  "repubblica_10": {
+    "start_date": "1987-07-02",
+    "end_date": "1992-04-22",
+    "presidenti": [
+      "Giovanni Spadolini"
+    ]
+  },
+  "repubblica_11": {
+    "start_date": "1992-04-24",
+    "end_date": "1994-04-14",
+    "presidenti": [
+      "Giovanni Spadolini"
+    ]
+  },
+  "repubblica_12": {
+    "start_date": "1994-04-16",
+    "end_date": "1996-05-08",
+    "presidenti": [
+      "Carlo Luigi Scognamiglio Pasini"
+    ]
+  },
+  "repubblica_13": {
+    "start_date": "1996-05-09",
+    "end_date": "2001-05-29",
+    "presidenti": [
+      "Nicola Mancino"
+    ]
+  },
+  "repubblica_14": {
+    "start_date": "2001-05-30",
+    "end_date": "2006-04-27",
+    "presidenti": [
+      "Marcello Pera"
+    ]
+  },
+  "repubblica_15": {
+    "start_date": "2006-04-29",
+    "end_date": "2008-04-28",
+    "presidenti": [
+      "Franco Marini"
+    ]
+  },
+  "repubblica_16": {
+    "start_date": "2008-04-29",
+    "end_date": "2013-03-14",
+    "presidenti": [
+      "Renato Schifani"
+    ]
+  },
+  "repubblica_17": {
+    "start_date": "2013-03-16",
+    "end_date": "2018-03-22",
+    "presidenti": [
+      "Pietro Grasso"
+    ]
+  },
+  "repubblica_18": {
+    "start_date": "2018-03-24",
+    "end_date": "2022-10-12",
+    "presidenti": [
+      "Maria Elisabetta Alberti Casellati"
+    ]
+  },
+  "repubblica_19": {
+    "start_date": "2022-10-13",
+    "end_date": null,
+    "presidenti": [
+      "Ignazio La Russa"
+    ]
+  }
+}
