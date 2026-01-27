@@ -275,6 +275,10 @@ def match_speakers_to_uris(speakers, known_people, document_data, threshold=75):
                         "UFFICIO DI PRESIDENZA" in r for r in p.roles
                     ):
                         candidates.append((p, 0))
+            else:
+                for p in known_people:
+                    if any("PRESIDENTE: UFFICIO DI PRESIDENZA" in r for r in p.roles):
+                        candidates.append((p, 0))
             if not candidates:
                 for p in known_people:
                     if any("UFFICIO DI PRESIDENZA" in r for r in p.roles):
