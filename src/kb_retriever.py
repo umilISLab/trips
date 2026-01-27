@@ -10,6 +10,7 @@ from SPARQLWrapper import SPARQLWrapper, JSON
 from .config import SPARQL_ENDPOINT
 
 DEPUTATI_FILE = "./data/legislature_deputati.json"
+SENATO_FILE = "./data/legislature_senatori.json"
 MAP_FILE = "./data/legislature_map.json"
 
 
@@ -22,6 +23,8 @@ class KnowledgeBaseRetriever:
         # Load data from JSON files
         with open(DEPUTATI_FILE, "r", encoding="utf-8") as f:
             self.legislature_deputati = json.load(f)
+        with open(SENATO_FILE, "r", encoding="utf-8") as f:
+            self.legislature_senatori = json.load(f)
         with open(MAP_FILE, "r", encoding="utf-8") as f:
             self.legislature_map = json.load(f)
 
@@ -426,6 +429,74 @@ class KnowledgeBaseRetriever:
                     )
 
         return [Person(**p) for p in persona_in_seduta.values()]
+
+    def get_people_in_senate(self, legislature: str):
+        """
+        Retrieves all senators active during a given legislature period.
+        Returns a list of Person objects.
+        """
+        print(f"Querying Knowledge Base for senate legislature {legislature}.")
+
+        leg_info = self.legislature_senatori.get(legislature)
+
+        q_senators = f"""
+            SELECT DISTINCT ?persona ?fullname ?name ?surname
+            WHERE {{
+                # Bind the User Range (Target)
+                VALUES ?target_start_str {{ <{leg_info["start_date"].replace("-", "")}> }}
+                VALUES ?target_end_str {{ <{leg_info["end_date"].replace("-", "")}> }}
+                BIND(xsd:integer(?target_start_str) AS ?target_start_int)
+                BIND(xsd:integer(?target_end_str) AS ?target_end_int)
+
+                # Find Person and Mandate
+                ?persona a foaf:Person .
+                ?persona ocd:rif_mandatoSenato ?mandatoSenato .
+                ?mandatoSenato dc:date ?mandato_date_range .
+
+                # Optional Details
+                OPTIONAL {{ ?persona dc:title ?fullname }}
+                OPTIONAL {{ ?persona foaf:firstName ?name }}
+                OPTIONAL {{ ?persona foaf:surname ?surname }}
+
+                # Parse Mandate Dates (DB)
+                BIND(STRBEFORE(?mandato_date_range, "-") AS ?mandato_start_str)
+                BIND(STRAFTER(?mandato_date_range, "-") AS ?mandato_end_str)
+
+                BIND(xsd:integer(?mandato_start_str) AS ?mandato_start_int)
+                BIND(xsd:integer(?mandato_end_str) AS ?mandato_end_int) 
+
+                FILTER(
+                    ?target_start_int <= ?mandato_end_int && 
+                    ?mandato_start_int <= ?target_end_int
+                )
+            }}"""
+        self.sparql.setQuery(q_senators)
+        senators = self._parse_sparql_results(self._execute_query_with_retry())
+        time.sleep(1)
+
+        people = []
+        for s in senators:
+            s = self._check_person(s)
+            if s is None:
+                continue
+            p_uri = s["persona"]
+            person = Person(
+                uri=p_uri,
+                fullname=s["fullname"].upper(),
+                name=s["name"].upper(),
+                surname=s["surname"].upper(),
+                is_deputato=False,
+                ruoli_ufficio=[],
+                membro_organo=[],
+                cariche_governo=(
+                    ["PRESIDENTE: UFFICIO DI PRESIDENZA"]
+                    if s["fullname"].upper() in leg_info.get("presidenti")
+                    else []
+                ),
+            )
+            people.append(person)
+
+        return people
 
 
 @dataclass
