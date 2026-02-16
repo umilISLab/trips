@@ -12,8 +12,20 @@ import jiwer
 import pandas as pd
 from lxml import etree  # STRICTLY REQUIRED for reference paper logic
 
+# --- Fix imports when running from project root ---
+# Add the project root and src directory to Python path
+script_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.abspath(os.path.join(script_dir, "../.."))
+src_dir = os.path.join(project_root, "src")
+dots_ocr_dir = os.path.join(project_root, "dots.ocr")
+
+if src_dir not in sys.path:
+    sys.path.insert(0, src_dir)
+if dots_ocr_dir not in sys.path:
+    sys.path.insert(0, dots_ocr_dir)
+
 # --- Imports from your project structure ---
-from chamberact.config import VLM_SAMPLING_PARAMS, CONVOCATIONS_FILE
+from chamberact.chamberact.config import VLM_SAMPLING_PARAMS, CONVOCATIONS_FILE
 from chamberact.vlm_handler import VLMHandler
 from chamberact.postprocessor import TranscriptionPostprocessor
 from chamberact.kb_retriever import KnowledgeBaseRetriever
@@ -45,6 +57,40 @@ def normalize_text(text):
     return text
 
 
+def postprocess_dots_ocr_output(text):
+    """Post-process DotsOCR output to clean up formatting artifacts.
+
+    Removes:
+    - Markdown bold formatting (**text**)
+    - Markdown italic formatting (*text* and _text_)
+    - Markdown headers (# ## ### etc.)
+    - End-of-line hyphenation (re-joins hyphenated words)
+    """
+    if not text:
+        return ""
+
+    # Remove markdown bold (**text**)
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+
+    # Remove markdown italic (*text* but not inside words)
+    text = re.sub(r"(?<!\w)\*(.+?)\*(?!\w)", r"\1", text)
+
+    # Remove markdown italic with underscores (_text_)
+    text = re.sub(r"(?<!\w)_(.+?)_(?!\w)", r"\1", text)
+
+    # Remove markdown headers (# ## ### etc. at start of lines)
+    text = re.sub(r"^#+\s*", "", text, flags=re.MULTILINE)
+
+    # Remove end-of-line hyphenation (rejoin hyphenated words)
+    # Matches lowercase letter followed by hyphen, whitespace/newline, then lowercase letter
+    text = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", text)
+
+    # Also handle hyphenation at line breaks specifically
+    text = re.sub(r"(?<=[a-z])-\n(?=[a-z])", "", text)
+
+    return text
+
+
 def extract_text_from_dots_output(output_dir, filename_base):
     """Parses JSON output from DotsOCR."""
     json_filename = f"{filename_base}_page_0.json"
@@ -69,7 +115,7 @@ def extract_text_from_dots_output(output_dir, filename_base):
     return extracted_text
 
 
-def run_dots_ocr_on_image(parser: DotsOCRParser, image_path: str) -> str:
+def run_dots_ocr_on_image(parser: DotsOCRParser, image_path: str) -> tuple[str, str]:
     """Runs DotsOCR on a single image via temp PDF."""
     with tempfile.TemporaryDirectory() as temp_dir:
         try:
@@ -86,13 +132,15 @@ def run_dots_ocr_on_image(parser: DotsOCRParser, image_path: str) -> str:
 
             parser_output_dir = os.path.join(temp_dir, filename_base)
             ocr_text = extract_text_from_dots_output(parser_output_dir, filename_base)
-            return ocr_text
+            # Apply post-processing to clean up DotsOCR output
+            postprocessed_ocr_text = postprocess_dots_ocr_output(ocr_text)
+            return ocr_text, postprocessed_ocr_text
         except Exception as e:
             print(
                 f"Error processing image {image_path} with DotsOCR: {e}",
                 file=sys.stderr,
             )
-            return ""
+            return "", ""
 
 
 def get_speakers_from_xml(xml_content):
@@ -102,6 +150,9 @@ def get_speakers_from_xml(xml_content):
     1. Uses lxml.
     2. Finds <speech is_president='true'>, counts as 'president', removes element.
     3. Finds remaining <speech>, extracts 'speaker' attr, splits by '/'.
+
+    For presidents (is_president="true"): Always count as "president" regardless of speaker value.
+    For non-presidents: Only count if speaker is identified (not "none" or "unknown").
     """
     try:
         root = etree.fromstring(bytes(xml_content, encoding="utf-8"))
@@ -111,19 +162,23 @@ def get_speakers_from_xml(xml_content):
     speaker_list = []
 
     # Logic Step 1: Handle Presidents
+    # Always count presidents, even if speaker="none", because is_president is what matters
     for element in root.findall(".//speech[@is_president='true']"):
         speaker_list.append("president")
         parent = element.getparent()
         if parent is not None:
             parent.remove(element)
 
-    # Logic Step 2: Handle remaining speakers
+    # Logic Step 2: Handle remaining speakers (non-presidents)
+    # Only count if speaker is identified
     for element in root.findall(".//speech"):
         spk_attr = element.get("speaker")
         if spk_attr:
             # Reference logic: split URI and take last part
             clean_speaker = str(spk_attr).split("/")[-1]
-            speaker_list.append(clean_speaker)
+            # Exclude "none" and "unknown" speakers for non-presidents
+            if clean_speaker not in ["none", "unknown"]:
+                speaker_list.append(clean_speaker)
 
     return speaker_list
 
@@ -261,6 +316,7 @@ def main():
     # --- STEP 1: PREPROCESSING (Small VLM) ---
     print("\n--- Starting Preprocessing (DotsOCR) ---")
     pages_data = []
+    dots_ocr_outputs = []  # Store DotsOCR outputs for intermediate evaluation
     sorted_images = sorted([f for f in os.listdir(JPG_PATH) if f.endswith(".jpg")])
 
     for i, img_file in enumerate(sorted_images):
@@ -268,10 +324,18 @@ def main():
         print(f"Preprocessing image {i+1}/{len(sorted_images)}: {img_file}")
 
         image = Image.open(img_path)
-        ocr_text = run_dots_ocr_on_image(ocr_parser, img_path)
+        ocr_text, postprocessed_ocr_text = run_dots_ocr_on_image(ocr_parser, img_path)
 
         # Append data. Note: i is 0-based index here.
         pages_data.append((image, ocr_text, i))
+        dots_ocr_outputs.append(
+            postprocessed_ocr_text
+        )  # Save for intermediate evaluation
+
+        # Save DotsOCR intermediate output to file (1-based indexing)
+        dots_ocr_filename = f"{PREDICTIONS_PATH}/{i + 1}_dots_ocr.txt"
+        with open(dots_ocr_filename, "w", encoding="utf-8") as f:
+            f.write(ocr_text)
 
     # --- STEP 2: TRANSCRIPTION (Large VLM) ---
     print("\n--- Starting Transcription (Large VLM) ---")
@@ -449,6 +513,23 @@ def main():
         norm_wer.append(jiwer.wer(normalized_ground_truth, normalized_extracted))
         norm_cer.append(jiwer.cer(normalized_ground_truth, normalized_extracted))
 
+    # --- DOTS OCR INTERMEDIATE EVALUATION ---
+    print("\n--- Computing DotsOCR Intermediate Metrics ---")
+    dots_wer = []
+    dots_cer = []
+    dots_norm_wer = []
+    dots_norm_cer = []
+
+    for idx, dots_ocr_text in enumerate(dots_ocr_outputs):
+        gt_text = gold_standard_transcriptions[idx]
+        dots_wer.append(jiwer.wer(gt_text, dots_ocr_text))
+        dots_cer.append(jiwer.cer(gt_text, dots_ocr_text))
+
+        normalized_ground_truth = normalize_text(gt_text)
+        normalized_dots = normalize_text(dots_ocr_text)
+        dots_norm_wer.append(jiwer.wer(normalized_ground_truth, normalized_dots))
+        dots_norm_cer.append(jiwer.cer(normalized_ground_truth, normalized_dots))
+
     # --- FINAL EVALUATION ---
     print("\n--- Computing Tagging Metrics (Reference Paper Method) ---")
 
@@ -459,6 +540,10 @@ def main():
     print("\n--- Final Results ---")
 
     with open(f"{PREDICTIONS_PATH}/metrics.txt", "w") as f:
+        f.write("=" * 50 + "\n")
+        f.write("FULL PIPELINE (DotsOCR + VLM) METRICS\n")
+        f.write("=" * 50 + "\n\n")
+
         f.write("Word Error Rate (WER):\n")
         f.write(f"Average: {sum(wer) / len(wer) if wer else 0}\n")
         f.write("Character Error Rate (CER):\n")
@@ -481,6 +566,23 @@ def main():
             )
             print(output_str.strip())
             f.write(output_str + "\n")
+
+        f.write("\n" + "=" * 50 + "\n")
+        f.write("DOTS OCR ONLY (INTERMEDIATE STEP) METRICS\n")
+        f.write("=" * 50 + "\n\n")
+
+        f.write("Word Error Rate (WER):\n")
+        f.write(f"Average: {sum(dots_wer) / len(dots_wer) if dots_wer else 0}\n")
+        f.write("Character Error Rate (CER):\n")
+        f.write(f"Average: {sum(dots_cer) / len(dots_cer) if dots_cer else 0}\n")
+        f.write("Normalized WER:\n")
+        f.write(
+            f"Average: {sum(dots_norm_wer) / len(dots_norm_wer) if dots_norm_wer else 0}\n"
+        )
+        f.write("Normalized CER:\n")
+        f.write(
+            f"Average: {sum(dots_norm_cer) / len(dots_norm_cer) if dots_norm_cer else 0}\n\n"
+        )
 
     print("\n--- Evaluation Finished ---")
 
