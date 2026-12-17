@@ -4,6 +4,8 @@ Shared, dependency-free settings. ML/vLLM settings live in src/vlm_config.py.
 
 # File Paths
 CONVOCATIONS_FILE = "./data/convocations.csv"
+# Republic sitting numbers, used to name outputs s{LL}{NNNN} (src/sitting_names.py)
+REPUBLIC_SITTINGS_FILE = "./data/republic_sittings.csv"
 EARLY_OCR_DIR = "./output/ocr"
 # CONVOCATIONS_FILE = "./data/convocations_30_regno_full.csv"
 # EARLY_OCR_DIR = "./output/ocr-r30"

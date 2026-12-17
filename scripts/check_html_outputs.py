@@ -27,6 +27,7 @@ from bs4 import BeautifulSoup  # noqa: E402
 from src.config import HTML_LEGISLATURES, OUTPUT_DIR  # noqa: E402
 from src.html_fetch import iter_metas, read_raw  # noqa: E402
 from src.html_link import load_or_build_roster  # noqa: E402
+from src.sitting_names import file_id_from_dati_id, republic_file_id  # noqa: E402
 
 PROCESSED = os.path.join(OUTPUT_DIR, "processed")
 KEYS = ["speaker", "type", "content", "page_number_in_pdf", "speaker_uri", "speaker_group", "intervention_id", "source_url"]
@@ -35,7 +36,8 @@ P = "http://dati.camera.it/ocd/persona.rdf/p"
 
 
 def output_path(seduta_id: str) -> str | None:
-    hits = glob.glob(os.path.join(PROCESSED, f"{seduta_id}_00-*.json"))
+    """Processed file of a sitting given its dati.camera.it id (`s19_140` -> s190140_00-*.json)."""
+    hits = glob.glob(os.path.join(PROCESSED, f"{file_id_from_dati_id(seduta_id)}_00-*.json"))
     return hits[0] if hits else None
 
 
@@ -47,10 +49,19 @@ def load(seduta_id: str) -> list[dict] | None:
         return json.load(f)
 
 
+def path_file_id(path: str) -> str:
+    """`.../s190140_00-20230712.json` -> `s190140`."""
+    return re.search(r"(s\d{6})_00-\d{8}\.json$", path).group(1)
+
+
+def path_leg(path: str) -> int:
+    return int(path_file_id(path)[1:3])
+
+
 def html_outputs() -> list[str]:
-    pattern = re.compile(r"s(\d+)_\d+_00-\d{8}\.json$")
+    pattern = re.compile(r"s(\d{2})\d{4}_00-\d{8}\.json$")
     return sorted(
-        p for p in glob.glob(os.path.join(PROCESSED, "s1[3-9]_*_00-*.json"))
+        p for p in glob.glob(os.path.join(PROCESSED, "s1[3-9]????_00-*.json"))
         if pattern.search(p) and int(pattern.search(p).group(1)) in HTML_LEGISLATURES
     )
 
@@ -238,13 +249,13 @@ def _source_letters(meta: dict) -> int:
 
 def validate(sample: int) -> int:
     paths = html_outputs()
-    metas = {m["seduta_id"]: m for m in iter_metas(HTML_LEGISLATURES)}
+    metas = {republic_file_id(m["leg"], m["num"]): m for m in iter_metas(HTML_LEGISLATURES)}
     problems = defaultdict(list)
     ratios = {}
     rng = random.Random(0)
     retention_sample = set(rng.sample(paths, min(sample, len(paths)))) if sample else set(paths)
     for path in paths:
-        sid = re.search(r"(s\d+_\d+)_00-", path).group(1)
+        sid = path_file_id(path)
         with open(path, encoding="utf-8") as f:
             items = json.load(f)
         if not items:
@@ -307,14 +318,14 @@ def linker(max_sittings: int) -> int:
     Re-resolves family-A speakers by name with the family-B roster linker and
     compares against the idPersona links. Estimates the XIII-XIV linking accuracy.
     """
-    paths = [p for p in html_outputs() if int(re.search(r"/s(\d+)_", p).group(1)) >= 15]
+    paths = [p for p in html_outputs() if path_leg(p) >= 15]
     random.Random(0).shuffle(paths)
     paths = paths[:max_sittings]
     rosters = {}
     totals = Counter()
     errors = Counter()
     for path in paths:
-        leg = int(re.search(r"/s(\d+)_", path).group(1))
+        leg = path_leg(path)
         date = int(re.search(r"-(\d{8})\.json$", path).group(1))
         if leg not in rosters:
             rosters[leg] = load_or_build_roster(leg)
@@ -360,12 +371,13 @@ def sparql_check(n: int) -> int:
     from src.kb_retriever import KnowledgeBaseRetriever
 
     kb = KnowledgeBaseRetriever()
-    paths = [p for p in html_outputs() if int(re.search(r"/s(\d+)_", p).group(1)) >= 15]
+    dati_ids = {republic_file_id(m["leg"], m["num"]): m["seduta_id"] for m in iter_metas(HTML_LEGISLATURES)}
+    paths = [p for p in html_outputs() if path_leg(p) >= 15]
     random.Random(1).shuffle(paths)
     totals = Counter()
     mismatches = []
     for path in paths[:n]:
-        sid = re.search(r"(s\d+_\d+)_00-", path).group(1)
+        sid = dati_ids[path_file_id(path)]
         rows = kb.query(f"""
             SELECT ?rel ?dep WHERE {{
                 ?d ocd:rif_seduta <http://dati.camera.it/ocd/seduta.rdf/{sid}> ; ocd:rif_intervento ?i .

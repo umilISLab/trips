@@ -21,6 +21,7 @@ from .config import (
     PDF_RENDER_SCALE,
     OUTPUT_DIR,
 )
+from .sitting_names import SittingNamer
 from .watchdog import heartbeat
 
 RETRYABLE_DOWNLOAD_STATUS_CODES = {408, 429, 500, 502, 503, 504}
@@ -38,7 +39,12 @@ class DocumentProcessor:
             }
         )
         self._last_pdf_request_time = 0.0
+        self.namer = SittingNamer()
         os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+    def file_id(self, seduta_id: str) -> str:
+        """Output name stem for a seduta id (see src/sitting_names.py)."""
+        return self.namer.file_id(seduta_id)
 
     def load_convocations(self, sample_config: Dict = None) -> pd.DataFrame:
         """

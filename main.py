@@ -30,22 +30,27 @@ def get_seduta_id(doc_metadata: pd.Series) -> str:
     return doc_metadata["seduta_uri"].split("/")[-1]
 
 
+def get_file_id(doc_metadata: pd.Series, doc_processor: DocumentProcessor) -> str:
+    """Output name stem: `s{LL}{NNNN}` for Republic sittings, the seduta id otherwise."""
+    return doc_processor.file_id(get_seduta_id(doc_metadata))
+
+
 def build_pdf_tasks(
     doc_metadata: pd.Series,
     doc_processor: DocumentProcessor,
     overwrite: bool = False,
 ) -> list[dict]:
-    seduta_id = get_seduta_id(doc_metadata)
+    file_id = get_file_id(doc_metadata, doc_processor)
     date = doc_metadata["seduta_date"]
     pdf_links = doc_metadata["seduta_url"].split("|")
     tasks = []
 
     for pdf_idx, pdf_url in enumerate(pdf_links):
         processed_output_path = doc_processor.get_processed_output_path(
-            seduta_id, pdf_idx, date
+            file_id, pdf_idx, date
         )
         already_processed = doc_processor.processed_output_exists(
-            seduta_id, pdf_idx, date
+            file_id, pdf_idx, date
         )
 
         tasks.append(
@@ -93,7 +98,7 @@ def print_missing_outputs(
     missing_count = 0
     for _, doc_row in convocations_to_process.iterrows():
         seduta_uri = doc_row["seduta_uri"]
-        seduta_id = get_seduta_id(doc_row)
+        file_id = get_file_id(doc_row, doc_processor)
         date = doc_row["seduta_date"]
         tasks = build_pdf_tasks(doc_row, doc_processor, overwrite=False)
         for task in tasks:
@@ -101,7 +106,7 @@ def print_missing_outputs(
                 continue
             missing_count += 1
             print(
-                f"{seduta_id}_{task['pdf_idx']:02d}-{date}\t"
+                f"{file_id}_{task['pdf_idx']:02d}-{date}\t"
                 f"{seduta_uri}\t"
                 f"{task['pdf_url']}\t"
                 f"{task['processed_output_path']}"
@@ -125,6 +130,7 @@ def process_single_document(
 
     seduta_uri = doc_metadata["seduta_uri"]
     seduta_id = get_seduta_id(doc_metadata)
+    file_id = get_file_id(doc_metadata, doc_processor)
     # seduta_id = doc_metadata["seduta_url"].split("/")[-1].split(".pdf")[0]
     date = doc_metadata["seduta_date"]
     print(f"\n--- Processing Seduta: {seduta_uri} - Date: {date} ---")
@@ -145,10 +151,10 @@ def process_single_document(
             continue
 
         pdf_output_dir = doc_processor.setup_pdf_output_directory(
-            seduta_id, pdf_idx, date
+            file_id, pdf_idx, date
         )
 
-        pdf_dir_name = doc_processor.build_pdf_output_name(seduta_id, pdf_idx, date)
+        pdf_dir_name = doc_processor.build_pdf_output_name(file_id, pdf_idx, date)
         ocr_input_dir = os.path.join(EARLY_OCR_DIR, pdf_dir_name)
         pages_data_iterator = doc_processor.extract_pages_from_pdf(
             pdf_content, ocr_input_dir

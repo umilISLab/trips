@@ -5,6 +5,8 @@ from datetime import datetime
 import streamlit as st
 import pandas as pd
 
+from src.sitting_names import SittingNamer
+
 # --- Configuration ---
 PROCESSED_DIR = "./output/processed"
 CONVOCATIONS_FILE_PATH = "./data/convocations.csv"
@@ -20,6 +22,12 @@ def load_convocations_data():
     )
 
 
+@st.cache_resource
+def load_sitting_namer():
+    """Maps Republic file ids (s{LL}{NNNN}) back to dati.camera.it seduta URIs."""
+    return SittingNamer()
+
+
 def get_document_options():
     """
     Scans the processed directory for JSON files, parses their names,
@@ -31,7 +39,8 @@ def get_document_options():
 
     for filepath in json_files:
         filename = os.path.basename(filepath)
-        # "<seduta_id>_<pdf index>-<YYYYMMDD>.json", e.g. "s12_32540_00-19950329.json"
+        # "<file id>_<pdf index>-<YYYYMMDD>.json", e.g. "s120294_00-19951205.json"
+        # or "sr01001_00-18480508.json" (see src/sitting_names.py)
         stem, _, date_str = filename[: -len(".json")].rpartition("-")
         doc_id, _, pdf_id_str = stem.rpartition("_")
         if not (doc_id and pdf_id_str.isdigit() and len(date_str) == 8 and date_str.isdigit()):
@@ -60,9 +69,8 @@ def get_pdf_url(df_convocations, document_id_str, pdf_id_str):
     """
     Retrieves the PDF URL from the convocations dataframe.
     """
-    doc_id = document_id_str
     pdf_idx = int(pdf_id_str)
-    seduta_uri = f"http://dati.camera.it/ocd/seduta.rdf/{doc_id}"
+    seduta_uri = load_sitting_namer().seduta_uri(document_id_str)
 
     filtered_df = df_convocations[df_convocations["seduta_uri"] == seduta_uri]
     if filtered_df.empty:

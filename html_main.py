@@ -51,6 +51,7 @@ from src.html_fetch import (
 from src.html_link import link_items, load_or_build_roster, make_speaker_check
 from src.html_parse import parse_family_a
 from src.html_parse_legacy import parse_family_b
+from src.sitting_names import republic_file_id
 from src.utils import save_json
 
 PROCESSED_DIR = os.path.join(OUTPUT_DIR, "processed")
@@ -91,7 +92,8 @@ def parse_sittings(text: str | None) -> list[tuple[int, int]]:
 
 
 def processed_path(meta: dict) -> str:
-    name = DocumentProcessor.build_pdf_output_name(meta["seduta_id"], 0, meta["date"])
+    file_id = republic_file_id(meta["leg"], meta["num"])  # s{LL}{NNNN}, like the Kingdom's sr{LL}{NNN}
+    name = DocumentProcessor.build_pdf_output_name(file_id, 0, meta["date"])
     return os.path.join(PROCESSED_DIR, f"{name}.json")
 
 

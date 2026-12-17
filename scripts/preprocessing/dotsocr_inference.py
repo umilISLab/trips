@@ -17,6 +17,8 @@ PORT = 8000
 OUTPUT_DIR = "../../output/ocr/"
 PROMPT_MODE = "prompt_layout_all_en"
 CONVOCATIONS_FILE = "../../data/convocations.csv"
+# Republic sittings are named s{LL}{NNNN} (see src/sitting_names.py)
+REPUBLIC_SITTINGS_FILE = "../../data/republic_sittings.csv"
 
 MAX_RETRIES = 3
 INITIAL_RETRY_DELAY = 2  # seconds
@@ -320,15 +322,22 @@ def main():
         max_completion_tokens=16384,
     )
 
+    file_ids = {}
+    if os.path.isfile(REPUBLIC_SITTINGS_FILE):
+        republic = pd.read_csv(REPUBLIC_SITTINGS_FILE, sep=";", dtype=str)
+        republic = republic.dropna(subset=["file_id"])
+        file_ids = dict(zip(republic["seduta_id"], republic["file_id"]))
+
     # 3. Loop through each URL and process it
     for _, row in docs_to_process.iterrows():
         seduta_uri = row["seduta_uri"]
         seduta_id = seduta_uri.split("/")[-1]
+        file_id = file_ids.get(seduta_id, seduta_id)
         date = row["seduta_date"]
 
         pdf_urls = row["seduta_url"].split("|")
         for pdf_idx, pdf_url in enumerate(pdf_urls):
-            output_folder_name = f"{seduta_id}_{pdf_idx:02d}-{str(date)}"
+            output_folder_name = f"{file_id}_{pdf_idx:02d}-{str(date)}"
             process_single_pdf(parser, pdf_url, output_folder_name)
 
     print("\n--- [Client] Batch OCR Job Finished ---")

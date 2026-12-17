@@ -173,6 +173,13 @@ Each output record contains the transcribed text, document element type, inferre
 speaker label, page number, and linked `speaker_uri` values when a match is
 available.
 
+Files are named `<sitting>_<pdf index>-<YYYYMMDD>.json`. Kingdom-era sittings
+keep their dati.camera.it id, which already encodes legislature and sitting
+number (`sr01001_00-18480508.json`). Republic sittings follow the same pattern
+as `s{LL}{NNNN}` (`s010002_00-19480508.json` = legislature I, sitting 2), with
+sitting numbers from `data/republic_sittings.csv`; rebuild it after updating the
+convocations file with `python scripts/build_republic_sittings.py`.
+
 ## Evaluation
 
 The evaluation reported in the paper was conducted on the gold-standard files
