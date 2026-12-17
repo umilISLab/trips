@@ -28,7 +28,7 @@ WATCHDOG_STALL_TIMEOUT_SECONDS = 2700
 WATCHDOG_POLL_INTERVAL_SECONDS = 30
 
 # Remote service access
-HTTP_USER_AGENT = "SemParlIT/0.1 (research; contact: sergio.picascia@unimi.it)"
+HTTP_USER_AGENT = "SemParlIT/0.1 (research; +https://github.com/umilISLab/TRIPS)"
 HTTP_ACCEPT = "*/*"
 SPARQL_REQUEST_MIN_DELAY_SECONDS = 3
 SPARQL_RETRY_MAX_WAIT_SECONDS = 300

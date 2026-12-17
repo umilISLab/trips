@@ -24,7 +24,7 @@ def get_wikidata_info_in_batches(list_of_uris: list, batch_size: int = 100) -> l
 
     endpoint_url = "https://query.wikidata.org/sparql"
     headers = {
-        "User-Agent": "ItalianDeputies/1.0 (sergio.picascia@unimi.it)",
+        "User-Agent": "ItalianDeputies/1.0 (+https://github.com/umilISLab/TRIPS)",
         "Accept": "application/sparql-results+json",
     }
 

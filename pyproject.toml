@@ -37,10 +37,12 @@ dependencies = [
     "torchvision==0.21.0",
     "tqdm==4.67.1",
     "transformers==4.52.1",
-    "vllm==0.8.4"
+    "vllm==0.8.4",
+    "webdriver-manager==4.0.2",
+    "weighted-levenshtein==0.2.2"
 ]
 
 [tool.setuptools]
-packages = ["chamberact"]
-package-dir = {"chamberact" = "src"}
+# Code imports the package as `src` (e.g. `from src.config import ...`).
+packages = ["src"]
 

@@ -23,7 +23,7 @@ INITIAL_RETRY_DELAY = 2  # seconds
 MAX_RETRY_DELAY = 30  # seconds
 PDF_DOWNLOAD_CHUNK_SIZE = 65536
 PDF_DOWNLOAD_MIN_DELAY_SECONDS = 3
-HTTP_USER_AGENT = "SemParlIT/0.1 (research; contact: sergio.picascia@unimi.it)"
+HTTP_USER_AGENT = "SemParlIT/0.1 (research; +https://github.com/umilISLab/TRIPS)"
 
 last_pdf_request_time = 0.0
 
