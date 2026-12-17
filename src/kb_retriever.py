@@ -2,12 +2,21 @@ import json
 import time
 from collections import defaultdict
 from dataclasses import dataclass
+from email.utils import parsedate_to_datetime
 from typing import List, Dict, Any
 import re
 from urllib.error import HTTPError
 from SPARQLWrapper import SPARQLWrapper, JSON
+from SPARQLWrapper.SPARQLExceptions import EndPointNotFound
 
-from .config import SPARQL_ENDPOINT
+from .config import (
+    HTTP_ACCEPT,
+    HTTP_USER_AGENT,
+    SPARQL_ENDPOINT,
+    SPARQL_REQUEST_MIN_DELAY_SECONDS,
+    SPARQL_RETRY_MAX_WAIT_SECONDS,
+    SPARQL_TIMEOUT,
+)
 
 DEPUTATI_FILE = "./data/legislature_deputati.json"
 SENATO_FILE = "./data/legislature_senatori.json"
@@ -19,6 +28,13 @@ class KnowledgeBaseRetriever:
         self.sparql = SPARQLWrapper(SPARQL_ENDPOINT)
         self.sparql.setReturnFormat(JSON)
         self.sparql.setMethod("POST")
+        self.sparql.setTimeout(SPARQL_TIMEOUT)
+        self.sparql.addCustomHttpHeader("User-Agent", HTTP_USER_AGENT)
+        self.sparql.addCustomHttpHeader(
+            "Accept", f"application/sparql-results+json,{HTTP_ACCEPT};q=0.8"
+        )
+        self.sparql.addCustomHttpHeader("Connection", "close")
+        self._last_sparql_request_time = 0.0
 
         # Load data from JSON files
         with open(DEPUTATI_FILE, "r", encoding="utf-8") as f:
@@ -28,20 +44,69 @@ class KnowledgeBaseRetriever:
         with open(MAP_FILE, "r", encoding="utf-8") as f:
             self.legislature_map = json.load(f)
 
-    def _execute_query_with_retry(self, max_retries=5, initial_wait=2):
+    def _respect_sparql_delay(self) -> None:
+        elapsed = time.monotonic() - self._last_sparql_request_time
+        wait_seconds = SPARQL_REQUEST_MIN_DELAY_SECONDS - elapsed
+        if wait_seconds > 0:
+            time.sleep(wait_seconds)
+        self._last_sparql_request_time = time.monotonic()
+
+    @staticmethod
+    def _retry_after_seconds(error: Exception, fallback_seconds: int) -> int:
+        headers = getattr(error, "headers", None) or getattr(error, "hdrs", None)
+        retry_after = headers.get("Retry-After") if headers else None
+        if not retry_after:
+            return fallback_seconds
+
+        try:
+            return max(int(retry_after), fallback_seconds)
+        except ValueError:
+            try:
+                retry_time = parsedate_to_datetime(retry_after)
+                delta = retry_time.timestamp() - time.time()
+                return max(int(delta), fallback_seconds)
+            except (TypeError, ValueError, OverflowError):
+                return fallback_seconds
+
+    def _execute_query_with_retry(self, max_retries=10, initial_wait=2):
         """
-        Executes the SPARQL query with automatic retries on HTTP 503 errors.
+        Executes the SPARQL query with automatic retries on transient HTTP and
+        endpoint errors, or malformed responses (e.g. text/plain error pages).
         Implements exponential backoff strategy.
         """
         wait_time = initial_wait
         for attempt in range(max_retries):
             try:
-                return self.sparql.queryAndConvert()
+                self._respect_sparql_delay()
+                result = self.sparql.queryAndConvert()
+                # When the endpoint responds with an unexpected content type (e.g.
+                # text/plain error page), SPARQLWrapper returns raw bytes instead of
+                # a parsed dict. Treat this as a transient error and retry.
+                if isinstance(result, bytes):
+                    reason = "endpoint returned raw bytes (unexpected content type)"
+                    if attempt == max_retries - 1:
+                        print(
+                            f"SPARQL Query failed after {max_retries} attempts. Error: {reason}"
+                        )
+                        raise ValueError(reason)
+                    print(
+                        f"SPARQL request failed: {reason}. "
+                        f"Retrying in {wait_time} seconds... (Attempt {attempt + 1}/{max_retries})"
+                    )
+                    time.sleep(wait_time)
+                    wait_time = min(wait_time * 2, SPARQL_RETRY_MAX_WAIT_SECONDS)
+                    continue
+                return result
             except Exception as e:
-                # Check if it is an HTTP error
-                is_retryable = False
-                if isinstance(e, HTTPError) and e.code in [500, 502, 503, 504]:
-                    is_retryable = True
+                # SPARQLWrapper translates HTTP 404 responses into
+                # EndPointNotFound. The Camera endpoint can return those
+                # transiently even after earlier queries have succeeded, so
+                # retry them with the same bounded backoff as transient HTTP
+                # failures.
+                is_retryable = isinstance(e, EndPointNotFound) or (
+                    isinstance(e, HTTPError)
+                    and e.code in [408, 429, 500, 502, 503, 504]
+                )
 
                 # If it's the last attempt or not a retryable error, raise it
                 if attempt == max_retries - 1 or not is_retryable:
@@ -53,8 +118,16 @@ class KnowledgeBaseRetriever:
                 print(
                     f"SPARQL request failed with {e}. Retrying in {wait_time} seconds... (Attempt {attempt + 1}/{max_retries})"
                 )
-                time.sleep(wait_time)
-                wait_time *= 2  # Exponential backoff
+                time.sleep(self._retry_after_seconds(e, wait_time))
+                wait_time = min(
+                    wait_time * 2,
+                    SPARQL_RETRY_MAX_WAIT_SECONDS,
+                )
+
+    def query(self, sparql_query: str) -> List[Dict[str, Any]]:
+        """Runs a SELECT query with the retry/backoff policy; returns rows as plain dicts."""
+        self.sparql.setQuery(sparql_query)
+        return self._parse_sparql_results(self._execute_query_with_retry())
 
     def _parse_sparql_results(self, results: Dict[str, Any]) -> List[Dict[str, Any]]:
         parsed_results = []

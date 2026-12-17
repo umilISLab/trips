@@ -3,7 +3,7 @@ import pandas as pd
 import requests
 from tqdm import tqdm
 
-with open("./data/deputati_uris.txt", "r") as file:
+with open("../data/deputati_uris.txt", "r") as file:
     deputati_uris = [line.strip() for line in file.readlines()]
 
 

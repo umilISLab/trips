@@ -1,7 +1,5 @@
-from . import config
-from . import document_processor
-from . import kb_retriever
-from . import postprocessor
-from . import speaker_matcher
-from . import utils
-from . import vlm_handler
+"""TRIPS: Transcription and Recognition of Italian Parliamentary Speeches.
+
+Submodules are imported explicitly by callers (e.g. `from src.config import ...`).
+Nothing is imported here, so that CPU-only code paths never load torch/vLLM.
+"""

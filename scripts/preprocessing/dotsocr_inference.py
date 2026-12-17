@@ -21,6 +21,21 @@ CONVOCATIONS_FILE = "../../data/convocations.csv"
 MAX_RETRIES = 3
 INITIAL_RETRY_DELAY = 2  # seconds
 MAX_RETRY_DELAY = 30  # seconds
+PDF_DOWNLOAD_CHUNK_SIZE = 65536
+PDF_DOWNLOAD_MIN_DELAY_SECONDS = 3
+HTTP_USER_AGENT = "SemParlIT/0.1 (research; contact: sergio.picascia@unimi.it)"
+
+last_pdf_request_time = 0.0
+
+
+def respect_pdf_delay():
+    global last_pdf_request_time
+
+    elapsed = time.monotonic() - last_pdf_request_time
+    wait_seconds = PDF_DOWNLOAD_MIN_DELAY_SECONDS - elapsed
+    if wait_seconds > 0:
+        time.sleep(wait_seconds)
+    last_pdf_request_time = time.monotonic()
 
 
 def download_pdf_with_retry(pdf_url, output_path, max_retries=MAX_RETRIES):
@@ -50,11 +65,46 @@ def download_pdf_with_retry(pdf_url, output_path, max_retries=MAX_RETRIES):
                 time.sleep(retry_delay)
 
             print(f"[Client] Downloading from {pdf_url}...")
-            response = requests.get(pdf_url, timeout=120)
+            respect_pdf_delay()
+            response = requests.get(
+                pdf_url,
+                timeout=120,
+                stream=True,
+                headers={
+                    "User-Agent": HTTP_USER_AGENT,
+                    "Accept": "application/pdf,*/*;q=0.8",
+                    "Connection": "close",
+                },
+            )
             response.raise_for_status()
 
+            content = bytearray()
+            for chunk in response.iter_content(chunk_size=PDF_DOWNLOAD_CHUNK_SIZE):
+                if chunk:
+                    content.extend(chunk)
+
+            expected_length = response.headers.get("Content-Length")
+            try:
+                expected_length_int = int(expected_length) if expected_length else None
+            except ValueError:
+                expected_length_int = None
+
+            if expected_length_int is not None and len(content) < expected_length_int:
+                raise requests.exceptions.ChunkedEncodingError(
+                    f"incomplete PDF response: got {len(content)} bytes, "
+                    f"expected {expected_length_int}"
+                )
+            if not content:
+                raise requests.exceptions.RequestException(
+                    "empty PDF response", response=response
+                )
+            if not bytes(content).lstrip().startswith(b"%PDF-"):
+                raise requests.exceptions.RequestException(
+                    "response does not look like a PDF", response=response
+                )
+
             with open(output_path, "wb") as f:
-                f.write(response.content)
+                f.write(content)
 
             print(f"[Client] Download successful!")
             return True
