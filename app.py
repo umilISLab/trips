@@ -31,8 +31,11 @@ def get_document_options():
 
     for filepath in json_files:
         filename = os.path.basename(filepath)
-        parts = filename.replace(".json", "").split("-")
-        doc_id, pdf_id_str, date_str = parts
+        # "<seduta_id>_<pdf index>-<YYYYMMDD>.json", e.g. "s12_32540_00-19950329.json"
+        stem, _, date_str = filename[: -len(".json")].rpartition("-")
+        doc_id, _, pdf_id_str = stem.rpartition("_")
+        if not (doc_id and pdf_id_str.isdigit() and len(date_str) == 8 and date_str.isdigit()):
+            continue
 
         year, month, day = int(date_str[:4]), int(date_str[4:6]), int(date_str[6:8])
         date_obj = datetime(year, month, day)
@@ -62,9 +65,10 @@ def get_pdf_url(df_convocations, document_id_str, pdf_id_str):
     seduta_uri = f"http://dati.camera.it/ocd/seduta.rdf/{doc_id}"
 
     filtered_df = df_convocations[df_convocations["seduta_uri"] == seduta_uri]
-    pdf_links_str = filtered_df.iloc[0]["seduta_url"]
-    pdf_links_list = pdf_links_str.split(";")
-    return pdf_links_list[pdf_idx].strip()
+    if filtered_df.empty:
+        return None
+    pdf_links_list = str(filtered_df.iloc[0]["seduta_url"]).split("|")
+    return pdf_links_list[pdf_idx].strip() if pdf_idx < len(pdf_links_list) else None
 
 
 def display_pdf_from_url_iframe(pdf_url):
@@ -143,10 +147,25 @@ if selected_display_name is not None:
                         unsafe_allow_html=True,
                     )
 
-    # --- PDF Column (Right) ---
+    # --- Source Column (Right) ---
     with col_pdf:
-        st.subheader("📄 PDF Document")
-        pdf_url = get_pdf_url(
-            df_convocations, selected_option["doc_id"], selected_option["pdf_id"]
-        )
-        display_pdf_from_url_iframe(pdf_url)
+        source_urls = []
+        if isinstance(transcription_data, list):
+            for entry in transcription_data:
+                url = entry.get("source_url")
+                if url and url not in source_urls:
+                    source_urls.append(url)
+        if source_urls:
+            # Legislatures XIII-XIX come from HTML reports (html_main.py).
+            st.subheader("🌐 HTML Source")
+            for url in source_urls:
+                st.markdown(f"- [{url}]({url})")
+        else:
+            st.subheader("📄 PDF Document")
+            pdf_url = get_pdf_url(
+                df_convocations, selected_option["doc_id"], selected_option["pdf_id"]
+            )
+            if pdf_url:
+                display_pdf_from_url_iframe(pdf_url)
+            else:
+                st.info("No PDF link found for this document.")

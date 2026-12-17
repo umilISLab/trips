@@ -206,3 +206,9 @@ __marimo__/
 test*
 output/
 evaluation/
+
+# HTML pipeline data (html_main.py): raw-HTML cache, SPARQL roster cache,
+# sitting manifest. All rebuilt by html_main.py when missing.
+data/html_raw/
+data/rosters/
+data/convocations_html.csv

@@ -41,7 +41,30 @@ SPARQL_ENDPOINT = "https://dati.camera.it/sparql"
 SAMPLE_DOCS_CONFIG = {
     # "num_samples": 20,
     "filter_date_gte": 19480508,
-    "filter_date_lte": 19960508,  # last sitting of legislature XII
+    "filter_date_lte": 19960508,  # last sitting of legislature XII; XIII+ is handled by html_main.py
 }
 # SAMPLE_DOCS_CONFIG = None  # To process all documents in convocations file
 
+# HTML pipeline for Republic legislatures XIII-XIX (html_main.py).
+# XIII-XIV ("family B") are framed latin-1 HTML split into section files;
+# XV onwards ("family A") is one XHTML report per sitting.
+HTML_LEGISLATURES = list(range(13, 20))
+HTML_LEGACY_LEGISLATURES = (13, 14)
+HTML_RAW_DIR = "./data/html_raw"
+HTML_MANIFEST_FILE = "./data/convocations_html.csv"
+HTML_ROSTER_DIR = "./data/rosters"
+HTML_REPORTS_DIR = "./output/reports"
+HTML_REQUEST_MIN_DELAY_SECONDS = 1.2
+HTML_REQUEST_TIMEOUT = 60
+HTML_REQUEST_MAX_RETRIES = 6
+HTML_RETRY_WAIT_SECONDS = 10
+HTML_RETRY_MAX_WAIT_SECONDS = 300
+# Consecutive missing sitting numbers (HTTP 404) past the last known sitting
+# that end the probing of a legislature.
+HTML_PROBE_STOP_AFTER_MISSING = 3
+# Final reports younger than this are re-checked with a conditional GET, since
+# the Chamber still corrects them for a while after publication.
+HTML_REFETCH_RECENT_DAYS = 14
+# A report flagged bozza="true" is a provisional draft only while recent: some
+# old reports (e.g. s18_399, 2020) were never unflagged although complete.
+HTML_DRAFT_MAX_AGE_DAYS = 60
