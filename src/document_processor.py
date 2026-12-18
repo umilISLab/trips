@@ -81,12 +81,26 @@ class DocumentProcessor:
 
     @staticmethod
     def build_pdf_output_name(doc_id: str, pdf_index: int, doc_date: int) -> str:
+        """Name of the per-PDF working directories (page outputs, OCR input), which
+        keep the index of the PDF within the sitting."""
+        return f"{doc_id}_{pdf_index:02d}-{str(doc_date)}"
+
+    @staticmethod
+    def build_output_name(doc_id: str, pdf_index: int, doc_date: int) -> str:
+        """Name of a sitting's processed JSON: `{doc_id}-{YYYYMMDD}`.
+
+        Every sitting of the PDF pipeline has a single source document. Should a
+        sitting ever list more than one, the later ones keep their index
+        (`{doc_id}_{NN}-{YYYYMMDD}`) rather than overwrite the first.
+        """
+        if pdf_index == 0:
+            return f"{doc_id}-{str(doc_date)}"
         return f"{doc_id}_{pdf_index:02d}-{str(doc_date)}"
 
     def get_processed_output_path(
         self, doc_id: str, pdf_index: int, doc_date: int
     ) -> str:
-        output_name = self.build_pdf_output_name(doc_id, pdf_index, doc_date)
+        output_name = self.build_output_name(doc_id, pdf_index, doc_date)
         return os.path.join(OUTPUT_DIR, "processed", f"{output_name}.json")
 
     def processed_output_exists(

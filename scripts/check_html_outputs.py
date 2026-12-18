@@ -36,8 +36,8 @@ P = "http://dati.camera.it/ocd/persona.rdf/p"
 
 
 def output_path(seduta_id: str) -> str | None:
-    """Processed file of a sitting given its dati.camera.it id (`s19_140` -> s190140_00-*.json)."""
-    hits = glob.glob(os.path.join(PROCESSED, f"{file_id_from_dati_id(seduta_id)}_00-*.json"))
+    """Processed file of a sitting given its dati.camera.it id (`s19_140` -> s190140-*.json)."""
+    hits = glob.glob(os.path.join(PROCESSED, f"{file_id_from_dati_id(seduta_id)}-*.json"))
     return hits[0] if hits else None
 
 
@@ -50,8 +50,8 @@ def load(seduta_id: str) -> list[dict] | None:
 
 
 def path_file_id(path: str) -> str:
-    """`.../s190140_00-20230712.json` -> `s190140`."""
-    return re.search(r"(s\d{6})_00-\d{8}\.json$", path).group(1)
+    """`.../s190140-20230712.json` -> `s190140`."""
+    return re.search(r"(s\d{6})-\d{8}\.json$", path).group(1)
 
 
 def path_leg(path: str) -> int:
@@ -59,9 +59,9 @@ def path_leg(path: str) -> int:
 
 
 def html_outputs() -> list[str]:
-    pattern = re.compile(r"s(\d{2})\d{4}_00-\d{8}\.json$")
+    pattern = re.compile(r"s(\d{2})\d{4}-\d{8}\.json$")
     return sorted(
-        p for p in glob.glob(os.path.join(PROCESSED, "s1[3-9]????_00-*.json"))
+        p for p in glob.glob(os.path.join(PROCESSED, "s1[3-9]????-*.json"))
         if pattern.search(p) and int(pattern.search(p).group(1)) in HTML_LEGISLATURES
     )
 

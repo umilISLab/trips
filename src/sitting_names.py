@@ -6,7 +6,7 @@ Kingdom-era dati.camera.it ids already encode legislature and sitting number
 Republic ids do not: legislatures I-XII use opaque ids (`s01_282` is sitting 2),
 XIII-XVIII use `s13_001` and XIX `s19_1`. Republic outputs are therefore named
 `s{LL}{NNNN}` (legislature, zero-padded sitting number), e.g.
-`s010002_00-19480508.json`; four digits because legislature I reaches sitting 1114.
+`s010002-19480508.json`; four digits because legislature I reaches sitting 1114.
 
 The sitting numbers of the PDF pipeline come from data/republic_sittings.csv,
 built by scripts/build_republic_sittings.py. The HTML pipeline knows them directly.

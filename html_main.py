@@ -93,7 +93,7 @@ def parse_sittings(text: str | None) -> list[tuple[int, int]]:
 
 def processed_path(meta: dict) -> str:
     file_id = republic_file_id(meta["leg"], meta["num"])  # s{LL}{NNNN}, like the Kingdom's sr{LL}{NNN}
-    name = DocumentProcessor.build_pdf_output_name(file_id, 0, meta["date"])
+    name = DocumentProcessor.build_output_name(file_id, 0, meta["date"])
     return os.path.join(PROCESSED_DIR, f"{name}.json")
 
 

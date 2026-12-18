@@ -106,7 +106,7 @@ def print_missing_outputs(
                 continue
             missing_count += 1
             print(
-                f"{file_id}_{task['pdf_idx']:02d}-{date}\t"
+                f"{doc_processor.build_output_name(file_id, task['pdf_idx'], date)}\t"
                 f"{seduta_uri}\t"
                 f"{task['pdf_url']}\t"
                 f"{task['processed_output_path']}"

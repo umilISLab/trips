@@ -1,6 +1,7 @@
 import json
 import os
 import glob
+import re
 from datetime import datetime
 import streamlit as st
 import pandas as pd
@@ -39,11 +40,13 @@ def get_document_options():
 
     for filepath in json_files:
         filename = os.path.basename(filepath)
-        # "<file id>_<pdf index>-<YYYYMMDD>.json", e.g. "s120294_00-19951205.json"
-        # or "sr01001_00-18480508.json" (see src/sitting_names.py)
+        # "<file id>-<YYYYMMDD>.json", e.g. "s120294-19951205.json" or
+        # "sr01001-18480508.json" (see src/sitting_names.py); outputs written
+        # before the index was dropped are "<file id>_<pdf index>-<YYYYMMDD>.json"
         stem, _, date_str = filename[: -len(".json")].rpartition("-")
-        doc_id, _, pdf_id_str = stem.rpartition("_")
-        if not (doc_id and pdf_id_str.isdigit() and len(date_str) == 8 and date_str.isdigit()):
+        m = re.fullmatch(r"(.+?)(?:_(\d{2}))?", stem)
+        doc_id, pdf_id_str = m.group(1), m.group(2) or "00"
+        if not (doc_id and len(date_str) == 8 and date_str.isdigit()):
             continue
 
         year, month, day = int(date_str[:4]), int(date_str[4:6]), int(date_str[6:8])
