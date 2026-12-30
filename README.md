@@ -238,3 +238,10 @@ record:
   note = {Presented at ParlaCLARIN V: Interoperability, Multilinguality, and Multimodality in Parliamentary Corpora, LREC 2026}
 }
 ```
+
+## Corpus conversion and validation
+
+The [ParlaMint converter](convert/README.md) transforms sitting JSON into
+the merged 1848–2026 TEI corpus and its annotated version. See the
+[analysis instructions](internal-validation/revision/README.md) for running
+the checks and reproducing the tables in the data descriptor.

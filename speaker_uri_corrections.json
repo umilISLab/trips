@@ -1,0 +1,6173 @@
+{
+ "_doc": "PLAN 1.2 C -- cumulative record of speaker reattributions, see internal-validation/speaker-resolution-fixes.md. Key is '<normalised label>|<assigned person id>|<year>'. Applied to speeches-json (--write-json --apply) and re-applied at conversion time, which is a no-op on already-corrected JSON.",
+ "corrections": {
+  "A BARAZZUOLI|pr3728|1897": {
+   "blocks": 1,
+   "from_name": "POLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1058",
+   "to_name": "BARAZZUOLI"
+  },
+  "A MAGLIANI|pr3038|1889": {
+   "blocks": 3,
+   "from_name": "MIRAGLIA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9855",
+   "to_name": "MAGLIANI"
+  },
+  "ADRIANO MARI PRESIDENTE|pr1208|1875": {
+   "blocks": 1,
+   "from_name": "BIANCHERI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2856",
+   "to_name": "MARI"
+  },
+  "ADRIANO MARI PRESIDENTE|pr3579|1875": {
+   "blocks": 1,
+   "from_name": "PIROLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2856",
+   "to_name": "MARI"
+  },
+  "ALESSANDRO CITTADELLA VIGODARZERE|pr4128|1917": {
+   "blocks": 1,
+   "from_name": "TASCA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1480",
+   "to_name": "CITTADELLA VIGODARZERE"
+  },
+  "ALESSANDRO DUCE RELATORE F F|pr4690|1988": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 13,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ALESSANDRO DUCE RELATORE F F|pr4690|1989": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 3,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ALESSANDRO DUCE RELATORE F F|pr4690|1990": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 7,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ALESSANDRO DUCE RELATORE F F|pr4690|1991": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 7,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ALESSANDRO DUCE RELATORE F F|pr4690|1992": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 9,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ALESSANDRO DUCE RELATORE FF|pr4690|1990": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 1,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ALESSANDRO DUCE RELATORE|pr4690|1988": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 92,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ALESSANDRO DUCE RELATORE|pr4690|1989": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 83,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ALESSANDRO DUCE RELATORE|pr4690|1990": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 11,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ALESSANDRO DUCE RELATORE|pr4690|1991": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 30,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ALESSANDRO DUCE RELATORE|pr4690|1992": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 26,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ALESSANDRO DUCE|pr4690|1989": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 57,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ALFIERI MINISTRO|pr1095|1918": {
+   "blocks": 17,
+   "from_name": "BATTAGLIERI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9035",
+   "to_name": "ALFIERI"
+  },
+  "ALFIERI|pr1095|1918": {
+   "blocks": 8,
+   "from_name": "BATTAGLIERI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9035",
+   "to_name": "ALFIERI"
+  },
+  "AMERICA|p15550|1982": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "GAMPER HUGO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ANDREOTTI|p26680|1946": {
+   "blocks": 8,
+   "from_name": "PERROTTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p200021",
+   "to_name": "ANDREOTTI"
+  },
+  "ANNUNZIO DI SENTENZE|p31060|1989": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "SENTER DIEGO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ANNUNZIO|p9540|1967": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "NANNUZZI OTELLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ANNUNZIO|p9540|1980": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "NANNUZZI OTELLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ANNUNZIO|p9540|1981": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "NANNUZZI OTELLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ANNUNZIO|p9540|1982": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "NANNUZZI OTELLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ANNUNZIO|p9540|1983": {
+   "to": "none",
+   "blocks": 2,
+   "from_name": "NANNUZZI OTELLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ANNUNZIO|p9540|1985": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "NANNUZZI OTELLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ANNUNZIO|p9540|1986": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "NANNUZZI OTELLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ANTONIO ALLIEVI DIRETTORE GENERALE DELLA BANCA GENERALE|pr3877|1885": {
+   "blocks": 1,
+   "from_name": "RONCALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr62",
+   "to_name": "ALLIEVI"
+  },
+  "ASQUINI PRESIDENTE|pr2443|1943": {
+   "blocks": 1,
+   "from_name": "GRANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10610",
+   "to_name": "ASQUINI"
+  },
+  "BADINI|pr1041|1888": {
+   "blocks": 28,
+   "from_name": "BALDINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1031",
+   "to_name": "BADINI CONFALONIERI"
+  },
+  "BADINI|pr1041|1890": {
+   "blocks": 2,
+   "from_name": "BALDINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1031",
+   "to_name": "BADINI CONFALONIERI"
+  },
+  "BADINI|pr1084|1893": {
+   "blocks": 11,
+   "from_name": "BASINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1031",
+   "to_name": "BADINI CONFALONIERI"
+  },
+  "BADINI|pr1084|1894": {
+   "blocks": 8,
+   "from_name": "BASINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1031",
+   "to_name": "BADINI CONFALONIERI"
+  },
+  "BALBO PRESIDENTE DEL CONSIGLIO DEI MINISTRI|pr430|1848": {
+   "blocks": 1,
+   "from_name": "MERLO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr207",
+   "to_name": "BALBO"
+  },
+  "BALBO PRESIDENTE DEL CONSIGLIO E REGGENTE IL MINISTERO DELLA GUERRA|pr431|1848": {
+   "blocks": 3,
+   "from_name": "FRANZINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr207",
+   "to_name": "BALBO"
+  },
+  "BALDASSARE FEDERZONI|pr1038|1920": {
+   "blocks": 3,
+   "from_name": "BALDASSARRE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2291",
+   "to_name": "FEDERZONI"
+  },
+  "BARONE PODESTA|pr3703|1867": {
+   "blocks": 1,
+   "from_name": "TESTA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3721",
+   "to_name": "PODESTA"
+  },
+  "BARTOLUCCI SEGRETARIO IUNIORE|pr1234|1866": {
+   "blocks": 1,
+   "from_name": "BORTOLUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1077",
+   "to_name": "BARTOLUCCI GODOLINI"
+  },
+  "BARTOLUCCI SEGRETARIO IUNIORE|pr1234|1867": {
+   "blocks": 3,
+   "from_name": "BORTOLUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1077",
+   "to_name": "BARTOLUCCI GODOLINI"
+  },
+  "BARTOLUCCI|pr1234|1867": {
+   "blocks": 1,
+   "from_name": "BORTOLUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1077",
+   "to_name": "BARTOLUCCI GODOLINI"
+  },
+  "BARTOLUCCI|pr1234|1871": {
+   "blocks": 1,
+   "from_name": "BORTOLUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1077",
+   "to_name": "BARTOLUCCI GODOLINI"
+  },
+  "BARTOLUCCI|pr1234|1876": {
+   "blocks": 36,
+   "from_name": "BORTOLUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1077",
+   "to_name": "BARTOLUCCI GODOLINI"
+  },
+  "BAVA MINISTRO DELLA GUERRA|p301004|1849": {
+   "blocks": 72,
+   "from_name": "CAVALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9115",
+   "to_name": "BAVA"
+  },
+  "BELLA COMMISSARIO REGIO|pr3999|1867": {
+   "blocks": 39,
+   "from_name": "SELLA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1102",
+   "to_name": "BELLA"
+  },
+  "BELLISARIO|p530|1959": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300809",
+   "blocks": 1,
+   "from_name": "BARDELLI MARIO",
+   "to_name": "BELLISARIO VINCENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "BELLOTTI CAMPANINI|pr1116|1920": {
+   "blocks": 12,
+   "from_name": "BELOTTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1530",
+   "to_name": "CAMPANINI"
+  },
+  "BERTOLINI PREDA GIAVAZZI SALVADORI GUIDO CAPPELLOTTO JACINI|pr1174|1920": {
+   "blocks": 3,
+   "from_name": "BERTOLINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1171",
+   "to_name": "BERTOLINI"
+  },
+  "BETTINO RICASOLI|pr1633|1891": {
+   "blocks": 13,
+   "from_name": "CASTOLDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3696",
+   "to_name": "RICASOLI"
+  },
+  "BIAGI PRESIDENTE|pr2443|1940": {
+   "blocks": 9,
+   "from_name": "GRANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10567",
+   "to_name": "BIAGI"
+  },
+  "BIAGI PRESIDENTE|pr4561|1939": {
+   "blocks": 6,
+   "from_name": "CIANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10567",
+   "to_name": "BIAGI"
+  },
+  "BIANC II BERETTA FAGNI COLOMBINI MIGLIASSO CAPECCHI PALLINI MINOZZI FERRI E GUALANDI ENTRO L ANNO ACCADEMICO IN CORSO LE SCUOLE DIRETTE A FINI SPECIALI CHE NON SI SARANNO ADEGUATE ALLA NUOVA NORMATIVA SARANNO SOPPRESSE IN BASE ALL ARTICOLO DEL DECRETO DEL PRESIDENTE DELLA REPUBBLICA N|p6810|1985": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "BERNETIC MARIJA",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "BIANC II BERETTA FAGNI COLOMBINI MIGLIASSO CAPECCHI PALLINI MINOZZI FERRI E GUALANDI|p6810|1985": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "BERNETIC MARIJA",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "BIANCA|p6870|1958": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "BIANCANI GIUSEPPE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "BIANCHERI PRESIDENTE|pr3579|1876": {
+   "blocks": 17,
+   "from_name": "PIROLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1208",
+   "to_name": "BIANCHERI"
+  },
+  "BIANCHERI PRESIDENTE|pr3685|1874": {
+   "blocks": 12,
+   "from_name": "RESTELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1208",
+   "to_name": "BIANCHERI"
+  },
+  "BIANCHERI PRESIDENTE|pr4284|1889": {
+   "blocks": 15,
+   "from_name": "VILLA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1208",
+   "to_name": "BIANCHERI"
+  },
+  "BIANCO SIGNOR PRESIDENTE|p27000|1950": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p6930",
+   "blocks": 55,
+   "from_name": "TARGETTI FERDINANDO",
+   "to_name": "BIANCO MICHELE",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "BLEINER RELATORE|pr10850|1939": {
+   "blocks": 13,
+   "from_name": "KLINGER",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10636",
+   "to_name": "BLEINER"
+  },
+  "BLEINER RELATORE|pr10850|1940": {
+   "blocks": 11,
+   "from_name": "KLINGER",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10636",
+   "to_name": "BLEINER"
+  },
+  "BLEINER|pr10850|1939": {
+   "blocks": 4,
+   "from_name": "KLINGER",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10636",
+   "to_name": "BLEINER"
+  },
+  "BLEINER|pr10850|1940": {
+   "blocks": 2,
+   "from_name": "KLINGER",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10636",
+   "to_name": "BLEINER"
+  },
+  "BOGHINI|p6980|1948": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "BOGONI GIUSEPPE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "BONASI|pr3325|1904": {
+   "blocks": 30,
+   "from_name": "NASI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1365",
+   "to_name": "BONASI"
+  },
+  "BONZANI VICE COMMISSARIO DELL AERONAUTICA|pr3080|1924": {
+   "blocks": 4,
+   "from_name": "MONZANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9196",
+   "to_name": "BONZANI"
+  },
+  "BONZANI VICE COMMISSARIO GENERALE PER L AERONAUTICA|pr3080|1925": {
+   "blocks": 5,
+   "from_name": "MONZANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9196",
+   "to_name": "BONZANI"
+  },
+  "BONZANI VICE COMMISSARIO PER L AERONAUTICA|pr3080|1924": {
+   "blocks": 46,
+   "from_name": "MONZANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9196",
+   "to_name": "BONZANI"
+  },
+  "BONZANI VICE COMMISSARIO PER L AERONAUTICA|pr3080|1925": {
+   "blocks": 29,
+   "from_name": "MONZANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9196",
+   "to_name": "BONZANI"
+  },
+  "BONZANI VICECOMMISSARIO GENERALE PER L AERONAUTICA|pr3080|1925": {
+   "blocks": 24,
+   "from_name": "MONZANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9196",
+   "to_name": "BONZANI"
+  },
+  "BONZANI VICECOMMISSARIO PER L AEREO NAUTICA|pr3080|1925": {
+   "blocks": 1,
+   "from_name": "MONZANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9196",
+   "to_name": "BONZANI"
+  },
+  "BONZANI VICECOMMISSARIO PER L AERONAUTICA|pr3080|1924": {
+   "blocks": 16,
+   "from_name": "MONZANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9196",
+   "to_name": "BONZANI"
+  },
+  "BONZIO VITTORIO|p8210|1976": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "FOA VITTORIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "BORELLI GIOVANNI BATTISTA E ZAMBIANCHI ANTONIO DOTTORI|pr2739|1861": {
+   "blocks": 1,
+   "from_name": "GIUSTINIAN",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1430",
+   "to_name": "BORELLI"
+  },
+  "BORELLI GIOVANNI BATTISTA|pr2713|1861": {
+   "blocks": 2,
+   "from_name": "GIORGINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1430",
+   "to_name": "BORELLI"
+  },
+  "BORGESE|p11340|1967": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "CORTESE GUIDO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "BORRELLI BARTOLOMEO|pr1429|1879": {
+   "blocks": 1,
+   "from_name": "BORELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1437",
+   "to_name": "BORRELLI"
+  },
+  "BORSARELLI DELLA COMMISSIONE|pr1239|1907": {
+   "blocks": 1,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI IO PREGO L ONOREVOLE MINISTRO DELLA GUERRA DI METTERSI DI ACCORDO COL SUO COLLEGA DELL INTERNO PERCHE CESSINO I RAPPORTI DIRETTI TRA CHI PAGA QUESTE SOMME E CHI LE RICEVE|pr1239|1899": {
+   "blocks": 1,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI RELATORE|pr1239|1897": {
+   "blocks": 94,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI RELATORE|pr1239|1898": {
+   "blocks": 86,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI RELATORE|pr1239|1910": {
+   "blocks": 109,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI RELATORE|pr1239|1911": {
+   "blocks": 61,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI RELATORE|pr1239|1912": {
+   "blocks": 18,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI RELATORE|pr1239|1913": {
+   "blocks": 30,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTO SEGRETARIO DI STATO PER LE POSTE E PEI TELEGRAFI|pr1239|1901": {
+   "blocks": 12,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTO SEGRETARIO DI STATO PER LE POSTE E PER I TELEGRAFI|pr1239|1901": {
+   "blocks": 7,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTO SEGRETARIO DI STATO PER LE POSTE ED I TELEGRAFI|pr1239|1901": {
+   "blocks": 1,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETAIRE DI STATO PER GLI AFFARI ESTERI|pr1239|1915": {
+   "blocks": 10,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETARIO DI STATO PER GLI AFFARI ESTERI|pr1239|1914": {
+   "blocks": 74,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETARIO DI STATO PER GLI AFFARI ESTERI|pr1239|1915": {
+   "blocks": 55,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETARIO DI STATO PER GLI AFFARI ESTERI|pr1239|1916": {
+   "blocks": 30,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETARIO DI STATO PER GLI AFFARI ESTERI|pr1239|1917": {
+   "blocks": 51,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETARIO DI STATO PER GLI AFFARI ESTERI|pr1239|1918": {
+   "blocks": 18,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETARIO DI STATO PER GLI AFFARI ESTERI|pr1239|1919": {
+   "blocks": 7,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETARIO DI STATO|pr1239|1914": {
+   "blocks": 3,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETARIO DI STATO|pr1239|1915": {
+   "blocks": 12,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETARIO DI STATO|pr1239|1916": {
+   "blocks": 13,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETARIO DI STATO|pr1239|1917": {
+   "blocks": 5,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETARIO DI STATO|pr1239|1918": {
+   "blocks": 7,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETERIO DI STATO PER GLI AFFARI ESTERI|pr1239|1914": {
+   "blocks": 32,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETERIO DI STATO PER GLI AFFARI ESTERI|pr1239|1915": {
+   "blocks": 22,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETERIO DI STATO PER GLI AFFARI ESTERI|pr1239|1916": {
+   "blocks": 28,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETERIO DI STATO PER GLI AFFARI ESTERI|pr1239|1917": {
+   "blocks": 6,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETERIO DI STATO PER GLI AFFARI ESTERI|pr1239|1918": {
+   "blocks": 7,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETERIO DI STATO|pr1239|1914": {
+   "blocks": 1,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI SOTTOSEGRETERIO DI STATO|pr1239|1916": {
+   "blocks": 2,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1893": {
+   "blocks": 104,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1894": {
+   "blocks": 56,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1895": {
+   "blocks": 37,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1896": {
+   "blocks": 155,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1897": {
+   "blocks": 40,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1898": {
+   "blocks": 59,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1899": {
+   "blocks": 175,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1900": {
+   "blocks": 24,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1901": {
+   "blocks": 218,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1902": {
+   "blocks": 174,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1903": {
+   "blocks": 110,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1904": {
+   "blocks": 161,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1905": {
+   "blocks": 26,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1906": {
+   "blocks": 47,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1907": {
+   "blocks": 22,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1908": {
+   "blocks": 75,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1909": {
+   "blocks": 34,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1910": {
+   "blocks": 24,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1911": {
+   "blocks": 55,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1912": {
+   "blocks": 110,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1913": {
+   "blocks": 108,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1914": {
+   "blocks": 2,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1915": {
+   "blocks": 1,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1916": {
+   "blocks": 1,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1917": {
+   "blocks": 1,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1918": {
+   "blocks": 2,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1239|1919": {
+   "blocks": 3,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1437|1891": {
+   "blocks": 29,
+   "from_name": "BORRELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BORSARELLI|pr1437|1892": {
+   "blocks": 13,
+   "from_name": "BORRELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1231",
+   "to_name": "BORSARELLI DI RIFREDDO"
+  },
+  "BOSELLI MINISTRO DEI LAVORI PUBBLICI|pr1018|1880": {
+   "blocks": 1,
+   "from_name": "BACCARINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1239",
+   "to_name": "BOSELLI"
+  },
+  "BOTTINI|pr1345|1893": {
+   "blocks": 2,
+   "from_name": "BUTTINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1291",
+   "to_name": "BOTTINI"
+  },
+  "BRACCI AL MINISTRO DELLE FINANZE PER SAPERE SE HA NOTIZIA DI UNA CIRCOLARE RISERVATISIMA CHE GLI ISPETTORI DELLE IMPOSTE NON AVREBBERO INVIATA MA AVREBBERO PERSONALMENTE DETTATA AGLI AGENTI FISCALI NELLA SECONDA QUINDICINA DEL DECORSO SETTEMBRE|pr1024|1897": {
+   "blocks": 1,
+   "from_name": "BACCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1300",
+   "to_name": "BRACCI TESTASECCA"
+  },
+  "BRACCI SEGRETARIO LEGGE IL SOTTOSCRITTO CHIEDE D INTERROGARE L ONOREVOLE MINISTRO DELLE FINANZE PER CONOSCERE A PROPOSITO DEL CONTRABBANDIERE ADULTO ANDREA AVVENUTA IL NOVEMBRE AL PASSO DI REZZO TEMPORIVO QUALI ISTRUZIONI ABBIA IMPARTITE ALLE GUARDIE DOGANALI NELL EVENTUALITA DELL INCONTRO COI CONTRABBANDIERI SE INTENDA RITOCCARE LA LEGGE VIGENTE NEL SENSO CHE LE GUARDIE ACCUSATE DI FERIMENTO ED OMICIDIO SIANO DEFERITE AI TRIBUNALI ORDINARI CON AMMISSIONE DI COSTITUZIONE DELLA PARTE CIVILE QUALI PROVVEDIMENTI ABBIA PRESI O INTENDA PRENDERE CONTRO GL IMPRESARI E GLI ORGANIZZATORI DI COMPAGNIE DI CONTRABBANDO|pr1024|1899": {
+   "blocks": 1,
+   "from_name": "BACCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1300",
+   "to_name": "BRACCI TESTASECCA"
+  },
+  "BRACCI SEGRETARIO|pr1024|1898": {
+   "blocks": 5,
+   "from_name": "BACCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1300",
+   "to_name": "BRACCI TESTASECCA"
+  },
+  "BRACCI SEGRETARIO|pr1024|1899": {
+   "blocks": 30,
+   "from_name": "BACCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1300",
+   "to_name": "BRACCI TESTASECCA"
+  },
+  "BRACCI SEGRETARIO|pr1024|1900": {
+   "blocks": 20,
+   "from_name": "BACCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1300",
+   "to_name": "BRACCI TESTASECCA"
+  },
+  "BRACCI|pr1024|1897": {
+   "blocks": 8,
+   "from_name": "BACCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1300",
+   "to_name": "BRACCI TESTASECCA"
+  },
+  "BRACCI|pr1279|1895": {
+   "blocks": 38,
+   "from_name": "BONACCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1300",
+   "to_name": "BRACCI TESTASECCA"
+  },
+  "BRACCI|pr1279|1896": {
+   "blocks": 42,
+   "from_name": "BONACCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1300",
+   "to_name": "BRACCI TESTASECCA"
+  },
+  "BRACCI|pr3673|1894": {
+   "blocks": 36,
+   "from_name": "RACCHIA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1300",
+   "to_name": "BRACCI TESTASECCA"
+  },
+  "BRIDA|pr1150|1867": {
+   "blocks": 7,
+   "from_name": "BREDA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1158",
+   "to_name": "BRIDA DI LESSOLO"
+  },
+  "BROFFERIO MINISTRO DELL AGRICOLTURA|pr3724|1867": {
+   "blocks": 3,
+   "from_name": "POERIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1185",
+   "to_name": "BROFFERIO"
+  },
+  "BROGLIO GEROLAMO|pr162|1850": {
+   "blocks": 1,
+   "from_name": "TOLA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1186",
+   "to_name": "BROGLIO"
+  },
+  "BRUNO ZEVI|p29070|1987": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p30840",
+   "blocks": 111,
+   "from_name": "BROWN PAOLO",
+   "to_name": "ZEVI BRUNO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "BRUNO ZEVI|p29070|1988": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p30840",
+   "blocks": 5,
+   "from_name": "BROWN PAOLO",
+   "to_name": "ZEVI BRUNO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "BRUNO ZEVI|p29070|1989": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p30840",
+   "blocks": 28,
+   "from_name": "BROWN PAOLO",
+   "to_name": "ZEVI BRUNO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "BRUNO ZEVI|p29070|1990": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p30840",
+   "blocks": 16,
+   "from_name": "BROWN PAOLO",
+   "to_name": "ZEVI BRUNO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "BRUSASCA|p11760|1946": {
+   "blocks": 8,
+   "from_name": "SCOCA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p18060",
+   "to_name": "BRUSASCA"
+  },
+  "C CADORNA|pr1634|1894": {
+   "blocks": 5,
+   "from_name": "CASTORINA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1355",
+   "to_name": "CADORNA"
+  },
+  "CAIROLI PRESIDENTE|pr1995|1878": {
+   "blocks": 16,
+   "from_name": "DE SANCTIS",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1388",
+   "to_name": "CAIROLI"
+  },
+  "CALZA BINI PRESIDENTE|pr2443|1940": {
+   "blocks": 2,
+   "from_name": "GRANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9260",
+   "to_name": "CALZA BINI"
+  },
+  "CAMASTRO MESSINA|p26440|1958": {
+   "to": "none",
+   "blocks": 4,
+   "from_name": "MESSE GIOVANNI",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "CAMOZZI|pr1586|1868": {
+   "blocks": 4,
+   "from_name": "CAPOZZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1528",
+   "to_name": "CAMOZZI VERTOVA"
+  },
+  "CANNONE|p26890|1952": {
+   "to": "none",
+   "blocks": 50,
+   "from_name": "SANSONE LUIGI RENATO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "CAPPOLLOTTO CICOGNA CORAZZIN FROVA|pr1498|1920": {
+   "blocks": 1,
+   "from_name": "CAPPELLOTTO ITALICO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1747",
+   "to_name": "CICOGNA"
+  },
+  "CAPPOLLOTTO CICOGNA|pr1498|1920": {
+   "blocks": 1,
+   "from_name": "CAPPELLOTTO ITALICO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1747",
+   "to_name": "CICOGNA"
+  },
+  "CAPPOLLOTTO SCHIAVON PESTALOZZA CINGOLANI MILANI|pr1498|1920": {
+   "blocks": 2,
+   "from_name": "CAPPELLOTTO ITALICO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4049",
+   "to_name": "SCHIAVON"
+  },
+  "CARBONARI|p25550|1946": {
+   "blocks": 20,
+   "from_name": "CERABONA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27500",
+   "to_name": "CARBONARI"
+  },
+  "CARCANI|pr1324|1881": {
+   "blocks": 3,
+   "from_name": "CARCANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1516",
+   "to_name": "CARCANI DI MONTALTINO"
+  },
+  "CARCANI|pr1324|1882": {
+   "blocks": 1,
+   "from_name": "CARCANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1516",
+   "to_name": "CARCANI DI MONTALTINO"
+  },
+  "CARCANI|pr1324|1883": {
+   "blocks": 1,
+   "from_name": "CARCANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1516",
+   "to_name": "CARCANI DI MONTALTINO"
+  },
+  "CARCANI|pr1324|1889": {
+   "blocks": 1,
+   "from_name": "CARCANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1516",
+   "to_name": "CARCANI DI MONTALTINO"
+  },
+  "CARCANI|pr1326|1867": {
+   "blocks": 56,
+   "from_name": "CARCASSI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1516",
+   "to_name": "CARCANI DI MONTALTINO"
+  },
+  "CARCANI|pr1326|1868": {
+   "blocks": 58,
+   "from_name": "CARCASSI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1516",
+   "to_name": "CARCANI DI MONTALTINO"
+  },
+  "CARCANI|pr1326|1870": {
+   "blocks": 106,
+   "from_name": "CARCASSI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1516",
+   "to_name": "CARCANI DI MONTALTINO"
+  },
+  "CARCANI|pr1336|1866": {
+   "blocks": 30,
+   "from_name": "CARINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1516",
+   "to_name": "CARCANI DI MONTALTINO"
+  },
+  "CARCANI|pr1336|1871": {
+   "blocks": 31,
+   "from_name": "CARINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1516",
+   "to_name": "CARCANI DI MONTALTINO"
+  },
+  "CARCANI|pr1336|1872": {
+   "blocks": 74,
+   "from_name": "CARINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1516",
+   "to_name": "CARCANI DI MONTALTINO"
+  },
+  "CARCANI|pr1336|1873": {
+   "blocks": 1,
+   "from_name": "CARINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1516",
+   "to_name": "CARCANI DI MONTALTINO"
+  },
+  "CARCANI|pr2960|1877": {
+   "blocks": 22,
+   "from_name": "MARANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1516",
+   "to_name": "CARCANI DI MONTALTINO"
+  },
+  "CARIGNANI|p13110|1946": {
+   "blocks": 3,
+   "from_name": "CHATRIAN",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p12450",
+   "to_name": "CARIGNANI"
+  },
+  "CARLO ALFIERI SENATORE|pr2592|1874": {
+   "blocks": 4,
+   "from_name": "LEARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr54",
+   "to_name": "ALFIERI DI SOSTEGNO"
+  },
+  "CARRARA PRESIDENTE|pr2856|1866": {
+   "blocks": 1,
+   "from_name": "MARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1468",
+   "to_name": "CARRARA"
+  },
+  "CARRARA|pr2339|1877": {
+   "blocks": 29,
+   "from_name": "FERRARA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1468",
+   "to_name": "CARRARA"
+  },
+  "CARRARA|pr2339|1879": {
+   "blocks": 6,
+   "from_name": "FERRARA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1468",
+   "to_name": "CARRARA"
+  },
+  "CASATI PRESIDENTE|pr430|1848": {
+   "blocks": 12,
+   "from_name": "MERLO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr429",
+   "to_name": "CASATI"
+  },
+  "CASERTANO PRESIDENTE|pr2775|1927": {
+   "blocks": 1,
+   "from_name": "GUGLIELMI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1604",
+   "to_name": "CASERTANO"
+  },
+  "CASONI|p12080|1948": {
+   "to": "none",
+   "blocks": 25,
+   "from_name": "DAL MONTE GIACOMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "CASONI|p12080|1949": {
+   "to": "none",
+   "blocks": 42,
+   "from_name": "DAL MONTE GIACOMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "CASONI|p12080|1950": {
+   "to": "none",
+   "blocks": 114,
+   "from_name": "DAL MONTE GIACOMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "CASONI|p12080|1951": {
+   "to": "none",
+   "blocks": 39,
+   "from_name": "DAL MONTE GIACOMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "CASONI|p12080|1952": {
+   "to": "none",
+   "blocks": 99,
+   "from_name": "DAL MONTE GIACOMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "CASONI|p12080|1953": {
+   "to": "none",
+   "blocks": 4,
+   "from_name": "DAL MONTE GIACOMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "CASSINIS|pr1599|1866": {
+   "blocks": 1,
+   "from_name": "CASARINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1612",
+   "to_name": "CASSINIS"
+  },
+  "CASTELVERDE MAURO|p7350|1985": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "CASTELLI EDGARDO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "CAVASOLA|pr2641|1899": {
+   "blocks": 1,
+   "from_name": "LACAVA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9333",
+   "to_name": "CAVASOLA"
+  },
+  "CAVAZZONI STEFANO|pr4561|1932": {
+   "blocks": 1,
+   "from_name": "CIANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1716",
+   "to_name": "CAVAZZONI"
+  },
+  "CAVOUR RELATORE|pr494|1850": {
+   "blocks": 18,
+   "from_name": "CATTANEO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr784",
+   "to_name": "CAVOUR BENSO DI"
+  },
+  "CAVOUR RELATORE|pr557|1850": {
+   "blocks": 15,
+   "from_name": "CADORNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr784",
+   "to_name": "CAVOUR BENSO DI"
+  },
+  "CELESIA RELATORE|pr1743|1878": {
+   "blocks": 1,
+   "from_name": "CERESA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1729",
+   "to_name": "CELESIA DI VEGLIASCO"
+  },
+  "CELESIA RELATORE|pr1743|1879": {
+   "blocks": 4,
+   "from_name": "CERESA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1729",
+   "to_name": "CELESIA DI VEGLIASCO"
+  },
+  "CELESIA|pr1743|1878": {
+   "blocks": 20,
+   "from_name": "CERESA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1729",
+   "to_name": "CELESIA DI VEGLIASCO"
+  },
+  "CELESIA|pr1743|1879": {
+   "blocks": 75,
+   "from_name": "CERESA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1729",
+   "to_name": "CELESIA DI VEGLIASCO"
+  },
+  "CERESETTO DI ASTI ANDREA OLOCCO DI RIVOLI|p22520|1982": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "DI FRESCO ERNESTO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "CERRUTI|pr1619|1896": {
+   "blocks": 1,
+   "from_name": "CERUTTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1616",
+   "to_name": "CERRUTI"
+  },
+  "CERUTTI|pr1616|1894": {
+   "blocks": 1,
+   "from_name": "CERRUTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1619",
+   "to_name": "CERUTTI"
+  },
+  "CESARE BRUNELLI CONSIGLIERE CAPO SERVIZIO DEI RESOCONTI|p6630|1983": {
+   "to": "none",
+   "blocks": 2,
+   "from_name": "BARONI CESARE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "CESARE BRUNELLI|p6630|1984": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "BARONI CESARE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "CESARE DI LENARDO|p7960|1982": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "DI NARDO RAFFAELE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "CHIAVARINA|pr2462|1870": {
+   "blocks": 1,
+   "from_name": "FARINA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1675",
+   "to_name": "CHIAVARINA DI RUBIANA"
+  },
+  "CHIESI P|pr1682|1905": {
+   "blocks": 1,
+   "from_name": "CHIESA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1683",
+   "to_name": "CHIESI"
+  },
+  "CHIGI|pr2320|1902": {
+   "blocks": 1,
+   "from_name": "GHIGI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1684",
+   "to_name": "CHIGI ZONDADARI"
+  },
+  "CIARDI|pr1631|1883": {
+   "blocks": 1,
+   "from_name": "CHIARADIA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1699",
+   "to_name": "CIARDI"
+  },
+  "CIBRARIO REGIO COMMISSARIO|pr840|1848": {
+   "blocks": 1,
+   "from_name": "BRAGGIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9363",
+   "to_name": "CIBRARIO"
+  },
+  "CICERONE SEGRETARIO|p19410|1945": {
+   "blocks": 2,
+   "from_name": "NENNI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p7520",
+   "to_name": "CICERONE"
+  },
+  "CICERONE|p19410|1946": {
+   "blocks": 11,
+   "from_name": "NENNI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p7520",
+   "to_name": "CICERONE"
+  },
+  "CINGOLANI GUIDI ANGELA|p13130|1945": {
+   "blocks": 24,
+   "from_name": "CORSI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27610",
+   "to_name": "CINGOLANI"
+  },
+  "CINGOLANI MARIO|p300799|1946": {
+   "blocks": 42,
+   "from_name": "RIZZO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27610",
+   "to_name": "CINGOLANI"
+  },
+  "COCCIA|p28480|1946": {
+   "blocks": 31,
+   "from_name": "SCOCCIMARRO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p7540",
+   "to_name": "COCCIA"
+  },
+  "COLAJANNI|p26400|1947": {
+   "blocks": 1,
+   "from_name": "MASTROJANNI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p1760",
+   "to_name": "COLAJANNI"
+  },
+  "COMANDANTE MANFREDI|pr4336|1880": {
+   "blocks": 4,
+   "from_name": "UMANA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2933",
+   "to_name": "MANFREDI"
+  },
+  "COMMENDATORE RATTAZZI PRESIDENTE|pr4197|1861": {
+   "blocks": 1,
+   "from_name": "TECCHIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3817",
+   "to_name": "RATTAZZI"
+  },
+  "COMPANS AL MINISTRO DEI LAVORI PUBBLICI SULLA URGENZA DI PROVVEDERE NELLE STAZIONI DI STAMBINO E DI CALUSO ALLE OPERE INDISPENSABILI DI AMPLIAMENTO RECLAMATE DALLE ESIGENZE DEL SERVIZIO IN RELAZIONE AL CRESCENTE SVILUPPO DELLE INDUSTRIE E DEI COMMERCI IN QUELLE LOCALITA|pr1842|1900": {
+   "blocks": 2,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS AL MINISTRO DELLA GUERRA SUL GRAVE PROVVEDIMENTO NOTIFICATO AGLI OPERAI ESTERNI DEL REGIO ARSENALE DI COSTRUZIONE IN TORINO PEL QUALE VERREBBERO TUTTI LICENZIATI COL AGOSTO PROSSIMO CONDANNANDO ESSI E LE LORO FAMIGLIE ALLA PIU DURA MISERIA|pr1842|1900": {
+   "blocks": 1,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS AL MINISTRO DELLE FINANZE SULLA NECESSITA DI URGENTI E RADICALI RIFORME DELLA LEGGE DI RICCHEZZA MOBILE|pr1842|1897": {
+   "blocks": 1,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS AL MINISTRO DELLE FINANZE SULLE CIRCOLARI SEGRETE AGLI AGENTI DELLE IMPOSTE E SULLE ISTRUZIONI DIRETTAMENTE DATE DAGLI ISPETTORI AI LORO DIPENDENTI CON ORDINI FORMALI DI AUMENTARE GLI ACCERTAMENTI NELLA REVISIONE DELLA TASSA DI RICCHEZZA MOBILE|pr1842|1897": {
+   "blocks": 1,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS RELATORE NIMO DELL ONOREVOLE MINISTRO NON MI RIMARRA CHE RIPETERE CON L ONOREVOLE SANTINI CHE E INUTILE ANDARE CONTRO CORRENTE LUSINGANDOSI CHE LA CAMERA POSSA APPROVARE IN OPPOSIZIONE ALLA VOLONTA DEL PRESIDENTE DEL CONSIGLIO LE PROPOSTE DELLA COMMISSIONE PARLAMENTARE MA AVRO PUR SEMPRE IL CONFORTO DI AVER COMPIUTO IL MIO DOVERE SPERANDO CHE IL TEMPO POSSA POI MODIFICARE LA LEGGE IN GUISA DA RISPECCHIARE I VERI CRITERI DI EQUITA ELIMINANDO L IMPRESSIONE POCO FAVOREVOLE CHE UNA RIPARTIZIONE FATTA CON CRITERI COSI DIFFORMI HA POTUTO SOLLEVARE NELL OPINIONE PUBBLICA|pr1842|1904": {
+   "blocks": 1,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS RELATORE|pr1842|1904": {
+   "blocks": 309,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS TANTO PIU CHE ESSENDO INSCRITTA UNA MIA INTERROGAZIONE IN PROPOSITO L ONOREVOLE MINISTRO AVRA SEMPRE MODO DI RISPONDERMI SE OCCORRERA COSI POTREMO TERMINARE LA DISCUSSIONE DEL BILANCIO COME E NEL DESIDERIO DI TUTTI|pr1842|1901": {
+   "blocks": 1,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1887": {
+   "blocks": 53,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1888": {
+   "blocks": 39,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1889": {
+   "blocks": 12,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1893": {
+   "blocks": 58,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1894": {
+   "blocks": 636,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1895": {
+   "blocks": 46,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1897": {
+   "blocks": 491,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1898": {
+   "blocks": 18,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1899": {
+   "blocks": 4,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1900": {
+   "blocks": 75,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1901": {
+   "blocks": 22,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1902": {
+   "blocks": 14,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1903": {
+   "blocks": 384,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "COMPANS|pr1842|1904": {
+   "blocks": 464,
+   "from_name": "COMPAGNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1844",
+   "to_name": "COMPANS DI BRICHANTEAU"
+  },
+  "CONSIGLIO REGIONALE DEL VENETO|p7800|1981": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "DEL BO RINALDO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "CONSIGLIO REGIONALE DELLA VALLE D AOSTA|p25080|1984": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "COSTA SILVIA",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "CONSIGLIO REGIONALE DELLE MARCHE|p18530|1984": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "DELLE FAVE UMBERTO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "CONSIGLIO REGIONALE DELLE MARCHE|p7840|1973": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "DEMARCHI ENRICO MICHELE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "CONTRODEUCETE|p25630|1953": {
+   "to": "none",
+   "blocks": 58,
+   "from_name": "CONCI ELISABETTA",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "CORAZZIN|p13130|1945": {
+   "blocks": 7,
+   "from_name": "CORSI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27660",
+   "to_name": "CORAZZIN"
+  },
+  "CORAZZIN|p13130|1946": {
+   "blocks": 4,
+   "from_name": "CORSI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27660",
+   "to_name": "CORAZZIN"
+  },
+  "CORBELLINI|p7040|1954": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300645",
+   "blocks": 64,
+   "from_name": "BORELLINI GINA",
+   "to_name": "CORBELLINI GUIDO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "CORIGLIANO CLEMENTE|p26580|1974": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "ORIGLIA EDOARDO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "CORTE|pr1879|1881": {
+   "blocks": 2,
+   "from_name": "CORRENTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1888",
+   "to_name": "CORTE"
+  },
+  "CORTI|pr1888|1877": {
+   "blocks": 1,
+   "from_name": "CORTE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9415",
+   "to_name": "CORTI"
+  },
+  "COSATTINI FANTONI SOLARI LIZZERO|p300657|1946": {
+   "blocks": 3,
+   "from_name": "CATTANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27680",
+   "to_name": "COSATTINI"
+  },
+  "COSATTINI LIZZERO SOLARI|p300657|1946": {
+   "blocks": 2,
+   "from_name": "CATTANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27680",
+   "to_name": "COSATTINI"
+  },
+  "COSATTINI|p300657|1946": {
+   "blocks": 60,
+   "from_name": "CATTANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27680",
+   "to_name": "COSATTINI"
+  },
+  "COSTA DE BEAUREGARD|pr688|1850": {
+   "blocks": 32,
+   "from_name": "FAVRAT DE BELLEVAUX",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr523",
+   "to_name": "COSTA DE BEAUREGARD"
+  },
+  "COSTA MARIANO|p300664|1946": {
+   "blocks": 2,
+   "from_name": "FANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p25650",
+   "to_name": "COSTA"
+  },
+  "COTTAFRAVI CAMERONI LARUSSA CAVINA SOMAINI CIAPPI MOLINA|pr1909|1918": {
+   "blocks": 1,
+   "from_name": "COTTAFAVI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1522",
+   "to_name": "CAMERONI"
+  },
+  "COTTAFRAVI MIARI GOGLIO VALENZANI CUR RENO MARGARIA SIGHIERI AL MINISTRO DELLE FINANZE PER APPRENDERE SE INTENDA ATTUARE PROVVEDIMENTI A TUTELA DELLA PICCOLA PROPRIETA E DEL BENE DI FAMIGLIA|pr1909|1913": {
+   "blocks": 1,
+   "from_name": "COTTAFAVI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "COTTAFRAVI POZZO MARCO CHIAPPERO GIACCONE CALLERI CUZZI BERTETTI|pr1909|1903": {
+   "blocks": 1,
+   "from_name": "COTTAFAVI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3749",
+   "to_name": "POZZO"
+  },
+  "CRISPI PRESIDENTE|pr3814|1876": {
+   "blocks": 16,
+   "from_name": "RASPONI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1917",
+   "to_name": "CRISPI"
+  },
+  "CROCE|p26320|1945": {
+   "blocks": 4,
+   "from_name": "MARCHESI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27710",
+   "to_name": "CROCE"
+  },
+  "CUCCHI BOASSO|pr2692|1912": {
+   "blocks": 1,
+   "from_name": "LUCCHINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1788",
+   "to_name": "CUCCHI"
+  },
+  "DALLOLIO MINISTRO DELLE ARMII E MUNIZIONI|pr2743|1917": {
+   "blocks": 3,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DALLOLIO MINISTRO PER LE ARMI E MUNIZIONI|pr2743|1917": {
+   "blocks": 1,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DALLOLIO MINISTRO|pr2743|1917": {
+   "blocks": 18,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DALLOLIO MINISTRO|pr2743|1918": {
+   "blocks": 3,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DALLOLIO SOTTOSEGRETARIO DI STATO PER LE ARMI E MUNIZIONI|pr2743|1917": {
+   "blocks": 1,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DALLOLIO SOTTOSEGRETARIO DI STATO PER LE ARMII E LE MUNIZIONI|pr2743|1916": {
+   "blocks": 6,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DALLOLIO SOTTOSEGRETARIO DI STATO PER LE ARMII E MUNIZIONI|pr2743|1917": {
+   "blocks": 8,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DALLOLIO SOTTOSEGRETARIO DI STATO PER LE ARMIS E LE MUNIZIONI|pr2743|1916": {
+   "blocks": 12,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DALLOLIO SOTTOSEGRETARIO DI STATO PER LE ARMIS E MUNIZIONI|pr2743|1916": {
+   "blocks": 8,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DALLOLIO SOTTOSEGRETARIO DI STATO PER LE ARMIS E MUNIZIONI|pr2743|1917": {
+   "blocks": 11,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DALLOLIO SOTTOSEGRETERIO DI STATO PER LE ARMI E LE MUNIZIONI|pr2743|1917": {
+   "blocks": 5,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DALLOLIO|pr2743|1917": {
+   "blocks": 6,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DALLOLIO|pr2743|1918": {
+   "blocks": 2,
+   "from_name": "GOGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9444",
+   "to_name": "DALLOLIO"
+  },
+  "DE GIUDICI RELATORE|pr2095|1861": {
+   "blocks": 1,
+   "from_name": "DEL GIUDICE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2727",
+   "to_name": "GIUDICI"
+  },
+  "DI CAVOUR RELATORE|pr3351|1863": {
+   "blocks": 27,
+   "from_name": "NISCO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr864",
+   "to_name": "CAVOUR BENSO DI"
+  },
+  "DOMENICO MICELI|pr3590|1907": {
+   "blocks": 3,
+   "from_name": "PUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3267",
+   "to_name": "MICELI"
+  },
+  "DUCE ALESSANDRO DC RELATORE F F|pr4690|1988": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 2,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DUCE ALESSANDRO DC RELATORE F F|pr4690|1989": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 4,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DUCE ALESSANDRO DC RELATORE F F|pr4690|1990": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 2,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DUCE ALESSANDRO DC RELATORE|pr4690|1988": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 15,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DUCE ALESSANDRO DC RELATORE|pr4690|1989": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 14,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DUCE ALESSANDRO DC RELATORE|pr4690|1990": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 5,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DUCE ALESSANDRO DC|pr4690|1989": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 2,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DUCE ALESSANDRO GRUPPO DC RELATORE F F|pr4690|1991": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 4,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DUCE ALESSANDRO GRUPPO DC RELATORE|pr4690|1991": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 13,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DUCE ALESSANDRO GRUPPO DC RELATORE|pr4690|1992": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 3,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DUCE ALESSANDRO|pr4690|1988": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 4,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DUCE ALESSANDRO|pr4690|1989": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 7,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DUCE ALESSANDRO|pr4690|1990": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p29510",
+   "blocks": 8,
+   "from_name": "MUSSOLINI BENITO",
+   "to_name": "DUCE ALESSANDRO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "DURINI RELATORE|pr11447|1940": {
+   "blocks": 4,
+   "from_name": "DINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10503",
+   "to_name": "DURINI DI MONZA"
+  },
+  "DURINI RELATORE|pr11447|1942": {
+   "blocks": 5,
+   "from_name": "DINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10503",
+   "to_name": "DURINI DI MONZA"
+  },
+  "DURINI|pr11447|1939": {
+   "blocks": 1,
+   "from_name": "DINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10503",
+   "to_name": "DURINI DI MONZA"
+  },
+  "DURINI|pr11447|1940": {
+   "blocks": 27,
+   "from_name": "DINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10503",
+   "to_name": "DURINI DI MONZA"
+  },
+  "DURINI|pr11447|1942": {
+   "blocks": 1,
+   "from_name": "DINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10503",
+   "to_name": "DURINI DI MONZA"
+  },
+  "E PIAGGIO C MARAINI|pr1782|1900": {
+   "blocks": 1,
+   "from_name": "DE MARINIS",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3435",
+   "to_name": "PIAGGIO"
+  },
+  "E PONTI SINDACO|pr3073|1906": {
+   "blocks": 2,
+   "from_name": "MONTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3737",
+   "to_name": "PONTI"
+  },
+  "ELENA SINDACO|pr3103|1854": {
+   "blocks": 1,
+   "from_name": "MELEGARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr213",
+   "to_name": "ELENA"
+  },
+  "EMANUELE OCCHIPINTI|p24470|1989": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "ROCCHI ROLANDO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ENRICHETTA FINALI|pr3325|1914": {
+   "blocks": 1,
+   "from_name": "NASI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2373",
+   "to_name": "FINALI"
+  },
+  "ENRICO PESSINA|pr3568|1897": {
+   "blocks": 1,
+   "from_name": "PINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3551",
+   "to_name": "PESSINA"
+  },
+  "ENRIQUEZ AGNOLETTI VICESINDACO DI FIRENZE|p26560|1962": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "OLIVETTI ADRIANO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "EULA|pr2555|1875": {
+   "blocks": 37,
+   "from_name": "GUALA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9599",
+   "to_name": "EULA"
+  },
+  "FABIO DORIGO SARONE PORDENONE|p14550|1983": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "ARNONE MARIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "FAGIUOLI SUARDI GIANFORTE ARTOM DI SANT AGNESE LUZZATI IPPOLITO E PONSIGLIONI INTERPELLANO IL MINISTRO DELLE FINANZE SULLO STESSO ARGOMENTO|pr2377|1892": {
+   "blocks": 1,
+   "from_name": "FAGIOLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4161",
+   "to_name": "SUARDI"
+  },
+  "FAMIGLIA COLOMBO|pr1833|1921": {
+   "blocks": 1,
+   "from_name": "COLOSIMO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1824",
+   "to_name": "COLOMBO"
+  },
+  "FAMIGLIA GORIO|pr2129|1918": {
+   "blocks": 1,
+   "from_name": "DI GIORGIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2572",
+   "to_name": "GORIO"
+  },
+  "FARANDA AL MINISTRO DEI LAVORI PUBBLICI PER CONOSCERE LE CAUSE DEL RITARDO ALL INIZIO DEI LAVORI SULLA STRADA DI SERIE NUMERO TRONCO MILITELLO ALCARA LI FUSI|pr2294|1905": {
+   "blocks": 2,
+   "from_name": "FERA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2457",
+   "to_name": "FARANDA"
+  },
+  "FARANDA|pr2294|1905": {
+   "blocks": 53,
+   "from_name": "FERA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2457",
+   "to_name": "FARANDA"
+  },
+  "FAUSTO CUCCHI BOASSO|pr3590|1906": {
+   "blocks": 1,
+   "from_name": "PUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1788",
+   "to_name": "CUCCHI"
+  },
+  "FEDERICO SCLOPIS SENATORE DEL REGNO|pr555|1854": {
+   "blocks": 6,
+   "from_name": "BARBIER",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr907",
+   "to_name": "SCLOPIS DI SALERANO"
+  },
+  "FERRARI ENRICO|p300667|1946": {
+   "blocks": 3,
+   "from_name": "BERARDINONE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27860",
+   "to_name": "FERRARI"
+  },
+  "FERRERO COMMISSARIO PREFETTIZIO|pr4620|1922": {
+   "blocks": 1,
+   "from_name": "FERRI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2356",
+   "to_name": "FERRERO DI CAMBIANO"
+  },
+  "FERRERO|pr2345|1884": {
+   "blocks": 5,
+   "from_name": "FERRARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9637",
+   "to_name": "FERRERO"
+  },
+  "FERRERO|pr2345|1885": {
+   "blocks": 9,
+   "from_name": "FERRARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9637",
+   "to_name": "FERRERO"
+  },
+  "FERRERO|pr2345|1886": {
+   "blocks": 1,
+   "from_name": "FERRARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9637",
+   "to_name": "FERRERO"
+  },
+  "FIASTRI PRESIDENTE|pr2856|1866": {
+   "blocks": 1,
+   "from_name": "MARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2366",
+   "to_name": "FIASTRI"
+  },
+  "FIORE LOMBARDO GIUSEPPE ZIINO|p9990|1946": {
+   "blocks": 24,
+   "from_name": "REALE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27880",
+   "to_name": "FIORE"
+  },
+  "FIORE|p9990|1946": {
+   "blocks": 96,
+   "from_name": "REALE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27880",
+   "to_name": "FIORE"
+  },
+  "FRANCO BARBERI SOTTOSEGRETARIO DI STATO ALLA PRESIDENZA DEL CONSIGLIO DEI MINISTRI|p35160|1995": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300015",
+   "blocks": 109,
+   "from_name": "BARBIERI GIUSEPPE",
+   "to_name": "BARBERI FRANCO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "FRANCO BARBERI SOTTOSEGRETARIO DI STATO ALLA PRESIDENZA DEL CONSIGLIO DEI MINISTRI|p35160|1996": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300015",
+   "blocks": 4,
+   "from_name": "BARBIERI GIUSEPPE",
+   "to_name": "BARBERI FRANCO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "FRANCO BARBERI SOTTOSEGRETERIO DI STATO ALLA PRESIDENZA DEL CONSIGLIO DEI MINISTRI|p35160|1995": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300015",
+   "blocks": 66,
+   "from_name": "BARBIERI GIUSEPPE",
+   "to_name": "BARBERI FRANCO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "FRANCO TASSI|p18760|1985": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "FRACASSI GIUSEPPE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "FRUSINATE|p13340|1967": {
+   "to": "none",
+   "blocks": 11,
+   "from_name": "DANTE ANTONINO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "FUSCHINI|p10290|1946": {
+   "blocks": 69,
+   "from_name": "SCHIANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p25990",
+   "to_name": "FUSCHINI"
+  },
+  "G MORANDO|pr3083|1900": {
+   "blocks": 3,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "G SARACCO|pr1070|1899": {
+   "blocks": 1,
+   "from_name": "BARRACCO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3980",
+   "to_name": "SARACCO"
+  },
+  "GALLETTI|pr2313|1892": {
+   "blocks": 3,
+   "from_name": "GALLOTTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2303",
+   "to_name": "GALLETTI DI CADILHAC"
+  },
+  "GALLETTI|pr2313|1893": {
+   "blocks": 91,
+   "from_name": "GALLOTTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2303",
+   "to_name": "GALLETTI DI CADILHAC"
+  },
+  "GALLETTI|pr2313|1894": {
+   "blocks": 173,
+   "from_name": "GALLOTTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2303",
+   "to_name": "GALLETTI DI CADILHAC"
+  },
+  "GALLETTI|pr2313|1895": {
+   "blocks": 130,
+   "from_name": "GALLOTTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2303",
+   "to_name": "GALLETTI DI CADILHAC"
+  },
+  "GALLETTI|pr2313|1896": {
+   "blocks": 25,
+   "from_name": "GALLOTTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2303",
+   "to_name": "GALLETTI DI CADILHAC"
+  },
+  "GAMBA|pr2415|1892": {
+   "blocks": 11,
+   "from_name": "GABBA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2417",
+   "to_name": "GAMBA GHISELLI"
+  },
+  "GAMBA|pr2415|1893": {
+   "blocks": 27,
+   "from_name": "GABBA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2417",
+   "to_name": "GAMBA GHISELLI"
+  },
+  "GAMBA|pr2415|1894": {
+   "blocks": 17,
+   "from_name": "GABBA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2417",
+   "to_name": "GAMBA GHISELLI"
+  },
+  "GARAVETTI PRESIDENTE DELLA DEPUTAZIONE PROVINCIALE DI SASSARI|pr27|1912": {
+   "blocks": 2,
+   "from_name": "AGNETTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2425",
+   "to_name": "GARAVETTI"
+  },
+  "GARAVETTI SINDACO DEL COMUNE DI SASSARI|pr27|1912": {
+   "blocks": 2,
+   "from_name": "AGNETTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2425",
+   "to_name": "GARAVETTI"
+  },
+  "GASPAROTTO|p11890|1950": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27920",
+   "blocks": 4,
+   "from_name": "GASPAROLI GIOVANNI",
+   "to_name": "GASPAROTTO LUIGI",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "GAZELLI RELATORE|pr2306|1912": {
+   "blocks": 37,
+   "from_name": "GALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2509",
+   "to_name": "GAZELLI DI ROSSANA"
+  },
+  "GAZELLI|pr2306|1909": {
+   "blocks": 1,
+   "from_name": "GALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2509",
+   "to_name": "GAZELLI DI ROSSANA"
+  },
+  "GAZELLI|pr2306|1910": {
+   "blocks": 29,
+   "from_name": "GALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2509",
+   "to_name": "GAZELLI DI ROSSANA"
+  },
+  "GAZELLI|pr2306|1911": {
+   "blocks": 33,
+   "from_name": "GALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2509",
+   "to_name": "GAZELLI DI ROSSANA"
+  },
+  "GAZELLI|pr2306|1912": {
+   "blocks": 11,
+   "from_name": "GALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2509",
+   "to_name": "GAZELLI DI ROSSANA"
+  },
+  "GAZELLI|pr2306|1913": {
+   "blocks": 25,
+   "from_name": "GALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2509",
+   "to_name": "GAZELLI DI ROSSANA"
+  },
+  "GAZELLI|pr2306|1914": {
+   "blocks": 5,
+   "from_name": "GALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2509",
+   "to_name": "GAZELLI DI ROSSANA"
+  },
+  "GAZELLI|pr2306|1915": {
+   "blocks": 7,
+   "from_name": "GALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2509",
+   "to_name": "GAZELLI DI ROSSANA"
+  },
+  "GAZELLI|pr2306|1916": {
+   "blocks": 31,
+   "from_name": "GALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2509",
+   "to_name": "GAZELLI DI ROSSANA"
+  },
+  "GAZELLI|pr2306|1917": {
+   "blocks": 19,
+   "from_name": "GALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2509",
+   "to_name": "GAZELLI DI ROSSANA"
+  },
+  "GAZELLI|pr2306|1918": {
+   "blocks": 10,
+   "from_name": "GALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2509",
+   "to_name": "GAZELLI DI ROSSANA"
+  },
+  "GAZELLI|pr2306|1919": {
+   "blocks": 41,
+   "from_name": "GALLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2509",
+   "to_name": "GAZELLI DI ROSSANA"
+  },
+  "GENERALE PIERANTONI|pr3395|1895": {
+   "blocks": 4,
+   "from_name": "PANATTONI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3478",
+   "to_name": "PIERANTONI"
+  },
+  "GETANO COPPOLA|p19450|1986": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "PALA PIETRO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "GIANCARLO EVARISTI|p25190|1994": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "GALLI GIANCARLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "GIANNI LETTA SOTTOSEGRETARIO DI STATO ALLA PRESIDENZA DEL CONSIGLIO DEI MINISTRI|p33220|1994": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300126",
+   "blocks": 74,
+   "from_name": "GIANNOTTI VASCO",
+   "to_name": "LETTA GIOVANNI",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "GIARDINO|pr2721|1917": {
+   "blocks": 7,
+   "from_name": "GIRARDINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9726",
+   "to_name": "GIARDINO"
+  },
+  "GIOIA ARNABOLDI MEARDI E RAMPOLDI|pr2546|1897": {
+   "blocks": 1,
+   "from_name": "GIOLITTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr131",
+   "to_name": "ARNABOLDI GAZZANIGA"
+  },
+  "GIORCELLI COSENZA|p12420|1967": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "VIGORELLI EZIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "GIOVANNI NEGRI|p23640|1983": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p24070",
+   "blocks": 468,
+   "from_name": "GIOVANNINI ELIO",
+   "to_name": "NEGRI GIOVANNI",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "GIOVANNI NEGRI|p23640|1984": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p24070",
+   "blocks": 430,
+   "from_name": "GIOVANNINI ELIO",
+   "to_name": "NEGRI GIOVANNI",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "GIOVANNI TOSCANO|p19180|1955": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "MANTOVANI",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "GIRARDELLO LAURA|p2980|1979": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "GIRARDIN LUIGI",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "GIUA|pr12225|1946": {
+   "blocks": 8,
+   "from_name": "SOTGIU",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27970",
+   "to_name": "GIUA"
+  },
+  "GIULIO RODINO|pr9746|1925": {
+   "blocks": 1,
+   "from_name": "GIULIANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "GIUSEPPE CENERI|pr1208|1897": {
+   "blocks": 1,
+   "from_name": "BIANCHERI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1736",
+   "to_name": "CENERI"
+  },
+  "GIUSEPPE DE BELLIS|p24830|1989": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "TORELLI GIUSEPPE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "GNOLI SPOSETTI MAINARDI FAVA PASTORE TRABACCHI E DI GIOVANNI|p25780|1985": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "DOSSETTI GIUSEPPE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "GOPPI ALESSANDRO|p17730|1950": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "ALESSANDRINI PIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "GOPPI ALESSANDRO|p17730|1952": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "ALESSANDRINI PIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "GRANDI|p28230|1945": {
+   "blocks": 7,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27990",
+   "to_name": "GRANDI"
+  },
+  "GRANDI|p28230|1946": {
+   "blocks": 1,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p27990",
+   "to_name": "GRANDI"
+  },
+  "GRASSI|pr12197|1945": {
+   "blocks": 29,
+   "from_name": "ROSSI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p11780",
+   "to_name": "GRASSI"
+  },
+  "GRASSI|pr12197|1946": {
+   "blocks": 71,
+   "from_name": "ROSSI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p11780",
+   "to_name": "GRASSI"
+  },
+  "GREMASCHI|p7620|1956": {
+   "to": "none",
+   "blocks": 13,
+   "from_name": "CREMASCHI CARLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "GRE|p200458|1987": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "GREGORELLI ALDO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "GUERRIERI|pr3914|1862": {
+   "blocks": 2,
+   "from_name": "RUBIERI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2766",
+   "to_name": "GUERRIERI GONZAGA"
+  },
+  "GUIDO INCONTRI|pr3073|1908": {
+   "blocks": 1,
+   "from_name": "MONTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2815",
+   "to_name": "INCONTRI"
+  },
+  "INAM|p12040|1973": {
+   "to": "none",
+   "blocks": 2,
+   "from_name": "MAINA ALDO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "IOLO|p30110|1991": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "MITOLO ANDREA",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "JACINI PRESIDENTE|pr1208|1885": {
+   "blocks": 6,
+   "from_name": "BIANCHERI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2614",
+   "to_name": "JACINI"
+  },
+  "L INTERROGANTE DAL MINISTRO DELL AGRICOLTURA E DELLE FORESTE SE NON RITENGA NECESSARIO E GIUSTO INTERVENIRE CON UN CONTRIBUTO DEL MINISTERO A FAVORE DEI FRAZIONISTI DI SUBIT PER METTERLI IN CONDIZIONE DI POTER RIFONDERE AL COMUNE DI ATTIMIS LE SOMME RICHIESTE ANCHE IN CONSIDERAZIONE DELLE CONDIZIONI PARTICOLARMENTE PRECARIE DAL PUNTO DI VISTA ECONOMICO E FINANZIARIO IN CUI VERSA IL BILANCIO DEL COMUNE STESSO|p13340|1965": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "DANTE ANTONINO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "L INTERROGANTE|p13340|1965": {
+   "to": "none",
+   "blocks": 2,
+   "from_name": "DANTE ANTONINO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "LA CAMERA|p11710|1953": {
+   "to": "none",
+   "blocks": 9,
+   "from_name": "LA ROCCA VINCENZO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p11710|1954": {
+   "to": "none",
+   "blocks": 34,
+   "from_name": "LA ROCCA VINCENZO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p11710|1955": {
+   "to": "none",
+   "blocks": 17,
+   "from_name": "LA ROCCA VINCENZO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p11710|1956": {
+   "to": "none",
+   "blocks": 29,
+   "from_name": "LA ROCCA VINCENZO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p11710|1957": {
+   "to": "none",
+   "blocks": 22,
+   "from_name": "LA ROCCA VINCENZO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p15760|1958": {
+   "to": "none",
+   "blocks": 72,
+   "from_name": "LA PENNA GIROLAMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p15760|1960": {
+   "to": "none",
+   "blocks": 13,
+   "from_name": "LA PENNA GIROLAMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p15760|1961": {
+   "to": "none",
+   "blocks": 4,
+   "from_name": "LA PENNA GIROLAMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p15760|1962": {
+   "to": "none",
+   "blocks": 32,
+   "from_name": "LA PENNA GIROLAMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p15760|1966": {
+   "to": "none",
+   "blocks": 10,
+   "from_name": "LA PENNA GIROLAMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p15760|1968": {
+   "to": "none",
+   "blocks": 14,
+   "from_name": "LA PENNA GIROLAMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p15760|1970": {
+   "to": "none",
+   "blocks": 10,
+   "from_name": "LA PENNA GIROLAMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p15760|1983": {
+   "to": "none",
+   "blocks": 25,
+   "from_name": "LA PENNA GIROLAMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p15760|1984": {
+   "to": "none",
+   "blocks": 28,
+   "from_name": "LA PENNA GIROLAMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p15760|1985": {
+   "to": "none",
+   "blocks": 46,
+   "from_name": "LA PENNA GIROLAMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p15760|1986": {
+   "to": "none",
+   "blocks": 22,
+   "from_name": "LA PENNA GIROLAMO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p29100|1987": {
+   "to": "none",
+   "blocks": 11,
+   "from_name": "CAMBER GIULIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p29100|1988": {
+   "to": "none",
+   "blocks": 45,
+   "from_name": "CAMBER GIULIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p29100|1989": {
+   "to": "none",
+   "blocks": 21,
+   "from_name": "CAMBER GIULIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p29100|1990": {
+   "to": "none",
+   "blocks": 30,
+   "from_name": "CAMBER GIULIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p29100|1991": {
+   "to": "none",
+   "blocks": 30,
+   "from_name": "CAMBER GIULIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA CAMERA|p29100|1992": {
+   "to": "none",
+   "blocks": 2,
+   "from_name": "CAMBER GIULIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "LA PINTO ROCCELLA TEODORI E TESSARI ALESSANDRO|p8810|1979": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "LA PIRA GIORGIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "LA SCIASCIA TEODORI E TESSARI ALESSANDRO|p8810|1979": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p22010",
+   "blocks": 1,
+   "from_name": "LA PIRA GIORGIO",
+   "to_name": "SCIASCIA LEONARDO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "LEMBRO CASALINI BRUNELLI BATTAGLIERI TREVES BOLOGNESE BELTRAMI BOCCONI PIETRAVALLE CANNAVINA ELLERO CABRINI GIACONE PATRIZI ZACCAGNINO PANSINI VICINI ZERBOGLIO CERMEANATI MOSCHINI RICHARD MAGNI CALLERI ABBRUZZESE FERA LONGO COLONNA DI CESARO|pr2596|1909": {
+   "blocks": 2,
+   "from_name": "LEMBO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1594",
+   "to_name": "CASALINI"
+  },
+  "LEONARDI MOLINA BUONVINO PAVIA|pr2654|1909": {
+   "blocks": 1,
+   "from_name": "LONARDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9823",
+   "to_name": "LEONARDI CATTOLICA"
+  },
+  "LEONARDI MOLINA CASO VARZI|pr1363|1915": {
+   "blocks": 1,
+   "from_name": "BONARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9823",
+   "to_name": "LEONARDI CATTOLICA"
+  },
+  "LEONARDI MOLINA|pr1363|1914": {
+   "blocks": 1,
+   "from_name": "BONARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9823",
+   "to_name": "LEONARDI CATTOLICA"
+  },
+  "LEONARDI|pr1363|1914": {
+   "blocks": 50,
+   "from_name": "BONARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9823",
+   "to_name": "LEONARDI CATTOLICA"
+  },
+  "LEONARDI|pr1363|1915": {
+   "blocks": 64,
+   "from_name": "BONARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9823",
+   "to_name": "LEONARDI CATTOLICA"
+  },
+  "LEONARDI|pr1363|1916": {
+   "blocks": 11,
+   "from_name": "BONARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9823",
+   "to_name": "LEONARDI CATTOLICA"
+  },
+  "LEONARDI|pr1363|1917": {
+   "blocks": 70,
+   "from_name": "BONARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9823",
+   "to_name": "LEONARDI CATTOLICA"
+  },
+  "LEONARDI|pr2654|1909": {
+   "blocks": 35,
+   "from_name": "LONARDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9823",
+   "to_name": "LEONARDI CATTOLICA"
+  },
+  "LEONARDI|pr2654|1910": {
+   "blocks": 7,
+   "from_name": "LONARDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9823",
+   "to_name": "LEONARDI CATTOLICA"
+  },
+  "LIBRALON SERGIO|p26930|1981": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "SEGNI ANTONIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "LIOY NOBILE PAOLO|pr3379|1905": {
+   "blocks": 1,
+   "from_name": "PALA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2752",
+   "to_name": "LIOY"
+  },
+  "LISIAO LANZA ED ALTRE VOCI|pr4163|1854": {
+   "blocks": 1,
+   "from_name": "SULIS",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2829",
+   "to_name": "LANZA"
+  },
+  "LUCCI ALTOBELLI|pr3589|1914": {
+   "blocks": 1,
+   "from_name": "PUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr65",
+   "to_name": "ALTOBELLI"
+  },
+  "LUCCI BOVIO|pr2690|1922": {
+   "blocks": 2,
+   "from_name": "LUCCA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4524",
+   "to_name": "BOVIO"
+  },
+  "LUCCI CAROTI|pr3589|1916": {
+   "blocks": 1,
+   "from_name": "PUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1463",
+   "to_name": "CAROTI"
+  },
+  "LUCCI GIRARDI|pr3589|1915": {
+   "blocks": 1,
+   "from_name": "PUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2720",
+   "to_name": "GIRARDI"
+  },
+  "LUCCI MODIGLIANI ED ALTRI ALL ESTREMA SINISTRA|pr3589|1913": {
+   "blocks": 1,
+   "from_name": "PUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p26480",
+   "to_name": "MODIGLIANI"
+  },
+  "LUCHINI ANGELO|pr2692|1906": {
+   "blocks": 11,
+   "from_name": "LUCCHINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2698",
+   "to_name": "LUCHINI"
+  },
+  "LUCHINI LUIGI RELATORE|pr2694|1904": {
+   "blocks": 10,
+   "from_name": "LUCCHINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2698",
+   "to_name": "LUCHINI"
+  },
+  "LUCHINI LUIGI RELATORE|pr2694|1905": {
+   "blocks": 9,
+   "from_name": "LUCCHINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2698",
+   "to_name": "LUCHINI"
+  },
+  "LUCHINI LUIGI RELATORE|pr2694|1906": {
+   "blocks": 46,
+   "from_name": "LUCCHINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2698",
+   "to_name": "LUCHINI"
+  },
+  "LUCHINI LUIGI RELATORE|pr2694|1907": {
+   "blocks": 28,
+   "from_name": "LUCCHINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2698",
+   "to_name": "LUCHINI"
+  },
+  "LUCHINI LUIGI|pr2694|1901": {
+   "blocks": 15,
+   "from_name": "LUCCHINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2698",
+   "to_name": "LUCHINI"
+  },
+  "LUCHINI LUIGI|pr2694|1903": {
+   "blocks": 8,
+   "from_name": "LUCCHINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2698",
+   "to_name": "LUCHINI"
+  },
+  "LUCHINI LUIGI|pr2694|1904": {
+   "blocks": 585,
+   "from_name": "LUCCHINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2698",
+   "to_name": "LUCHINI"
+  },
+  "LUCHINI LUIGI|pr2694|1905": {
+   "blocks": 149,
+   "from_name": "LUCCHINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2698",
+   "to_name": "LUCHINI"
+  },
+  "LUCHINI LUIGI|pr2694|1906": {
+   "blocks": 92,
+   "from_name": "LUCCHINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2698",
+   "to_name": "LUCHINI"
+  },
+  "LUCHINI LUIGI|pr2694|1907": {
+   "blocks": 172,
+   "from_name": "LUCCHINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2698",
+   "to_name": "LUCHINI"
+  },
+  "LUCIANI SALVATORE BARGALLO DEODATO ANTONIO BELLETTI ITALO PAMBIANCO|p23080|1990": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "CIANCIO ANTONIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "LUIGI BENIGNO|p9840|1985": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "PIGNI RENZO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "LUISA VISCONTI VENOSTA ALFIERI|pr2360|1914": {
+   "blocks": 1,
+   "from_name": "FERRI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4396",
+   "to_name": "VISCONTI VENOSTA"
+  },
+  "LUZZATI MINISTRO DEL TESORO|pr2864|1898": {
+   "blocks": 1,
+   "from_name": "LUZZATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2863",
+   "to_name": "LUZZATI"
+  },
+  "LUZZATTI L PRESIDENTE E RELATORE|pr1984|1905": {
+   "blocks": 1,
+   "from_name": "DE RISEIS",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2864",
+   "to_name": "LUZZATTI"
+  },
+  "MAFFEI|p2550|1982": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "FERRI MAURO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "MAFFOLI MARANGONI DE GIOVANNI|pr2882|1914": {
+   "blocks": 1,
+   "from_name": "MAFFIOLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2959",
+   "to_name": "MARANGONI"
+  },
+  "MAGLIANI|pr2913|1889": {
+   "blocks": 19,
+   "from_name": "MALDINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9855",
+   "to_name": "MAGLIANI"
+  },
+  "MAJONE ALBERTO|p25220|1983": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "ALBERTINI LILIANA",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "MALAGUGINI|p28460|1946": {
+   "blocks": 24,
+   "from_name": "RUINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p12190",
+   "to_name": "MALAGUGINI"
+  },
+  "MALVILLE|p12490|1987": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "MALVESTITI PIERO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "MAMIANI MINISTRO PER L ISTRUZIONE PUBBLICA|pr2987|1860": {
+   "blocks": 97,
+   "from_name": "MARLIANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr200",
+   "to_name": "MAMIANI DELLA ROVERE"
+  },
+  "MAMIANI MINISTRO PER LA PUBBLICA ISTRUZIONE|pr2987|1860": {
+   "blocks": 5,
+   "from_name": "MARLIANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr200",
+   "to_name": "MAMIANI DELLA ROVERE"
+  },
+  "MAMIANI MINISTRO|pr2987|1860": {
+   "blocks": 38,
+   "from_name": "MARLIANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr200",
+   "to_name": "MAMIANI DELLA ROVERE"
+  },
+  "MAMIANI|pr2987|1860": {
+   "blocks": 2,
+   "from_name": "MARLIANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr200",
+   "to_name": "MAMIANI DELLA ROVERE"
+  },
+  "MAMIANI|pr2987|1861": {
+   "blocks": 173,
+   "from_name": "MARLIANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr200",
+   "to_name": "MAMIANI DELLA ROVERE"
+  },
+  "MANCINO|p3690|1995": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p200557",
+   "blocks": 2,
+   "from_name": "MANCINI VINCENZO",
+   "to_name": "MANCINO NICOLA",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "MANNA COMMISSARIO REGIO|pr3964|1862": {
+   "blocks": 189,
+   "from_name": "SANNA SANNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9877",
+   "to_name": "MANNA"
+  },
+  "MANNA REGIO COMMISSARIO|pr3964|1862": {
+   "blocks": 15,
+   "from_name": "SANNA SANNA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9877",
+   "to_name": "MANNA"
+  },
+  "MANTELLINI PRESIDENTE|pr1208|1876": {
+   "blocks": 4,
+   "from_name": "BIANCHERI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2947",
+   "to_name": "MANTELLINI"
+  },
+  "MARAZIO A|pr2965|1894": {
+   "blocks": 1,
+   "from_name": "MARAZZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO DELLA COMMISSIONE|pr2965|1896": {
+   "blocks": 1,
+   "from_name": "MARAZZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO RELATORE|pr2996|1865": {
+   "blocks": 15,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO RELATORE|pr2996|1867": {
+   "blocks": 4,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO RELATORE|pr2996|1868": {
+   "blocks": 1,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO RELATORE|pr2996|1874": {
+   "blocks": 69,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO RELATORE|pr2996|1875": {
+   "blocks": 4,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO RELATORE|pr2996|1876": {
+   "blocks": 4,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO RELATORE|pr2996|1877": {
+   "blocks": 3,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2965|1885": {
+   "blocks": 26,
+   "from_name": "MARAZZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2965|1886": {
+   "blocks": 173,
+   "from_name": "MARAZZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2965|1892": {
+   "blocks": 1,
+   "from_name": "MARAZZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2965|1894": {
+   "blocks": 7,
+   "from_name": "MARAZZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2965|1895": {
+   "blocks": 1,
+   "from_name": "MARAZZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2965|1896": {
+   "blocks": 2,
+   "from_name": "MARAZZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2983|1864": {
+   "blocks": 108,
+   "from_name": "MARIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2996|1866": {
+   "blocks": 4,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2996|1867": {
+   "blocks": 17,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2996|1868": {
+   "blocks": 89,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2996|1870": {
+   "blocks": 140,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2996|1871": {
+   "blocks": 143,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2996|1872": {
+   "blocks": 144,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2996|1873": {
+   "blocks": 231,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2996|1874": {
+   "blocks": 1,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2996|1877": {
+   "blocks": 23,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2996|1879": {
+   "blocks": 3,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARAZIO|pr2996|1880": {
+   "blocks": 1,
+   "from_name": "MARZI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2962",
+   "to_name": "MARAZIO DI SANTA MARIA BAGNOLO"
+  },
+  "MARCORA PRESIDENTE|pr2476|1910": {
+   "blocks": 2,
+   "from_name": "FINOCCHIARO APRILE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "MARCORA PRESIDENTE|pr51|1914": {
+   "blocks": 1,
+   "from_name": "ALESSIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "MARIANO ROSATI SINDACO|pr2841|1918": {
+   "blocks": 1,
+   "from_name": "MARCIANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p303354",
+   "to_name": "ROSATI"
+  },
+  "MARIO D ADDIO SOTTOSEGRETARIO DI STATO ALLA PRESIDENZA DEL CONSIGLIO DEI MINISTRI|p23260|1995": {
+   "to": "none",
+   "blocks": 6,
+   "from_name": "D ACQUISTO MARIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "MARIOTTI|p26680|1945": {
+   "blocks": 3,
+   "from_name": "PERROTTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9892",
+   "to_name": "MARIOTTI"
+  },
+  "MARTINI BACCI FELICE DONATI GUIDO|pr468|1920": {
+   "blocks": 5,
+   "from_name": "MARTINET",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2793",
+   "to_name": "MARTINI"
+  },
+  "MARTINI BACCI FELICE GRONCHI|pr468|1920": {
+   "blocks": 1,
+   "from_name": "MARTINET",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2793",
+   "to_name": "MARTINI"
+  },
+  "MARTINI ED ALTRI|pr468|1920": {
+   "blocks": 1,
+   "from_name": "MARTINET",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2793",
+   "to_name": "MARTINI"
+  },
+  "MARTINI GRONCHI BACCI FELICE DONATI GUIDO SIGNORINI|pr468|1920": {
+   "blocks": 2,
+   "from_name": "MARTINET",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2793",
+   "to_name": "MARTINI"
+  },
+  "MARTINI GRONCHI BACCI FELICE DONATI GUIDO|pr468|1920": {
+   "blocks": 2,
+   "from_name": "MARTINET",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2793",
+   "to_name": "MARTINI"
+  },
+  "MARTINI GRONCHI|pr468|1920": {
+   "blocks": 2,
+   "from_name": "MARTINET",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2793",
+   "to_name": "MARTINI"
+  },
+  "MARTINI GUIDO DONATI|pr468|1919": {
+   "blocks": 2,
+   "from_name": "MARTINET",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2793",
+   "to_name": "MARTINI"
+  },
+  "MARTINI SEGRETARIO|pr10889|1924": {
+   "blocks": 4,
+   "from_name": "MAGRINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2793",
+   "to_name": "MARTINI"
+  },
+  "MARTINI|pr468|1920": {
+   "blocks": 165,
+   "from_name": "MARTINET",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2793",
+   "to_name": "MARTINI"
+  },
+  "MASI MINISTRO DELL ISTRUZIONE PUBBLICA|pr3004|1903": {
+   "blocks": 1,
+   "from_name": "MASCIA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3010",
+   "to_name": "MASI"
+  },
+  "MATTEUCCI|pr1643|1867": {
+   "blocks": 9,
+   "from_name": "CATUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9915",
+   "to_name": "MATTEUCCI"
+  },
+  "MAURIGI DELLA COMMISSIONE|pr157|1881": {
+   "blocks": 1,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI DELLA COMMISSIONE|pr157|1882": {
+   "blocks": 24,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI E AGGIUNGENDO INOLTRE CHE NON POTREI ACCETTARE MENOMAMENTE LA TEORIA PER QUANTO POSSA ESSERE LA DEFERENZA LA SIMPATIA CHE IO NUTRO PER L UNO O PER L ALTRO MINISTRO PRESENTE O PASSATO PER LA QUALE SI VORREBBE DARE ALLE DICHIARAZIONI MINISTERIALI IL VALORE D INTERPRETAZIONI AUTENTICHE DELLE LEGGI POICHE DIVENTEREBBE INUTILE L AZIONE DEL PARLAMENTO SE QUESTA STRANA TEORIA POTESSE AMMETTERSI IO MI PERMETTERO DI FAR OSSERVARE ALLA CAMERA E PIU SPECIALMENTE ALL ONOREVOLE TOALDI A CUI HO L ONORE DI RISPONDERE COME I PRECEDENTI CH EGLI HA CITATI SULL ORIGINE DI QUESTE DIFFERENTI CLASSIFICAZIONI E INCOMPATIBILITA PARLAMENTARI SONO PRECISAMENTE IN UN SENSO DIVERSO DA QUELLO CHE EGLI HA CREDUTO VEDERE IN UNA DISCUSSIONE DI UN ALTRA ASSEMBLEA CHE HA CREDUTO DI RICORDARE|pr157|1882": {
+   "blocks": 1,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI MASSARI E LA PORTA|pr157|1880": {
+   "blocks": 1,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI PRESIDENTE DELLA COMMISSIONE|pr157|1881": {
+   "blocks": 28,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI RELATORE|pr157|1880": {
+   "blocks": 1,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI RELATORE|pr157|1881": {
+   "blocks": 121,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI RELATORE|pr157|1882": {
+   "blocks": 79,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI RELATORE|pr3006|1876": {
+   "blocks": 13,
+   "from_name": "MASCILLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI|pr156|1875": {
+   "blocks": 1,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI|pr157|1880": {
+   "blocks": 103,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI|pr157|1881": {
+   "blocks": 111,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI|pr157|1882": {
+   "blocks": 62,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI|pr157|1892": {
+   "blocks": 16,
+   "from_name": "AURITI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI|pr2856|1875": {
+   "blocks": 3,
+   "from_name": "MARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI|pr2856|1876": {
+   "blocks": 11,
+   "from_name": "MARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI|pr3285|1875": {
+   "blocks": 46,
+   "from_name": "MURGIA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAURIGI|pr3770|1876": {
+   "blocks": 5,
+   "from_name": "RIGHI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3177",
+   "to_name": "MAURIGI DI CASTEL MAURIGI"
+  },
+  "MAUROGONATO PRESIDENTE|pr2468|1880": {
+   "blocks": 1,
+   "from_name": "FARINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3183",
+   "to_name": "MAUROGONATO PESARO"
+  },
+  "MAURY PRESIDENTE DELLA COMMISSIONE|pr3176|1928": {
+   "blocks": 11,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY RELATORE|pr154|1913": {
+   "blocks": 7,
+   "from_name": "AUBRY",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY SIPARI|pr3182|1920": {
+   "blocks": 2,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY SIPARI|pr3182|1921": {
+   "blocks": 2,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr154|1909": {
+   "blocks": 7,
+   "from_name": "AUBRY",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr154|1910": {
+   "blocks": 17,
+   "from_name": "AUBRY",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr154|1911": {
+   "blocks": 165,
+   "from_name": "AUBRY",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr154|1912": {
+   "blocks": 50,
+   "from_name": "AUBRY",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr154|1913": {
+   "blocks": 1,
+   "from_name": "AUBRY",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3176|1924": {
+   "blocks": 1,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3176|1925": {
+   "blocks": 72,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3176|1928": {
+   "blocks": 2,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1897": {
+   "blocks": 23,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1898": {
+   "blocks": 65,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1899": {
+   "blocks": 37,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1900": {
+   "blocks": 30,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1901": {
+   "blocks": 17,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1902": {
+   "blocks": 135,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1903": {
+   "blocks": 95,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1904": {
+   "blocks": 133,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1913": {
+   "blocks": 3,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1914": {
+   "blocks": 61,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1915": {
+   "blocks": 30,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1916": {
+   "blocks": 78,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1917": {
+   "blocks": 157,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1918": {
+   "blocks": 5,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1919": {
+   "blocks": 92,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1920": {
+   "blocks": 111,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MAURY|pr3182|1921": {
+   "blocks": 133,
+   "from_name": "MAURO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3185",
+   "to_name": "MAURY DI MORANCEZ"
+  },
+  "MENABREA|pr1150|1877": {
+   "blocks": 1,
+   "from_name": "BREDA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr241",
+   "to_name": "MENABREA"
+  },
+  "MENAFOGLIO MARCHESE PAOLO|pr1123|1905": {
+   "blocks": 1,
+   "from_name": "BENAGLIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3112",
+   "to_name": "MENAFOGLIO"
+  },
+  "MEZZASOMA AFFERMA CHE SE SI VUOLE ATTRIBUIRE AI PROVVEDITORI TALE FUNZIONE DI VIGILANZA E BENE PRECISARLO ESPLICITAMENTE ADOTTANDO UNA FORMULA DIVERSA DA QUELLA PIUTTOSTO VAGA PROPOSTA DAL RELATORE|pr11418|1942": {
+   "blocks": 1,
+   "from_name": "COSMA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr11560",
+   "to_name": "MEZZASOMA"
+  },
+  "MEZZASOMA RELATORE|pr11418|1942": {
+   "blocks": 14,
+   "from_name": "COSMA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr11560",
+   "to_name": "MEZZASOMA"
+  },
+  "MEZZASOMA|pr11418|1942": {
+   "blocks": 1,
+   "from_name": "COSMA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr11560",
+   "to_name": "MEZZASOMA"
+  },
+  "MIANA ED ALTRI|p25240|1984": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p16130",
+   "blocks": 1,
+   "from_name": "MANNA ANDREA",
+   "to_name": "MIANA SILVIO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "MIARI SECRETARIO LEGGE|pr3176|1925": {
+   "blocks": 3,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SECRETARIO|pr3176|1925": {
+   "blocks": 3,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO LEGGE IL SOTTOSCRITTO CHIEDE D INTERROGARE IL MINISTRO DEI LAVORI PUBBLICI PER CONOSCERE I PROVVEDIMENTI CHE INTENDE ADOTTARE PER RIMEDIARE ALLE DEFICIENZE NELLE OPERE DI DIFESA DEI FIUMI PO E ADIGE MANIFESTATESI RECENTEMENTE NEL POLESINE|pr3176|1926": {
+   "blocks": 2,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO LEGGE IL SOTTOSCRITTO CHIEDE D INTERROGARE IL MINISTRO DELL ECONOMIA NAZIONALE SULLA OPPORTUNITA DI PROVVEDERE ALLA MODIFICAZIONE DEI PROVVEDIMENTI LEGISLATIVI FINO AD OGGI EMANATI A FAVORE DELL INDUSTRIA DELLE CONSERVE ALIMENTARI|pr3176|1927": {
+   "blocks": 1,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO LEGGE IL SOTTOSCRITTO CHIEDE D INTERROGARE IL MINISTRO DELL INTERNO PER SAPERE SE IL SEGRETARIO POLITICO DEL FASCIO DI PONTREMOLI SIA AUTORIZZATO A INTIMARMI COM E ACCADUTO STAMANE DI PARTIRE DA QUEL PAESE DOVE ERO APPENA ARRIVATO SOLO ED IN INCOGNITO PER SISTEMARE ALCUNI INTERESSI DI FAMIGLIA|pr3176|1926": {
+   "blocks": 2,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO LEGGE IL SOTTOSCRITTO CHIEDE D INTERROGARE IL MINISTRO DELL ISTRUZIONE PUBBLICA PER SAPERE QUANTO DI VERO SIA NELLA VOCE CORRENTE FRA INSEGNANTI E STUDENTI DELLE SCUOLE MEDIE SECONDO LA QUALE SAREBBE IMMINENTE NIENTEMENO CHE LA SOPPRESSIONE O UNA RADICALE TRASFORMAZIONE DEGLI ESAMI DI STATO PER LE SCUOLE MEDESIME|pr3176|1927": {
+   "blocks": 1,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO LEGGE IL SOTTOSCRITTO CHIEDE D INTERROGARE IL MINISTRO DELLE COMUNICAZIONI PER SAPERE QUANDO POTRANNO INIZIARSI I LAVORI DI AMPLIAMENTO DELLA STAZIONE FERROVIARIA DI GALLARATE E PER CONOSCERE SE NON INTENDA COMPRENDERE LA SISTEMAZIONE DI QUEL SERVIZIO VIAGGIATORI FRA LE OPERE DI IMPROROGABILE ATTUAZIONE|pr3176|1925": {
+   "blocks": 5,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO LEGGE IL SOTTOSCRITTO CHIEDE D INTERROGARE IL MINISTRO DELLE FINANZE PER CONOSCERE SE NON RITENGA OPPORTUNO DISPORRE UN IMMEDIATO RIESAME DI QUEI CASI NEI QUALI L ANALISI DELLE QUALITA DEI TABACCHI PRODOTTI IN UN COMUNE FORSE PER LA SCARSITA DEL MATERIALE ESAMINATO HA DATO RISULTATI MANIFESTAMENTE IN CONTRASTO CON I RISULTATI DI TUTTE LE ZONE VICINE E CON TUTTO QUANTO SI POTEVA PREVEDERE IN BASE ALLE CONDIZIONI GENERALI DEL SUOLO E DEL CLIMA|pr3176|1928": {
+   "blocks": 1,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO LEGGE IL SOTTOSCRITTO CHIEDE D INTERROGARE IL MINISTRO PER L ECONOMIA NAZIONALE PER CONOSCERE LA LEGGE SULL IMPIEGO PRIVATO NON SANZIONA IL DIRITTO ALL INDENNITA DI LICENZIAMENTO NEL CASO DI DIMISSIONI DELL IMPIEGATO|pr3176|1928": {
+   "blocks": 4,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO LEGGE IL SOTTOSCRITTO CHIEDE DINTERROGARE IL MINISTRO DELLA GIUSTIZIA E DEGLI AFFARI DI CULTO PER SAPERE SE E COME INTENDA PROVVEDERE ALLE CIRCOSCRIZIONI GIUDIZIARIE DELLA SARDEGNA SOPRATUTTO IN RELAZIONE ALLE MUTATE CIRCOSCRIZIONI AMMINISTRATIVE|pr3176|1928": {
+   "blocks": 2,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO LEGGE|pr3176|1925": {
+   "blocks": 3,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO LEGGE|pr3176|1926": {
+   "blocks": 2,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO LEGGE|pr3176|1927": {
+   "blocks": 2,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO|pr3176|1924": {
+   "blocks": 35,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO|pr3176|1925": {
+   "blocks": 167,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO|pr3176|1926": {
+   "blocks": 170,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO|pr3176|1927": {
+   "blocks": 191,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI SEGRETARIO|pr3176|1928": {
+   "blocks": 134,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI|pr3176|1924": {
+   "blocks": 9,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MIARI|pr3176|1927": {
+   "blocks": 2,
+   "from_name": "MAURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3265",
+   "to_name": "MIARI DE CUMANI"
+  },
+  "MICHELE SINIBALDI|pr11767|1941": {
+   "blocks": 1,
+   "from_name": "MICHELI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4080",
+   "to_name": "SINIBALDI"
+  },
+  "MINISTRO CAMPILLI|p19990|1947": {
+   "blocks": 2,
+   "from_name": "SCELBA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p25460",
+   "to_name": "CAMPILLI"
+  },
+  "MINOLETTI QUARELLO VIRGINIA|p28460|1946": {
+   "blocks": 42,
+   "from_name": "RUINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p26760",
+   "to_name": "QUARELLO"
+  },
+  "MIRABELLO MINISTRO DELLA MARINA|pr3037|1904": {
+   "blocks": 2,
+   "from_name": "MIRABELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9967",
+   "to_name": "MIRABELLO"
+  },
+  "MIRABELLO MINISTRO DELLA MARINERIA|pr3037|1903": {
+   "blocks": 8,
+   "from_name": "MIRABELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9967",
+   "to_name": "MIRABELLO"
+  },
+  "MIRABELLO MINISTRO DELLA MARINERIA|pr3037|1904": {
+   "blocks": 387,
+   "from_name": "MIRABELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9967",
+   "to_name": "MIRABELLO"
+  },
+  "MIRABELLO MINISTRO PER LA MARINER|pr3037|1904": {
+   "blocks": 3,
+   "from_name": "MIRABELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9967",
+   "to_name": "MIRABELLO"
+  },
+  "MOLINELLI SEGRETARIO|p9440|1945": {
+   "blocks": 2,
+   "from_name": "MORELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p28190",
+   "to_name": "MOLINELLI"
+  },
+  "MOLINELLI|p9440|1945": {
+   "blocks": 1,
+   "from_name": "MORELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p28190",
+   "to_name": "MOLINELLI"
+  },
+  "MONTALBANO|p300664|1946": {
+   "blocks": 10,
+   "from_name": "FANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p9390",
+   "to_name": "MONTALBANO"
+  },
+  "MONTECITORIO|p25160|1983": {
+   "to": "none",
+   "blocks": 5,
+   "from_name": "MONTECCHI ELENA",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "MORANDI PROFESSORE LUIGI|pr4228|1905": {
+   "blocks": 1,
+   "from_name": "SORANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3083",
+   "to_name": "MORANDI"
+  },
+  "MORANDO PRESIDENTE DELLA COMMISSIONE|pr3488|1914": {
+   "blocks": 1,
+   "from_name": "PEANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO LEGGE I SOTTOSCRITTI CHIEDONO D INTERPELLARE IL MINISTRO DEI LAVORI PUBBLICI SUI PROVVEDIMENTI LEGISLATIVI CHE EGLI INTENDA PROPORRE QUALORA NEL TERMINE DI DUE ANNI PRESCRITTI NELLA LEGGE DICEMBRE NON SI FOSSERO CONCESSE ALL INDUSTRIA PRIVATA LE FERROVIE COMPLEMENTARI NON COMINCIATE O INTERROTTE NELL ITALIA CENTRALE ADRIATICA|pr3083|1904": {
+   "blocks": 1,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO LEGGE I SOTTOSCRITTI CHIEDONO D INTERROGARE IL MINISTRO DELL INTERNO PER SAPERE SE DI FRONTE AL DISEGNO DI LEGGE SULLE RISAIE PREPARATO DAL CONSIGLIO DEL LAVORO E AVOCANTE ALLO STATO LA REGOLAMENTAZIONE DEL LAVORO IN RISAIA INTENDA SANCIRE CON DECRETO REALE LE MODIFICAZIONI AL REGOLAMENTO CANTELLI VOTATE DAL CONSIGLIO PROVINCIALE DI NOVARA MODIFICAZIONI CHE CANCELLANO OGNI TUTELA DEI LAVORATORI|pr3083|1904": {
+   "blocks": 1,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO LEGGE I SOTTOSCRITTI CHIEDONO INTERROGARE IL MINISTRO DEI LAVORI PUBBLICI PER SAPERE QUALI SOLLECITI PROVVEDIMENTI INTENDA PRENDERE DOPO LA GARA PER L ACQUEDOTTO PUGLIESE ANDATA DESERTA|pr3083|1904": {
+   "blocks": 1,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO LEGGE IL SOTTOSCRITTO CHIEDE D INTERROGARE LONOREVOLE MINISTRO DELL ISTRUZIONE PUBBLICA SULLA NECESSITA DI UN PIU GIUSTO TRATTAMENTO DA FARSI ALLE MAESTRE GIARDINIERE IN CONFRONTO DI ALTRE INSEGNANTI E IN CORRISPETTIVO DELLA MAGGIORE OPERA LORO|p28270|1904": {
+   "blocks": 1,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO LEGGE IL SOTTOSCRITTO CHIEDE DINTERROGARE IL MINISTRO DI AGRICOLTURA INDUSTRIA E COMMERCIO PER AVERE PRECISE INFORMAZIONI SUL DISEGNO DI LEGGE DESTINATO A SISTEMARE LA POSIZIONE DEI PROFESSIONI REGGENTI NELLE SCUOLE DI AGRICOLTURA IL QUALE SECONDO LE DICHIARAZIONI CHE VENNERO FATTE ALLA CAMERA DA PARTE DEL GOVERNO NELLA SEDUTA DEL MAGGIO SCORSO SAREBBE STATO PRESENTATO ENTRO POCHISSIMI GIORNI|pr3083|1904": {
+   "blocks": 1,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO LEGGE IL SOTTOSCRITTO INTERROGA IL MINISTRO DEI LAVORI PUBBLICI PER SAPERE SE ALLO SCOPO DI MITIGARE LE SOFFERENZE CAUSATE ALLA POPOLAZIONE DI SAMPIERDARENA DALLA MANCANZA DI ABITAZIONI NON CREDA OPPORTUNO VENDERE A QUEL COMUNE PARTE DELL AREA DI QUELLA PIAZZA D ARMI E CIO ANCHE IN CONSIDERAZIONE CHE L UNICA AREA CHE QUEL COMUNE AVEVA DISPONIBILE VENNE OCCUPATA PER LA COSTRUZIONE DEL PARCO VAGONI|pr3083|1904": {
+   "blocks": 1,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO LEGGE IL SOTTOSCRITTO INTERROGA IL MINISTRO DELL INTERNO PER SAPERE SE COERENTEMENTE AI PRINCIPI CHE INFORMANO L ABOLIZIONE DEL SEEK PREVENTIVO NON CREDA OPPORTUNO TOGLIERE ALL AUTORITA POLITICA IL DIRITTO DI CENSURA IN MATERIA DI STAMPA|pr3293|1907": {
+   "blocks": 8,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO LEGGE IL SOTTOSCRITTO INTERROGA IL MINISTRO DELLA PUBBLICA ISTRUZIONE PER SAPERE QUALE FONDAMENTO ABBIA LA NOTIZIA CHE ALLA BIBLIOTECA DI BRERA IN MILANO SAREBBE DESTINATA QUALE IMPIEGATO STRAORDINARIO PERSONA CHE A TALE UFFICIO NON AVREBBE I TITOLI VOLUTI DALLA LEGGE|p28270|1904": {
+   "blocks": 1,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO LEGGE|pr3083|1904": {
+   "blocks": 8,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO LEGGE|pr3293|1906": {
+   "blocks": 3,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO|p28270|1903": {
+   "blocks": 2,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO|p28270|1907": {
+   "blocks": 3,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO|p28270|1908": {
+   "blocks": 6,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO|p28270|1913": {
+   "blocks": 1,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO|pr3083|1903": {
+   "blocks": 3,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO|pr3083|1904": {
+   "blocks": 51,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO|pr3293|1906": {
+   "blocks": 3,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO|pr3293|1907": {
+   "blocks": 1,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO|pr3293|1908": {
+   "blocks": 10,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO SEGRETARIO|pr3293|1913": {
+   "blocks": 1,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3083|1898": {
+   "blocks": 86,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3083|1899": {
+   "blocks": 22,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3083|1900": {
+   "blocks": 7,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3083|1901": {
+   "blocks": 1,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3083|1902": {
+   "blocks": 27,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3083|1903": {
+   "blocks": 14,
+   "from_name": "MORANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3293|1906": {
+   "blocks": 1,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3293|1909": {
+   "blocks": 7,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3293|1910": {
+   "blocks": 2,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3293|1911": {
+   "blocks": 4,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3293|1915": {
+   "blocks": 2,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3293|1917": {
+   "blocks": 1,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORANDO|pr3293|1919": {
+   "blocks": 5,
+   "from_name": "ORLANDO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3085",
+   "to_name": "MORANDO DE RIZZONI BOLOGNINI"
+  },
+  "MORINI PRESIDENTE|pr2468|1879": {
+   "blocks": 1,
+   "from_name": "FARINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3141",
+   "to_name": "MORINI"
+  },
+  "MORRONE MINISTRO|pr3538|1917": {
+   "blocks": 32,
+   "from_name": "PERRONE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9999",
+   "to_name": "MORRONE"
+  },
+  "MORRONE|pr3137|1880": {
+   "blocks": 17,
+   "from_name": "MORI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3147",
+   "to_name": "MORRONE"
+  },
+  "MORRONE|pr3538|1917": {
+   "blocks": 12,
+   "from_name": "PERRONE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9999",
+   "to_name": "MORRONE"
+  },
+  "MOSCATELLI|pr4265|1880": {
+   "blocks": 1,
+   "from_name": "TOSCANELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3153",
+   "to_name": "MOSCATELLI DI CASTELVETERE"
+  },
+  "MOSCATELLI|pr4265|1884": {
+   "blocks": 1,
+   "from_name": "TOSCANELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3153",
+   "to_name": "MOSCATELLI DI CASTELVETERE"
+  },
+  "MSI DESTRA NAZIONALE|p4960|1981": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "REALE ORONZO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "MSI DESTRA NAZIONALE|p4960|1982": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "REALE ORONZO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "MUZZARINI COME PRESIDENTE DELLA CONFEDERAZIONE DEGLI AGRICOLTORI E DEL PARERE CHE LE DUE CONFEDERAZIONI DEBBANO ESSERE ANCHE ESSE SENTITE PERCHE I RAPPRESENTANTI NEL SETTORE SONO DEI TECNICI DELLA ZOOTECNIA MA QUANDO SI PARLA DI PROGRAMMA ZOOTECNICI SI COINVOLGE QUALCHE COSA CHE VA AL DI LA DELLA FUNZIONE PRODUTTIVA VALE A DIRE TUTTO L ORDINAMENTO AZIENDALE CHE PUO SUBIRE MODIFICAZIONI E NUOVI ORIENTAMENTI|pr10908|1940": {
+   "blocks": 1,
+   "from_name": "MARINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10951",
+   "to_name": "MUZZARINI"
+  },
+  "MUZZARINI SI ASSOCIA AI SENTIMENTI DI GRATITUDINE ESPRESSI VERSO IL MINISTRO TASSINARI DAI CAMERATI PRECEDENTI|pr10908|1940": {
+   "blocks": 1,
+   "from_name": "MARINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10951",
+   "to_name": "MUZZARINI"
+  },
+  "MUZZARINI|pr10908|1939": {
+   "blocks": 12,
+   "from_name": "MARINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10951",
+   "to_name": "MUZZARINI"
+  },
+  "MUZZARINI|pr10908|1940": {
+   "blocks": 21,
+   "from_name": "MARINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10951",
+   "to_name": "MUZZARINI"
+  },
+  "NASI|p13770|1946": {
+   "blocks": 61,
+   "from_name": "MENTASTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p26520",
+   "to_name": "NASI"
+  },
+  "NATALI MINISTRO DEI LAVORI PUBBLICI|p9570|1969": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4240",
+   "blocks": 117,
+   "from_name": "NATOLI ALDO",
+   "to_name": "NATALI LORENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "NATALI MINISTRO DEI LAVORI PUBBLICI|p9570|1970": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4240",
+   "blocks": 1,
+   "from_name": "NATOLI ALDO",
+   "to_name": "NATALI LORENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "NATALI MINISTRO DELL AGRICOLTURA E DELLE FORESTE|p320|1972": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4240",
+   "blocks": 17,
+   "from_name": "ARTALI MARIO",
+   "to_name": "NATALI LORENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "NATALI MINISTRO DELL AGRICOLTURA E DELLE FORESTE|p320|1973": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4240",
+   "blocks": 231,
+   "from_name": "ARTALI MARIO",
+   "to_name": "NATALI LORENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "NATALI MINISTRO DELL AGRICOLTURA E DELLE FORESTE|p9570|1970": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4240",
+   "blocks": 128,
+   "from_name": "NATOLI ALDO",
+   "to_name": "NATALI LORENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "NATALI MINISTRO DELL AGRICOLTURA E DELLE FORESTE|p9570|1971": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4240",
+   "blocks": 382,
+   "from_name": "NATOLI ALDO",
+   "to_name": "NATALI LORENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "NATALI MINISTRO DELL AGRICOLTURA E DELLE FORESTE|p9570|1972": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4240",
+   "blocks": 8,
+   "from_name": "NATOLI ALDO",
+   "to_name": "NATALI LORENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "NATALI MINISTRO DELLA MARINA MERCANTILE|p9570|1966": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4240",
+   "blocks": 63,
+   "from_name": "NATOLI ALDO",
+   "to_name": "NATALI LORENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "NATALI MINISTRO DELLA MARINA MERCANTILE|p9570|1967": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4240",
+   "blocks": 54,
+   "from_name": "NATOLI ALDO",
+   "to_name": "NATALI LORENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "NATALI MINISTRO DELLA MARINA MERCANTILE|p9570|1968": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4240",
+   "blocks": 5,
+   "from_name": "NATOLI ALDO",
+   "to_name": "NATALI LORENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "NATALI SOTTOSEGRETARIO DI STATO PER LE FINANZE|p9570|1957": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4240",
+   "blocks": 36,
+   "from_name": "NATOLI ALDO",
+   "to_name": "NATALI LORENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "NATALI SOTTOSEGRETARIO DI STATO PER LE FINANZE|p9570|1958": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4240",
+   "blocks": 42,
+   "from_name": "NATOLI ALDO",
+   "to_name": "NATALI LORENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "NEGROTTO CAMBIASO MARQUIS|pr10571|1933": {
+   "blocks": 2,
+   "from_name": "BISI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10955",
+   "to_name": "NEGROTTO CAMBIASO"
+  },
+  "NEGROTTO CAMBIASO|pr10571|1933": {
+   "blocks": 2,
+   "from_name": "BISI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10955",
+   "to_name": "NEGROTTO CAMBIASO"
+  },
+  "NICCOLO MARTELLI NEI NOMI|pr3640|1910": {
+   "blocks": 1,
+   "from_name": "RELLINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2786",
+   "to_name": "MARTELLI"
+  },
+  "NIGRA SEGRETARIO GENERALE DI STATO A NAPOLI|pr2583|1861": {
+   "blocks": 1,
+   "from_name": "GRANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10027",
+   "to_name": "NIGRA"
+  },
+  "NITTI|p14140|1946": {
+   "blocks": 392,
+   "from_name": "TOGLIATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p28250",
+   "to_name": "NITTI"
+  },
+  "NUNZIATINA CARDARELLI|pr10678|1927": {
+   "blocks": 1,
+   "from_name": "CHIARELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1329",
+   "to_name": "CARDARELLI"
+  },
+  "NUZZI PASQUALE|p9540|1980": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "NANNUZZI OTELLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "OMODEI|pr3044|1892": {
+   "blocks": 23,
+   "from_name": "MODESTINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3225",
+   "to_name": "OMODEI RUIZ"
+  },
+  "ORSINI LUIGI|pr3956|1905": {
+   "blocks": 1,
+   "from_name": "SIMEONI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3298",
+   "to_name": "ORSINI BARONI"
+  },
+  "PAHOR SAMO|p14380|1980": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "ADAMO NICOLA",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PALEOCAPA MINISTRO DEI LAVORI PUBBLICI|pr3420|1862": {
+   "blocks": 7,
+   "from_name": "PAPA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr399",
+   "to_name": "PALEOCAPA"
+  },
+  "PALLASTRELLI MICHELI|p9440|1946": {
+   "blocks": 2,
+   "from_name": "MORELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p28280",
+   "to_name": "PALLASTRELLI"
+  },
+  "PANDOLFI RELATORE MA IO CREDO CHE L ONOREVOLE MINISTRO EGLI CHE E TANTO GIUSTO CHE E TANTO CORRETTO POTREBBE BENISSIMO ESAMINARE SE IL FONDO PEL CULTO HA RAGIONE OPPUR NO DI PERSISTERE NEL PARTITO PRESO|pr2420|1884": {
+   "blocks": 1,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI RELATORE|pr2420|1884": {
+   "blocks": 49,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI RELATORE|pr2420|1887": {
+   "blocks": 54,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1877": {
+   "blocks": 145,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1878": {
+   "blocks": 90,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1879": {
+   "blocks": 111,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1880": {
+   "blocks": 62,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1881": {
+   "blocks": 222,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1882": {
+   "blocks": 222,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1883": {
+   "blocks": 10,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1884": {
+   "blocks": 2,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1885": {
+   "blocks": 12,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1886": {
+   "blocks": 4,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1887": {
+   "blocks": 20,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1889": {
+   "blocks": 6,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1890": {
+   "blocks": 88,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1891": {
+   "blocks": 17,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PANDOLFI|pr2420|1892": {
+   "blocks": 23,
+   "from_name": "GANDOLFI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3401",
+   "to_name": "PANDOLFI GUTTADAURO"
+  },
+  "PAOLO ROSSI|p580|1969": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "BASSI ALDO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PARENZO|pr3308|1881": {
+   "blocks": 194,
+   "from_name": "PACE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3429",
+   "to_name": "PARENZO"
+  },
+  "PARODI DI GENOVA|pr173|1850": {
+   "blocks": 1,
+   "from_name": "RICCARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr11270",
+   "to_name": "PARODI"
+  },
+  "PARODI DI TORINO|pr173|1850": {
+   "blocks": 1,
+   "from_name": "RICCARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr11270",
+   "to_name": "PARODI"
+  },
+  "PATRISSI|pr12197|1945": {
+   "blocks": 43,
+   "from_name": "ROSSI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p9750",
+   "to_name": "PATRISSI"
+  },
+  "PATRISSI|pr12197|1946": {
+   "blocks": 42,
+   "from_name": "ROSSI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p9750",
+   "to_name": "PATRISSI"
+  },
+  "PECORARI|p28300|1945": {
+   "blocks": 5,
+   "from_name": "PARRI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p13720",
+   "to_name": "PECORARI"
+  },
+  "PECORARI|p28300|1946": {
+   "blocks": 16,
+   "from_name": "PARRI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p13720",
+   "to_name": "PECORARI"
+  },
+  "PELIZZARI SANSANELLI STARACE BIAGI MORELLI EUGENIO PERNA MIARI FERA|pr10102|1928": {
+   "blocks": 2,
+   "from_name": "PELLIZZARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr11062",
+   "to_name": "SANSANELLI"
+  },
+  "PELLEGRINI|pr3505|1914": {
+   "blocks": 2,
+   "from_name": "PELLEGRINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3502",
+   "to_name": "PELLEGRINI"
+  },
+  "PELLEZZARI BANDERALI|p26650|1921": {
+   "blocks": 3,
+   "from_name": "PELLIZZARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1051",
+   "to_name": "BANDERALI"
+  },
+  "PELLEZZARI SANSANELLI STARACE BIAGI MORELLI EUGENIO PERNA MIARI FERA|pr10102|1928": {
+   "blocks": 1,
+   "from_name": "PELLIZZARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr11062",
+   "to_name": "SANSANELLI"
+  },
+  "PELLOUX PRESIDENTE DEL CONSIGLIO MINISTRO DELL INTERNO|pr3497|1901": {
+   "blocks": 9,
+   "from_name": "PELLE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3510",
+   "to_name": "PELLOUX"
+  },
+  "PENTINI MARABINI GROSSI ZANARDI|pr1131|1920": {
+   "blocks": 2,
+   "from_name": "BENTINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2954",
+   "to_name": "MARABINI"
+  },
+  "PERBACCO|p27190|1966": {
+   "to": "none",
+   "blocks": 4,
+   "from_name": "BARACCO LEOPOLDO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PERESIDENTE|p31040|1991": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "TRIDENTE ALBERTO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PERTINI|p28460|1945": {
+   "blocks": 29,
+   "from_name": "RUINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4610",
+   "to_name": "PERTINI"
+  },
+  "PERTINI|p28460|1946": {
+   "blocks": 7,
+   "from_name": "RUINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p4610",
+   "to_name": "PERTINI"
+  },
+  "PESCATORE|pr4257|1875": {
+   "blocks": 8,
+   "from_name": "TORRE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3547",
+   "to_name": "PESCATORE"
+  },
+  "PICCIONI TOGNI|p300798|1946": {
+   "blocks": 1,
+   "from_name": "RICCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p19600",
+   "to_name": "PICCIONI"
+  },
+  "PICCIONI|p300798|1945": {
+   "blocks": 48,
+   "from_name": "RICCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p19600",
+   "to_name": "PICCIONI"
+  },
+  "PICCIONI|p300798|1946": {
+   "blocks": 98,
+   "from_name": "RICCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p19600",
+   "to_name": "PICCIONI"
+  },
+  "PIER FRANCESCO NUZZO CONSIGLIERE|p24540|1993": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "RUSSO FRANCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PIERLUIGI ROESLER FRANZ|p24270|1995": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "PIRO FRANCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PIETRABALLE UNGARO|pr3481|1921": {
+   "blocks": 12,
+   "from_name": "PIETRAVALLE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4754",
+   "to_name": "UNGARO"
+  },
+  "PIETRO ANTONELLI|pr3171|1895": {
+   "blocks": 1,
+   "from_name": "PAVONCELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr105",
+   "to_name": "ANTONELLI"
+  },
+  "PIGNATARO MAGGIORE|p31080|1989": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "PATARINO SANTO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PIOLTI RELATORE|pr3732|1867": {
+   "blocks": 3,
+   "from_name": "POLTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3572",
+   "to_name": "PIOLTI DE BIANCHI"
+  },
+  "PIOLTI|pr3732|1868": {
+   "blocks": 10,
+   "from_name": "POLTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3572",
+   "to_name": "PIOLTI DE BIANCHI"
+  },
+  "PIROLI PRESIDENTE|pr2856|1866": {
+   "blocks": 1,
+   "from_name": "MARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3579",
+   "to_name": "PIROLI"
+  },
+  "PIRONE ERCOLE MUSCATELLO DI BELSITO ZINGALI D ANGELO MESINA ROMANO RUGGERO DUCROT POTTINO MAGGI CARLO MARIA PAGE BORGO FUSCO|pr11003|1929": {
+   "blocks": 1,
+   "from_name": "PIRRONE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10762",
+   "to_name": "ERCOLE"
+  },
+  "PREDIDENTE|p31040|1990": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "TRIDENTE ALBERTO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PREFETTO CAVASOLA|pr2641|1900": {
+   "blocks": 1,
+   "from_name": "LACAVA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9333",
+   "to_name": "CAVASOLA"
+  },
+  "PREIDENTE|p31040|1988": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "TRIDENTE ALBERTO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PREIDENTE|p31040|1990": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "TRIDENTE ALBERTO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PREIDENTE|p31040|1991": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "TRIDENTE ALBERTO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESDENTE|p4990|1985": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "RENDE PIETRO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESDENTE|p4990|1986": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "RENDE PIETRO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESDIENTE|p31060|1991": {
+   "to": "none",
+   "blocks": 2,
+   "from_name": "SENTER DIEGO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESIDENE|p31040|1987": {
+   "to": "none",
+   "blocks": 2,
+   "from_name": "TRIDENTE ALBERTO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESIDENE|p31040|1989": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "TRIDENTE ALBERTO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESIDENE|p31040|1991": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "TRIDENTE ALBERTO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESIDENE|p34210|1995": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "PRATESI FULCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESIDENE|p4990|1985": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "RENDE PIETRO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESIDENIE|p34210|1995": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "PRATESI FULCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESIDENTE BIANCHERI|pr1592|1898": {
+   "blocks": 1,
+   "from_name": "CAPPELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1208",
+   "to_name": "BIANCHERI"
+  },
+  "PRESIDENTE BIANCHERI|pr1687|1898": {
+   "blocks": 2,
+   "from_name": "CHINAGLIA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1208",
+   "to_name": "BIANCHERI"
+  },
+  "PRESIDENTE BIANCHERI|pr4171|1884": {
+   "blocks": 1,
+   "from_name": "TAJANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1208",
+   "to_name": "BIANCHERI"
+  },
+  "PRESIDENTE BIANCHERI|pr4284|1894": {
+   "blocks": 1,
+   "from_name": "VILLA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1208",
+   "to_name": "BIANCHERI"
+  },
+  "PRESIDENTE CRISPI|pr1388|1880": {
+   "blocks": 1,
+   "from_name": "CAIROLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1917",
+   "to_name": "CRISPI"
+  },
+  "PRESIDENTE CRISPI|pr2169|1891": {
+   "blocks": 2,
+   "from_name": "DI RUDINI STARRABBA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1917",
+   "to_name": "CRISPI"
+  },
+  "PRESIDENTE FERRACCIU|pr1917|1876": {
+   "blocks": 1,
+   "from_name": "CRISPI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2295",
+   "to_name": "FERRACCIU"
+  },
+  "PRESIDENTE GUARNERI RELATORE FABBRIZI|pr2443|1943": {
+   "blocks": 1,
+   "from_name": "GRANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr11318",
+   "to_name": "GUARNERI"
+  },
+  "PRESIDENTE GUZZELONI SCOTTI MARINELLI|pr11093|1943": {
+   "blocks": 1,
+   "from_name": "SUVICH",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10842",
+   "to_name": "GUZZELONI"
+  },
+  "PRESIDENTE MACCHI|pr2656|1876": {
+   "blocks": 1,
+   "from_name": "LONGO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2870",
+   "to_name": "MACCHI"
+  },
+  "PRESIDENTE MARCORA|pr2864|1909": {
+   "blocks": 1,
+   "from_name": "LUZZATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "PRESIDENTE MARCORA|pr2864|1910": {
+   "blocks": 2,
+   "from_name": "LUZZATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "PRESIDENTE MARCORA|pr2864|1911": {
+   "blocks": 9,
+   "from_name": "LUZZATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "PRESIDENTE MARCORA|pr2864|1912": {
+   "blocks": 3,
+   "from_name": "LUZZATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "PRESIDENTE MARCORA|pr2864|1913": {
+   "blocks": 5,
+   "from_name": "LUZZATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "PRESIDENTE MARCORA|pr2864|1914": {
+   "blocks": 25,
+   "from_name": "LUZZATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "PRESIDENTE MARCORA|pr2864|1915": {
+   "blocks": 8,
+   "from_name": "LUZZATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "PRESIDENTE MARCORA|pr2864|1916": {
+   "blocks": 1,
+   "from_name": "LUZZATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "PRESIDENTE MARCORA|pr2864|1917": {
+   "blocks": 1,
+   "from_name": "LUZZATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "PRESIDENTE MARCORA|pr2864|1918": {
+   "blocks": 1,
+   "from_name": "LUZZATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "PRESIDENTE MARCORA|pr2864|1919": {
+   "blocks": 5,
+   "from_name": "LUZZATTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2845",
+   "to_name": "MARCORA"
+  },
+  "PRESIDENTE MARINELLI RELATORE|pr11093|1943": {
+   "blocks": 1,
+   "from_name": "SUVICH",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr11252",
+   "to_name": "MARINELLI"
+  },
+  "PRESIDENTE MAZZINI THAON DI REVEL MINISTRO DELLE FINANZE|pr2443|1942": {
+   "blocks": 1,
+   "from_name": "GRANDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3198",
+   "to_name": "MAZZINI"
+  },
+  "PRESIDENTE PELLEGRINI GIAMPIETRO SOTTOSEGRETARIO DI STATO PER LE FINANZE|pr11093|1943": {
+   "blocks": 3,
+   "from_name": "SUVICH",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr11600",
+   "to_name": "PELLEGRINI"
+  },
+  "PRESIDENTE PIANCIANI|pr1917|1876": {
+   "blocks": 1,
+   "from_name": "CRISPI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3436",
+   "to_name": "PIANCIANI"
+  },
+  "PRESIDENTE VARE|pr1388|1880": {
+   "blocks": 1,
+   "from_name": "CAIROLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4374",
+   "to_name": "VARE"
+  },
+  "PRESIDENTE VILLA|pr4143|1896": {
+   "blocks": 1,
+   "from_name": "TONDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4284",
+   "to_name": "VILLA"
+  },
+  "PRESIDENTE VILLA|pr4421|1892": {
+   "blocks": 1,
+   "from_name": "ZANARDELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4284",
+   "to_name": "VILLA"
+  },
+  "PRESIDENZA DEL PRESIDENTE LEONILDE IOTTI|p60694|1979": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3140",
+   "blocks": 2,
+   "from_name": "SCALFARO OSCAR LUIGI",
+   "to_name": "IOTTI LEONILDE",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL PRESIDENTE LEONILDE IOTTI|p60694|1980": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3140",
+   "blocks": 60,
+   "from_name": "SCALFARO OSCAR LUIGI",
+   "to_name": "IOTTI LEONILDE",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL PRESIDENTE LEONILDE IOTTI|p60694|1983": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3140",
+   "blocks": 1,
+   "from_name": "SCALFARO OSCAR LUIGI",
+   "to_name": "IOTTI LEONILDE",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE D ONOFRIO|p200511|1954": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p11390",
+   "blocks": 12,
+   "from_name": "LEONE GIOVANNI",
+   "to_name": "D ONOFRIO EDOARDO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE D ONOFRIO|p200511|1955": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p11390",
+   "blocks": 42,
+   "from_name": "LEONE GIOVANNI",
+   "to_name": "D ONOFRIO EDOARDO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE D ONOFRIO|p200511|1956": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p11390",
+   "blocks": 1,
+   "from_name": "LEONE GIOVANNI",
+   "to_name": "D ONOFRIO EDOARDO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE D ONOFRIO|p200511|1957": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p11390",
+   "blocks": 29,
+   "from_name": "LEONE GIOVANNI",
+   "to_name": "D ONOFRIO EDOARDO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE LUCIFREDI|p4610|1968": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3510",
+   "blocks": 1,
+   "from_name": "PERTINI ALESSANDRO",
+   "to_name": "LUCIFREDI ROBERTO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE LUCIFREDI|p4610|1969": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3510",
+   "blocks": 6,
+   "from_name": "PERTINI ALESSANDRO",
+   "to_name": "LUCIFREDI ROBERTO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE LUCIFREDI|p4610|1970": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3510",
+   "blocks": 75,
+   "from_name": "PERTINI ALESSANDRO",
+   "to_name": "LUCIFREDI ROBERTO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE LUCIFREDI|p4610|1971": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3510",
+   "blocks": 2,
+   "from_name": "PERTINI ALESSANDRO",
+   "to_name": "LUCIFREDI ROBERTO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE LUCIFREDI|p4610|1972": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3510",
+   "blocks": 2,
+   "from_name": "PERTINI ALESSANDRO",
+   "to_name": "LUCIFREDI ROBERTO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE LUCIFREDI|p4610|1973": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3510",
+   "blocks": 8,
+   "from_name": "PERTINI ALESSANDRO",
+   "to_name": "LUCIFREDI ROBERTO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE LUCIFREDI|p4610|1974": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3510",
+   "blocks": 1,
+   "from_name": "PERTINI ALESSANDRO",
+   "to_name": "LUCIFREDI ROBERTO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE LUCIFREDI|p4610|1975": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3510",
+   "blocks": 2,
+   "from_name": "PERTINI ALESSANDRO",
+   "to_name": "LUCIFREDI ROBERTO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE LUCIFREDI|p4610|1976": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3510",
+   "blocks": 1,
+   "from_name": "PERTINI ALESSANDRO",
+   "to_name": "LUCIFREDI ROBERTO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE MARTINI|p2630|1981": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p3820",
+   "blocks": 78,
+   "from_name": "FORTUNA LORIS",
+   "to_name": "MARTINI ELETTA",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE MARTINO|p18950|1948": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p13430",
+   "blocks": 14,
+   "from_name": "GRONCHI GIOVANNI",
+   "to_name": "MARTINO GAETANO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE MARTINO|p18950|1949": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p13430",
+   "blocks": 3,
+   "from_name": "GRONCHI GIOVANNI",
+   "to_name": "MARTINO GAETANO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE MARTINO|p18950|1950": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p13430",
+   "blocks": 2,
+   "from_name": "GRONCHI GIOVANNI",
+   "to_name": "MARTINO GAETANO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE MARTINO|p18950|1951": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p13430",
+   "blocks": 62,
+   "from_name": "GRONCHI GIOVANNI",
+   "to_name": "MARTINO GAETANO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE MARTINO|p18950|1952": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p13430",
+   "blocks": 11,
+   "from_name": "GRONCHI GIOVANNI",
+   "to_name": "MARTINO GAETANO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDENZA DEL VICEPRESIDENTE MARTINO|p18950|1953": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p13430",
+   "blocks": 1,
+   "from_name": "GRONCHI GIOVANNI",
+   "to_name": "MARTINO GAETANO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PRESIDETE|p16480|1982": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "PRATESI PIERO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESIDETE|p34210|1995": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "PRATESI FULCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESIDNETE|p20500|1990": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "ABETE GIANCARLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PRESINT|p16480|1981": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "PRATESI PIERO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PREZIOSI|pr12197|1946": {
+   "blocks": 114,
+   "from_name": "ROSSI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p19700",
+   "to_name": "PREZIOSI"
+  },
+  "PROFESSOR MONOD|p4190|1976": {
+   "to": "none",
+   "blocks": 102,
+   "from_name": "MORO DINO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "PROLI|p26730|1952": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "PROIA ALFREDO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "PUCCI|pr3278|1922": {
+   "blocks": 39,
+   "from_name": "MUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4718",
+   "to_name": "PUCCI DI BENISICHI"
+  },
+  "PUCCI|pr3278|1923": {
+   "blocks": 10,
+   "from_name": "MUCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4718",
+   "to_name": "PUCCI DI BENISICHI"
+  },
+  "QUAGLIINO RONDANI SAVIO|pr3601|1916": {
+   "blocks": 1,
+   "from_name": "QUAGLINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3821",
+   "to_name": "RONDANI"
+  },
+  "R GUARDI|p29770|1984": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "GUARINO GIUSEPPE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "RACIOPPI GIACOMO|pr2048|1905": {
+   "blocks": 1,
+   "from_name": "DA COMO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10203",
+   "to_name": "RACIOPPI"
+  },
+  "RAELI PRESIDENTE|pr2856|1866": {
+   "blocks": 1,
+   "from_name": "MARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3679",
+   "to_name": "RAELI"
+  },
+  "RATTAZZI PRESIDENTE|pr163|1852": {
+   "blocks": 11,
+   "from_name": "BENSO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3817",
+   "to_name": "RATTAZZI"
+  },
+  "RELATORI|p10520|1970": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "STORTI BRUNO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "RESIDENTE|p31040|1991": {
+   "to": "none",
+   "blocks": 4,
+   "from_name": "TRIDENTE ALBERTO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "RICARDI C|pr173|1856": {
+   "blocks": 225,
+   "from_name": "RICCARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4776",
+   "to_name": "RICARDI DI NETRO"
+  },
+  "RICARDI C|pr173|1857": {
+   "blocks": 40,
+   "from_name": "RICCARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4776",
+   "to_name": "RICARDI DI NETRO"
+  },
+  "RICARDI G|pr173|1856": {
+   "blocks": 10,
+   "from_name": "RICCARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4776",
+   "to_name": "RICARDI DI NETRO"
+  },
+  "RICASOLI PRESIDENTE DEL CONSIGLIO DEI MINISTRI|pr3531|1882": {
+   "blocks": 6,
+   "from_name": "PERICOLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3696",
+   "to_name": "RICASOLI"
+  },
+  "RICCARDI RELATORE|pr4791|1857": {
+   "blocks": 10,
+   "from_name": "RICCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr173",
+   "to_name": "RICCARDI"
+  },
+  "RICCARDI RELATORE|pr4791|1858": {
+   "blocks": 7,
+   "from_name": "RICCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr173",
+   "to_name": "RICCARDI"
+  },
+  "RICOTTI|pr2984|1891": {
+   "blocks": 3,
+   "from_name": "MARIOTTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3765",
+   "to_name": "RICOTTI MAGNANI"
+  },
+  "RIGHI RELATORE|pr1375|1891": {
+   "blocks": 39,
+   "from_name": "BONGHI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3770",
+   "to_name": "RIGHI"
+  },
+  "RINI SE IL MINISTRO NON RITENGA DI IMPARTIRE IN TEMPI BREVI DISPOSIZIONI ATTE A RIPRISTINARE I DIRITTI ACQUISITI DALLE LAVORATRICI POSTELEGRAFONICHE CHE TROVANO FONDAMENTO IN NORME CONTRATTUALI O PIU IN GENERALE IN NORME DI LEGGE COME QUELLA SULLA TUTELA DELLE LAVORATRICI MADRI|p1140|1986": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "BRINI FEDERICO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "RINI|p1140|1986": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "BRINI FEDERICO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "RIZZARDI|pr3983|1891": {
+   "blocks": 22,
+   "from_name": "SARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3843",
+   "to_name": "RIZZARDI"
+  },
+  "RIZZARI|pr3838|1868": {
+   "blocks": 73,
+   "from_name": "RIPARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3844",
+   "to_name": "RIZZARI PATERNO CASTELLO"
+  },
+  "RIZZARI|pr3838|1870": {
+   "blocks": 4,
+   "from_name": "RIPARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3844",
+   "to_name": "RIZZARI PATERNO CASTELLO"
+  },
+  "ROBECCHI|pr4400|1891": {
+   "blocks": 9,
+   "from_name": "VISOCCHI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4779",
+   "to_name": "ROBECCHI"
+  },
+  "ROCCO PAOLICCHIO|p34200|1994": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "POLLICHINO SALVATORE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "RODINO BERTINI LONGINOTTI|pr3989|1919": {
+   "blocks": 2,
+   "from_name": "SAUDINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "RODINO DEGNI ROCCO VACCA|pr2981|1920": {
+   "blocks": 3,
+   "from_name": "MARINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "RODINO DENTICE|pr3989|1919": {
+   "blocks": 2,
+   "from_name": "SAUDINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "RODINO ED ALTRI|pr3650|1919": {
+   "blocks": 6,
+   "from_name": "SALTERIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "RODINO ED ALTRI|pr3823|1920": {
+   "blocks": 5,
+   "from_name": "ROSADI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "RODINO MINISTRO DELLA GUERRA|pr4721|1921": {
+   "blocks": 17,
+   "from_name": "REMONDINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "RODINO PORZIO CUCCIA|pr3989|1919": {
+   "blocks": 2,
+   "from_name": "SAUDINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "RODINO|pr2981|1920": {
+   "blocks": 4,
+   "from_name": "MARINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "RODINO|pr2981|1921": {
+   "blocks": 3,
+   "from_name": "MARINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "RODINO|pr3989|1918": {
+   "blocks": 57,
+   "from_name": "SAUDINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "RODINO|pr3989|1919": {
+   "blocks": 29,
+   "from_name": "SAUDINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "RODINO|pr4721|1921": {
+   "blocks": 1,
+   "from_name": "REMONDINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "RODINO|pr4721|1922": {
+   "blocks": 2,
+   "from_name": "REMONDINO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3857",
+   "to_name": "RODINO"
+  },
+  "ROMITI BARBERIS RABEZZANA DE GIOVANNI ALESSANDRO|p26830|1920": {
+   "blocks": 1,
+   "from_name": "ROMITA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1061",
+   "to_name": "BARBERIS"
+  },
+  "RORA|pr3910|1865": {
+   "blocks": 2,
+   "from_name": "ROVERA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3822",
+   "to_name": "RORA LUCERNA DI"
+  },
+  "ROSINA ALDOLONZO|p10100|1980": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "ROSSI PAOLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "RUBILLI A NOME DEL PARTITO LIBERALE|p9990|1946": {
+   "blocks": 1,
+   "from_name": "REALE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p28450",
+   "to_name": "RUBILLI"
+  },
+  "RUBINI PRESIDENTE DELLA COMMISSIONE GENERALE DEL BILANCIO|pr1984|1905": {
+   "blocks": 1,
+   "from_name": "DE RISEIS",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3916",
+   "to_name": "RUBINI"
+  },
+  "RUFFINI|pr10766|1931": {
+   "blocks": 4,
+   "from_name": "FANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10246",
+   "to_name": "RUFFINI"
+  },
+  "RULFI|pr290|1853": {
+   "blocks": 5,
+   "from_name": "ARNULFO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr503",
+   "to_name": "RULFI"
+  },
+  "S SENATORE STAMMATI ED ALTRI|p12930|1982": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "RESTA RAFFAELE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SAITTA GRAZIANO PENNAVARIA FARANDA TOSCANO STANCANELLI CRISAFULLI MONDIO COLONNA DI CESARO CARNAZZA CARLO GALFO RUTA CUTRUFELLI FINOCCHIARO APRILE E MANUELE|pr4086|1921": {
+   "blocks": 2,
+   "from_name": "SITTA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4643",
+   "to_name": "GRAZIANO"
+  },
+  "SAITTA GRAZIANO|pr4086|1921": {
+   "blocks": 1,
+   "from_name": "SITTA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4643",
+   "to_name": "GRAZIANO"
+  },
+  "SALADINI|pr1040|1923": {
+   "blocks": 1,
+   "from_name": "BALDINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3891",
+   "to_name": "SALADINI PILASTRI"
+  },
+  "SALERNO|pr101913|1946": {
+   "blocks": 15,
+   "from_name": "ALBERGO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p10200",
+   "to_name": "SALERNO"
+  },
+  "SAMOGIN ALBINO|p17140|1954": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "ALPINO GIUSEPPE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SANGUINETTI CESARE|pr27|1905": {
+   "blocks": 1,
+   "from_name": "AGNETTI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3957",
+   "to_name": "SANGUINETTI"
+  },
+  "SARACCO|pr3854|1891": {
+   "blocks": 8,
+   "from_name": "ROCCO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3980",
+   "to_name": "SARACCO"
+  },
+  "SCIALOJA COMMISSARIO REGIO|pr1785|1859": {
+   "blocks": 8,
+   "from_name": "CROSA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr11287",
+   "to_name": "SCIALOJA"
+  },
+  "SCLOPIS|pr1834|1878": {
+   "blocks": 7,
+   "from_name": "COLPI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr907",
+   "to_name": "SCLOPIS DI SALERANO"
+  },
+  "SELLA|pr1239|1893": {
+   "blocks": 11,
+   "from_name": "BOSELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3997",
+   "to_name": "SELLA"
+  },
+  "SENATORE ANDO|p11870|1971": {
+   "to": "none",
+   "blocks": 4,
+   "from_name": "PASTORE GIULIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORE BONIFACIO|p18020|1982": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300746",
+   "blocks": 1,
+   "from_name": "BONINO UBERTO",
+   "to_name": "BONIFACIO FRANCESCO PAOLO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORE CARELLI|p530|1961": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "BARDELLI MARIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORE ERRANTE|pr4022|1882": {
+   "blocks": 1,
+   "from_name": "SERRA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2238",
+   "to_name": "ERRANTE"
+  },
+  "SENATORE LEPORE|p11240|1952": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "LATORRE GIUSEPPE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORE LEPORE|p11240|1953": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "LATORRE GIUSEPPE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORE LUGNANO|p11870|1971": {
+   "to": "none",
+   "blocks": 6,
+   "from_name": "PASTORE GIULIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORE MENGHI|p9050|1952": {
+   "to": "none",
+   "blocks": 2,
+   "from_name": "MARENGHI FRANCESCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENATORE MENGHI|p9050|1954": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "MARENGHI FRANCESCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENATORE MENGHI|p9050|1957": {
+   "to": "none",
+   "blocks": 2,
+   "from_name": "MARENGHI FRANCESCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENATORE MENGHI|p9050|1958": {
+   "to": "none",
+   "blocks": 5,
+   "from_name": "MARENGHI FRANCESCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENATORE MENGHI|p9050|1959": {
+   "to": "none",
+   "blocks": 2,
+   "from_name": "MARENGHI FRANCESCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENATORE MENGHI|p9050|1960": {
+   "to": "none",
+   "blocks": 60,
+   "from_name": "MARENGHI FRANCESCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENATORE MENGHI|p9050|1961": {
+   "to": "none",
+   "blocks": 58,
+   "from_name": "MARENGHI FRANCESCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENATORE MENGHI|p9050|1962": {
+   "to": "none",
+   "blocks": 79,
+   "from_name": "MARENGHI FRANCESCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENATORE MENGHI|p9050|1963": {
+   "to": "none",
+   "blocks": 12,
+   "from_name": "MARENGHI FRANCESCO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENATORE PARETO|pr3547|1863": {
+   "blocks": 5,
+   "from_name": "PESCATORE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr289",
+   "to_name": "PARETO"
+  },
+  "SENATORE SALOMONE|p9420|1954": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300685",
+   "blocks": 5,
+   "from_name": "MONTE VITTORINO",
+   "to_name": "SALOMONE ROCCO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORE SALOMONE|p9420|1955": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300685",
+   "blocks": 15,
+   "from_name": "MONTE VITTORINO",
+   "to_name": "SALOMONE ROCCO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORE SALOMONE|p9420|1957": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300685",
+   "blocks": 9,
+   "from_name": "MONTE VITTORINO",
+   "to_name": "SALOMONE ROCCO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORE TRABUCCHI|p4920|1959": {
+   "to": "none",
+   "blocks": 4,
+   "from_name": "RAUCCI VINCENZO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORE TRABUCCHI|p4920|1960": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300708",
+   "blocks": 6,
+   "from_name": "RAUCCI VINCENZO",
+   "to_name": "TRABUCCHI GIUSEPPE",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORE ZOLLI|p300683|1961": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "ZOLI ADONE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI ARTIOLI ED ALTRI MAZZOLI ED ALTRI BUCCINI ED ALTRI|p19270|1975": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "MAZZOLA ITALO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI BARTOLOMEI ED ALTRI|p13780|1973": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300970",
+   "blocks": 2,
+   "from_name": "MEDI ENRICO",
+   "to_name": "BARTOLOMEI GIUSEPPE",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI BARTOLOMEI ED ALTRI|p13780|1975": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300970",
+   "blocks": 2,
+   "from_name": "MEDI ENRICO",
+   "to_name": "BARTOLOMEI GIUSEPPE",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI BRANCA ED ALTRI|p16930|1977": {
+   "to": "none",
+   "blocks": 19,
+   "from_name": "TORRI GIOVANNI",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENATORI BRANCA ED ALTRI|p16930|1978": {
+   "to": "none",
+   "blocks": 47,
+   "from_name": "TORRI GIOVANNI",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENATORI BRANCA ED ALTRI|p16930|1979": {
+   "to": "none",
+   "blocks": 3,
+   "from_name": "TORRI GIOVANNI",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENATORI CARELLI ED ELIA|p7830|1955": {
+   "to": "none",
+   "blocks": 9,
+   "from_name": "DELLI CASTELLI FILOMENA",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI CARELLI|p530|1960": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "BARDELLI MARIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI DE VITO ED ALTRI|p2120|1973": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "DE LEONARDIS DONATO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI DE VITO ED ALTRI|p2120|1976": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "DE LEONARDIS DONATO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI DI RACCO E CARELLI|p7830|1954": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "DELLI CASTELLI FILOMENA",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI DI ROCCO E CARELLI|p7830|1954": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "DELLI CASTELLI FILOMENA",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI FORTE E MARINIGA GUZZETTI ED ALTRI|p33640|1990": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p21220",
+   "blocks": 1,
+   "from_name": "MARINI FRANCO",
+   "to_name": "FORTE FRANCESCO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI MADERCHI ED ALTRI|p7840|1975": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "DEMARCHI ENRICO MICHELE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI MANCINO ED ALTRI|p3690|1991": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p200557",
+   "blocks": 1,
+   "from_name": "MANCINI VINCENZO",
+   "to_name": "MANCINO NICOLA",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI MANCINO ED ALTRI|p3690|1995": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p200557",
+   "blocks": 2,
+   "from_name": "MANCINI VINCENZO",
+   "to_name": "MANCINO NICOLA",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI MANCINO|p3690|1995": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p200557",
+   "blocks": 1,
+   "from_name": "MANCINI VINCENZO",
+   "to_name": "MANCINO NICOLA",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI MINNOCCI|p6800|1971": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "BENOCCI ERMANNO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI MORINO|p3770|1965": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "MARINO EDOARDO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI ZELIOLI LANZINI E FRANZINI|p9030|1961": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300719",
+   "blocks": 3,
+   "from_name": "MANZINI PIERRAIMONDO",
+   "to_name": "ZELIOLI LANZINI ENNIO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENATORI ZELIOLI LANZINI ED ALTRI|p9030|1960": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p300719",
+   "blocks": 1,
+   "from_name": "MANZINI PIERRAIMONDO",
+   "to_name": "ZELIOLI LANZINI ENNIO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SENESE SOTTOSEGRETARIO DI STATO ALLA PRESIDENZA DEL CONSIGLIO DEI MINISTRI|p16690|1976": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p20040",
+   "blocks": 5,
+   "from_name": "SANESE NICOLA",
+   "to_name": "SENESE ANTONINO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENESE SOTTOSEGRETARIO DI STATO ALLA PRESIDENZA DEL CONSIGLIO DEI MINISTRI|p16690|1977": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p20040",
+   "blocks": 10,
+   "from_name": "SANESE NICOLA",
+   "to_name": "SENESE ANTONINO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENESE SOTTOSEGRETARIO DI STATO ALLA PRESIDENZA DEL CONSIGLIO DEI MINISTRI|p16690|1978": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p20040",
+   "blocks": 39,
+   "from_name": "SANESE NICOLA",
+   "to_name": "SENESE ANTONINO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENESE SOTTOSEGRETARIO DI STATO ALLA PRESIDENZA DEL CONSIGLIO DEI MINISTRI|p16690|1979": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p20040",
+   "blocks": 14,
+   "from_name": "SANESE NICOLA",
+   "to_name": "SENESE ANTONINO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENESE SOTTOSEGRETERIO DI STATO ALLA PRESIDENZA DEL CONSIGLIO DEI MINISTRI|p16690|1978": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p20040",
+   "blocks": 11,
+   "from_name": "SANESE NICOLA",
+   "to_name": "SENESE ANTONINO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SENESE SOTTOSEGRETERIO DI STATO ALLA PRESIDENZA DEL CONSIGLIO DEI MINISTRI|p16690|1979": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p20040",
+   "blocks": 54,
+   "from_name": "SANESE NICOLA",
+   "to_name": "SENESE ANTONINO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "SERENA SOTTO SEGRETARIO DI STATO PER L INTERNO|pr4018|1901": {
+   "blocks": 4,
+   "from_name": "SERRA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4012",
+   "to_name": "SERENA"
+  },
+  "SERENI|p26930|1946": {
+   "blocks": 39,
+   "from_name": "SEGNI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p10380",
+   "to_name": "SERENI"
+  },
+  "SETTI BADESI POLVERINI BONETTI MATTINZOLI BOSELLI CALVANESE CAPECCHI PALLINI LODI FAUSTINI FUSTINI UMIDI SALA DIGNANI GRIMALDI GRANATI CARUSO FAGNI FRANCESE BOCHICCHIO SCHELOTTO MONTECCHI FILIPPINI BOSI MARAMOTTI E PALMINI LATTANZI|p25780|1986": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "DOSSETTI GIUSEPPE",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "SICCARDI|pr3443|1898": {
+   "blocks": 1,
+   "from_name": "PICARDI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3939",
+   "to_name": "SICCARDI"
+  },
+  "SILIPPO MUSOLINO|p10410|1946": {
+   "blocks": 5,
+   "from_name": "SILIPO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p9510",
+   "to_name": "MUSOLINO"
+  },
+  "SIMONINI|pr2925|1946": {
+   "blocks": 10,
+   "from_name": "MANCINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p12330",
+   "to_name": "SIMONINI"
+  },
+  "SOCICI GATTORNO|pr4088|1898": {
+   "blocks": 1,
+   "from_name": "SOCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2503",
+   "to_name": "GATTORNO"
+  },
+  "SOCII TARONI GAETANI DI LAURENZANA A ZABEO BARZILAI AGNINI ZAVATTARI COSTA ANDREA|pr4088|1896": {
+   "blocks": 1,
+   "from_name": "SOCCI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4126",
+   "to_name": "TARONI"
+  },
+  "SPANO|p300664|1946": {
+   "blocks": 44,
+   "from_name": "FANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p28530",
+   "to_name": "SPANO"
+  },
+  "SPECIALE|pr3489|1867": {
+   "blocks": 30,
+   "from_name": "PECILE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4247",
+   "to_name": "SPECIALE COSTARELLI"
+  },
+  "SPECIALE|pr3489|1868": {
+   "blocks": 17,
+   "from_name": "PECILE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4247",
+   "to_name": "SPECIALE COSTARELLI"
+  },
+  "SPECIALE|pr3489|1870": {
+   "blocks": 116,
+   "from_name": "PECILE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4247",
+   "to_name": "SPECIALE COSTARELLI"
+  },
+  "SPECIALE|pr3489|1871": {
+   "blocks": 5,
+   "from_name": "PECILE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4247",
+   "to_name": "SPECIALE COSTARELLI"
+  },
+  "SPECIALE|pr3489|1874": {
+   "blocks": 27,
+   "from_name": "PECILE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4247",
+   "to_name": "SPECIALE COSTARELLI"
+  },
+  "SPECIALE|pr3489|1875": {
+   "blocks": 61,
+   "from_name": "PECILE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4247",
+   "to_name": "SPECIALE COSTARELLI"
+  },
+  "SPECIALE|pr3489|1876": {
+   "blocks": 20,
+   "from_name": "PECILE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4247",
+   "to_name": "SPECIALE COSTARELLI"
+  },
+  "SPERONI|p28650|1913": {
+   "blocks": 2,
+   "from_name": "VERONI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4094",
+   "to_name": "SPERONI"
+  },
+  "SPINELLI|pr3603|1861": {
+   "blocks": 1,
+   "from_name": "PISANELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4098",
+   "to_name": "SPINELLI DI SCALEA"
+  },
+  "SPINELLI|pr3603|1865": {
+   "blocks": 3,
+   "from_name": "PISANELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4098",
+   "to_name": "SPINELLI DI SCALEA"
+  },
+  "STANGER LAVRENCIC WILFAN SEK PODGORNIK|pr4120|1921": {
+   "blocks": 2,
+   "from_name": "TANGORRA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4657",
+   "to_name": "LAVRENCIC"
+  },
+  "STANGER PODGORNIK|pr4120|1921": {
+   "blocks": 1,
+   "from_name": "TANGORRA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4716",
+   "to_name": "PODGORNIK"
+  },
+  "STANGER WILFAN LAVRENCIC|pr4120|1923": {
+   "blocks": 2,
+   "from_name": "TANGORRA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4766",
+   "to_name": "WILFAN"
+  },
+  "STANGER WILFAN|pr4120|1922": {
+   "blocks": 4,
+   "from_name": "TANGORRA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4766",
+   "to_name": "WILFAN"
+  },
+  "TARTAGLIONE|p16330|1982": {
+   "to": "none",
+   "blocks": 57,
+   "from_name": "ORIONE FRANCO LUIGI",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "TECCHIO|pr2105|1880": {
+   "blocks": 1,
+   "from_name": "DELVECCHIO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4197",
+   "to_name": "TECCHIO"
+  },
+  "TEOBALDO CALISSANO MINISTRO DELLE POSTE E DEI TELEGRAFI|pr1400|1914": {
+   "blocks": 1,
+   "from_name": "CALISSE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1399",
+   "to_name": "CALISSANO"
+  },
+  "TERRACINI ED ALTRI|p20470|1977": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p28550",
+   "blocks": 1,
+   "from_name": "TERRANA EMANUELE",
+   "to_name": "TERRACINI UMBERTO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "TERRACINI SENATORE|p20470|1981": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p28550",
+   "blocks": 19,
+   "from_name": "TERRANA EMANUELE",
+   "to_name": "TERRACINI UMBERTO",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "TERRACINI|p28020|1945": {
+   "blocks": 42,
+   "from_name": "JACINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p28550",
+   "to_name": "TERRACINI"
+  },
+  "TERRACINI|p28020|1946": {
+   "blocks": 116,
+   "from_name": "JACINI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p28550",
+   "to_name": "TERRACINI"
+  },
+  "TERRANOVA|p300664|1946": {
+   "blocks": 6,
+   "from_name": "FANO",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p13480",
+   "to_name": "TERRANOVA"
+  },
+  "THEODOLI MARCHESANO VINCENZO BIANCHI SODERINI SARROCCHI PEANO GAZZELLI BEVIONE BIGNAMI ASTENGO PADULLI CODACCI PISANELLI DI SANT ONOFRIO SIOLI LEGNANI CAPPELLI FINOCHIARO APRILE JOELE LUCIANI ALBANESE GIULIANI PATRIZI CASCIANI FAELLI ABBRUZZESE COLONNA DI CESARO TORRE BUONVINO|pr4794|1919": {
+   "blocks": 2,
+   "from_name": "TEODORI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr2969",
+   "to_name": "MARCHESANO"
+  },
+  "TOGNI|pr11969|1946": {
+   "blocks": 29,
+   "from_name": "ANTONI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p20170",
+   "to_name": "TOGNI"
+  },
+  "TOMASO TITTONI|pr3720|1924": {
+   "blocks": 3,
+   "from_name": "TOFANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3712",
+   "to_name": "TITTONI"
+  },
+  "TRABUCCHI SENATORE|p4920|1959": {
+   "to": "none",
+   "blocks": 11,
+   "from_name": "RAUCCI VINCENZO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ULISSE DINI|pr1400|1912": {
+   "blocks": 2,
+   "from_name": "CALISSE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr1966",
+   "to_name": "DINI"
+  },
+  "USA|p23540|1987": {
+   "to": "none",
+   "blocks": 17,
+   "from_name": "FUSARO CARLO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "VALLA DUTTO ARISIO E CIFARELLI|p7380|1987": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "CAVALLARI NERINO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "VANONI|pr11969|1946": {
+   "blocks": 66,
+   "from_name": "ANTONI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/p28640",
+   "to_name": "VANONI"
+  },
+  "VENTAVOLI SALVATORI LUIGI|pr2239|1921": {
+   "blocks": 2,
+   "from_name": "EVOLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3658",
+   "to_name": "SALVATORI"
+  },
+  "VENTURA|pr4181|1898": {
+   "blocks": 77,
+   "from_name": "VENTURI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4177",
+   "to_name": "VENTURA DI CAROVIGNO"
+  },
+  "VICEPRESIDENTE ALESSIO|pr10468|1919": {
+   "blocks": 1,
+   "from_name": "VILLA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr51",
+   "to_name": "ALESSIO"
+  },
+  "VICEPRESIDENTE BOLZON|pr4532|1940": {
+   "blocks": 2,
+   "from_name": "BUTTAFOCHI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr9176",
+   "to_name": "BOLZON"
+  },
+  "VIGLIANI|pr4386|1888": {
+   "blocks": 152,
+   "from_name": "VILLANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr222",
+   "to_name": "VIGLIANI"
+  },
+  "VILLARI|pr4386|1886": {
+   "blocks": 10,
+   "from_name": "VILLANI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4389",
+   "to_name": "VILLARI"
+  },
+  "VINCENZO RICCI|pr1359|1875": {
+   "blocks": 1,
+   "from_name": "CAFICI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr3699",
+   "to_name": "RICCI"
+  },
+  "VINCENZO VITI|p6150|1984": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p24900",
+   "blocks": 25,
+   "from_name": "VINCENZI BRUNO",
+   "to_name": "VITI VINCENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "VINCENZO VITI|p6150|1985": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p24900",
+   "blocks": 28,
+   "from_name": "VINCENZI BRUNO",
+   "to_name": "VITI VINCENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "VINCENZO VITI|p6150|1986": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p24900",
+   "blocks": 48,
+   "from_name": "VINCENZI BRUNO",
+   "to_name": "VITI VINCENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "VINCENZO VITI|p6150|1987": {
+   "to": "http://dati.camera.it/ocd/persona.rdf/p24900",
+   "blocks": 8,
+   "from_name": "VINCENZI BRUNO",
+   "to_name": "VITI VINCENZO",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "VINCIUGUERRA|p200467|1969": {
+   "to": "none",
+   "blocks": 93,
+   "from_name": "GUARRA ANTONIO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "review"
+  },
+  "VIORA|pr113|1853": {
+   "blocks": 5,
+   "from_name": "ARA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4393",
+   "to_name": "VIORA"
+  },
+  "VISCONTI VENOSTA|pr1898|1906": {
+   "blocks": 1,
+   "from_name": "COSTA",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4396",
+   "to_name": "VISCONTI VENOSTA"
+  },
+  "VISOCCHI ED IL MINISTRO DI GRAZIA E GIUSTIZIA|pr2351|1891": {
+   "blocks": 1,
+   "from_name": "FERRARIS",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4400",
+   "to_name": "VISOCCHI"
+  },
+  "VOLPI MINISTRO DELLE FINANZE|pr11137|1928": {
+   "blocks": 25,
+   "from_name": "VOLPE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10481",
+   "to_name": "VOLPI DI MISURATA"
+  },
+  "VOLPI|pr11137|1928": {
+   "blocks": 6,
+   "from_name": "VOLPE",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10481",
+   "to_name": "VOLPI DI MISURATA"
+  },
+  "YUSUF ALLAWERD|p19450|1984": {
+   "to": "none",
+   "blocks": 1,
+   "from_name": "PALA PIETRO",
+   "to_name": "",
+   "source": "republic-audit-2026-12",
+   "selection": "auto"
+  },
+  "ZACCHERONI PRESIDENTE|pr2856|1865": {
+   "blocks": 21,
+   "from_name": "MARI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr4417",
+   "to_name": "ZACCHERONI"
+  },
+  "ZUPELLI MINISTRO|pr1732|1916": {
+   "blocks": 7,
+   "from_name": "CELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10494",
+   "to_name": "ZUPELLI"
+  },
+  "ZUPELLI|pr1732|1916": {
+   "blocks": 7,
+   "from_name": "CELLI",
+   "to": "http://dati.camera.it/ocd/persona.rdf/pr10494",
+   "to_name": "ZUPELLI"
+  }
+ }
+}

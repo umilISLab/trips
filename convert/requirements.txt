@@ -1,0 +1,5 @@
+lxml>=5
+requests>=2
+# Linguistic annotation only (annotate.py); the TEI conversion itself needs neither.
+stanza>=1.10
+torch>=2

@@ -1,0 +1,12 @@
+# Direct dependencies for the separate conversion and analysis environment.
+# Tested with CPython 3.11.5 on macOS. Model downloads are managed by Stanza.
+lxml==6.1.1
+requests==2.31.0
+stanza==1.14.0
+torch==2.13.0
+numpy==1.26.4
+scipy==1.12.0
+edlib==1.3.9.post1
+jiwer==4.0.0
+matplotlib==3.11.2
+pillow==10.2.0
